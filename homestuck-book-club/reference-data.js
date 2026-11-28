@@ -26015,7 +26015,7 @@ window.HOMESTUCK_REFERENCE = {
             "Nepeta",
             "arsenicCatnip"
           ],
-          "definition": "Nepeta Leijon is a cave-dwelling troll hunter who joins her friends in Sgrub. Violence on the meteor kills Nepeta, whose affectionate roleplaying and cave-wall stories had offered a gentler form of play among the trolls. Her skill as a hunter does not spare her. Her death becomes one of the group's losses alongside the friendships and private stories she can no longer continue in their waking company.",
+          "definition": "Nepeta Leijon is a cave-dwelling troll hunter who joins her friends in Sgrub. Her affectionate roleplaying and cave-wall stories offer a gentler form of play than the dangerous games that injured her friends. She is killed during the violence on the meteor.",
           "sourcePage": 2156,
           "sourcePages": [
             2532,
@@ -27471,7 +27471,7 @@ window.HOMESTUCK_REFERENCE = {
           "from": "act-5-act-2-part-2",
           "term": "Darkleer",
           "aliases": [],
-          "definition": "Darkleer is an exiled Alternian troll and a skilled machinist. Mindfang finds Darkleer withdrawn from the world and marked by melancholy. His skill as a machinist gives her a replacement arm, but his refuge offers another advantage: nearby objects can escape Doc Scratch's awareness. The expatriate's seclusion therefore becomes useful to someone pursuing very different ambitions from his own.",
+          "definition": "Darkleer is an exiled Alternian troll and a skilled machinist. Mindfang finds him withdrawn and melancholy, but making her replacement arm gives him a welcome distraction. His refuge also conceals her cue ball from Doc Scratch, whose awareness cannot reach the area surrounding him.",
           "sourcePage": 3754,
           "sourcePages": [
             3756,

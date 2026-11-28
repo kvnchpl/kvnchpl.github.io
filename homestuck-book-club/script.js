@@ -397,9 +397,16 @@
 
     const name = document.createElement('span');
     name.className = 'roster-name';
-    name.textContent = resolvedValue(character.rosterLabel) || resolvedValue(character.name) || character.id;
+    const label = resolvedValue(character.rosterLabel) || resolvedValue(character.name) || character.id;
+    const spriteName = label.match(/^(.+)(sprite²?)$/i);
+    if (spriteName) {
+      name.append(document.createTextNode(spriteName[1]), document.createElement('wbr'),
+        document.createTextNode(spriteName[2]));
+    } else {
+      name.textContent = label;
+    }
     tab.append(name);
-    tab.setAttribute('aria-label', name.textContent);
+    tab.setAttribute('aria-label', label);
 
     tab.addEventListener('click', () => showCharacter(character.id));
     tab.addEventListener('keydown', event => {
