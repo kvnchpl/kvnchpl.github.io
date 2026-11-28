@@ -356,6 +356,31 @@ button {
   padding-left: 4px;
 }
 
+.notes-quote {
+  margin: 0 0 24px;
+}
+
+.notes-quote blockquote {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 3px solid #aaa;
+}
+
+.notes-quote blockquote p {
+  margin: 0;
+}
+
+.notes-quote blockquote p + p {
+  margin-top: 12px;
+}
+
+.notes-quote figcaption {
+  margin-top: 8px;
+  padding-left: 19px;
+  color: #555;
+  font-size: 0.875em;
+}
+
 .recap-list {
   margin: 0;
   padding: 0;
@@ -1673,7 +1698,8 @@ img:is([src$="/ref-wq.webp"], [src$="/ref-doc-scratch.webp"], [src$="/ref-pm-pro
     break-after: avoid;
   }
 
-  .notes-content li {
+  .notes-content li,
+  .notes-quote {
     break-inside: avoid;
   }
 
