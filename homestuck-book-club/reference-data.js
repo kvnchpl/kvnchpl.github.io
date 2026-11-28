@@ -19600,7 +19600,7 @@ window.HOMESTUCK_REFERENCE = {
           "aliases": [
             "LOHAC"
           ],
-          "definition": "Dave's Land of Heat and Clockwork, an industrial lava world now present in the new session. Dave arrives there with WV. Jade reforges Caledfwlch at his alchemiter and pressures him to fight, while the lava below his apartment becomes the setting for her threat against the mayor.",
+          "definition": "Dave's Land of Heat and Clockwork, an industrial lava world now present in the new session. Dave arrives there with WV. Jade reforges Caledfwlch at his Alchemiter and pressures him to fight, while the lava below his apartment becomes the setting for her threat against the mayor.",
           "sourcePage": 6280,
           "sourceKind": "composite",
           "sourcePages": [
@@ -25009,7 +25009,7 @@ window.HOMESTUCK_REFERENCE = {
           "aliases": [
             "HB"
           ],
-          "definition": "Jack Noir's muscle in the kids' session and the counterpart of Hearts Boxcars. He is killed during the upheaval around Jack's seizure of power, while Boxcars takes part in the Midnight Crew's separate campaign against the Felt. His brief portrayal emphasizes brute force over subtlety.",
+          "definition": "Jack Noir's muscle in the kids' session and the counterpart of Hearts Boxcars. He is killed during the upheaval around Jack's seizure of power, while Boxcars takes part in the Midnight Crew's separate campaign against the Felt.",
           "sourcePage": 1674,
           "sourcePages": [
             1988,
@@ -25175,7 +25175,7 @@ window.HOMESTUCK_REFERENCE = {
           "from": "intermission",
           "term": "Clubs Deuce",
           "aliases": [],
-          "definition": "Clubs Deuce joins the Midnight Crew's raid on the Felt's mansion with cheerful enthusiasm and little sustained attention. His naive responses make the gang's elaborate violence look like another absorbing game. Following Slick gives him a place in the mission, even when the complications of its time-traveling opponents are beyond the understanding he brings to it.",
+          "definition": "Clubs Deuce joins the Midnight Crew's raid on the Felt's mansion with cheerful enthusiasm and little sustained attention. His naive responses make the gang's elaborate violence look like another absorbing game.",
           "sourcePage": 1155,
           "sourcePages": [
             1178,
@@ -25187,7 +25187,7 @@ window.HOMESTUCK_REFERENCE = {
           "from": "act-4",
           "term": "Clubs Deuce",
           "aliases": [],
-          "definition": "Clubs Deuce is the Midnight Crew's cheerful, easily distracted member, often swept up in the raid without understanding its complications. He treats the gang's violent business with an enthusiasm that rarely seems calculated, making the difference between play and harm uncomfortably small.",
+          "definition": "Clubs Deuce is the Midnight Crew's cheerful, easily distracted member, often swept up in the raid without understanding its complications. He treats the gang's violent business with an enthusiasm that rarely seems calculated.",
           "sourcePage": 1178,
           "sourcePages": [
             1192,
@@ -25219,7 +25219,7 @@ window.HOMESTUCK_REFERENCE = {
           "from": "act-4",
           "term": "Hearts Boxcars",
           "aliases": [],
-          "definition": "The Midnight Crew's safecracker and heavy muscle, Hearts Boxcars prefers a direct solution and has little patience for subtlety. Slick sends him toward Lord English's vault during the raid on the Felt. His specialized job gives the assault a practical objective even as the others contend with the rival gang's time-bending abilities.",
+          "definition": "The Midnight Crew's safecracker and heavy muscle, Hearts Boxcars prefers a direct solution and has little patience for subtlety. Slick sends him toward Lord English's vault during the raid on the Felt.",
           "sourcePage": 1172,
           "sourcePages": [
             1674,
@@ -26762,7 +26762,7 @@ window.HOMESTUCK_REFERENCE = {
             "Equius",
             "centaursTesticle"
           ],
-          "definition": "A troll player known for robotics and extraordinary strength, Equius admires rank and physical power without finding the composure he wants. He is easily flustered even when trying to dominate a conversation. His enormous strength does not spare him from the violence among the survivors on the meteor, where he is killed.",
+          "definition": "A troll player known for robotics and extraordinary strength, Equius admires rank and physical power. He is easily flustered even when trying to dominate a conversation. His enormous strength does not spare him from the violence among the survivors on the meteor, where he is killed.",
           "sourcePage": 2211,
           "sourcePages": [
             2540,
@@ -27117,7 +27117,7 @@ window.HOMESTUCK_REFERENCE = {
             "Eridan",
             "caligulasAquarium"
           ],
-          "definition": "Eridan Ampora is one of the sea-dwelling trolls in the Sgrub group. He turns his wand against the other survivors on the meteor, carrying his resentments into lethal violence. The attention he wanted has become fear and grief rather than affection. Revived Kanaya kills him, ending a confrontation in which his grandiose self-image and hostility have become an immediate danger to the people around him.",
+          "definition": "Eridan Ampora is one of the sea-dwelling trolls in the Sgrub group. He turns his wand against the other survivors on the meteor, carrying his resentments into lethal violence. The attention he wanted has become fear and grief rather than affection. Revived Kanaya kills him.",
           "sourcePage": 3046,
           "sourcePages": [
             3352,
@@ -27502,7 +27502,7 @@ window.HOMESTUCK_REFERENCE = {
           "from": "act-5-act-2-part-2",
           "term": "Grand Highblood",
           "aliases": [],
-          "definition": "The Grand Highblood is a powerful Alternian troll associated with the subjugglators. Dualscar's attempt to gain an advantage over Mindfang ends before the Grand Highblood, who kills him. Mindfang's account presents him as capricious and domineering. Appealing to his authority proves more dangerous than the rival Dualscar hoped to defeat.",
+          "definition": "The Grand Highblood is a powerful Alternian troll associated with the subjugglators. He kills Dualscar after the maritime overlord reports intelligence on Mindfang's fleet. Mindfang's account presents him as capricious and domineering.",
           "sourcePage": 3514,
           "sourcePages": [],
           "sourceKind": "composite"
@@ -27520,7 +27520,7 @@ window.HOMESTUCK_REFERENCE = {
           "aliases": [
             "Dualscar"
           ],
-          "definition": "Dualscar is a maritime overlord of Alternia and Mindfang's former rival and lover. Her journal portrays him as jealous and vindictive; his power does not protect him when he appeals to the Grand Highblood. Trying to turn information about her into an advantage ends in his own death. The account reaches readers through the woman he opposed, preserving both the rivalry and her satisfaction in its outcome.",
+          "definition": "Dualscar is a maritime overlord of Alternia and Mindfang's former rival and lover. Her journal portrays him as jealous and vindictive. He reports intelligence about her fleet to the Grand Highblood, who kills him. Mindfang recounts his fate with satisfaction.",
           "sourcePage": 3507,
           "sourcePages": [
             3508,
@@ -33892,7 +33892,7 @@ window.HOMESTUCK_REFERENCE = {
           "from": "act-6-act-5",
           "term": "Zilly alchemy",
           "aliases": [],
-          "definition": "The tricksters' burst of crafting, recreating legendary cherub-folklore equipment and making candy-colored robot models called Zillywave and Sawhoo. They also fill the alchemiter with Zilly Santas. The spree produces objects rather than resolving the friends' personal problems, which remain after the transformation ends.",
+          "definition": "The tricksters' burst of crafting, recreating legendary cherub-folklore equipment and making candy-colored robot models called Zillywave and Sawhoo. They also fill the Alchemiter with Zilly Santas. The spree produces objects rather than resolving the friends' personal problems, which remain after the transformation ends.",
           "sourcePage": 5764,
           "sourceKind": "composite",
           "sourcePages": [
