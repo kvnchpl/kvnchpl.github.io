@@ -629,7 +629,7 @@ button {
 }
 
 .reader-history {
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .reader-history>span[aria-hidden="true"] {
