@@ -356,6 +356,10 @@ button {
   padding-left: 4px;
 }
 
+.notes-content section[aria-labelledby="trivia"] a {
+  text-transform: uppercase;
+}
+
 .notes-quote {
   margin: 0 0 24px;
 }
