@@ -35,6 +35,12 @@ exclude:
   - homestuck-book-club/tests
   - homestuck-book-club/tools
   - homestuck-book-club/research
+  # Meeting notes 1-5 are retained as drafts while only Meeting 6 is shared.
+  - homestuck-book-club/schedule/notes/01
+  - homestuck-book-club/schedule/notes/02
+  - homestuck-book-club/schedule/notes/03
+  - homestuck-book-club/schedule/notes/04
+  - homestuck-book-club/schedule/notes/05
   - jungle/visualize_links.py
   - jungle/zine_graph.dot
   - jungle/zine_graph.png
