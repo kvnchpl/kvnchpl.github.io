@@ -37,7 +37,7 @@
       <a class="nav-schedule" href="../../schedule/">Schedule</a>
       <a class="nav-recaps" href="../" aria-current="location">Recaps</a>
       <a class="nav-reference" href="../../reference/">Reference</a>
-      <a class="nav-story" href="https://homestuck.com/" target="_blank" rel="noopener noreferrer">Read Homestuck</a>
+      <a class="nav-story" href="https://homestuck.com/" target="_blank" rel="noopener noreferrer" aria-label="Read Homestuck (new tab)">Read Homestuck</a>
     </nav>
   </header>
 
@@ -724,13 +724,16 @@
       </div>
       <div class="reader-tools">
         <div class="reader-history">
-          <button id="start-over" type="button" aria-label="Start Over at the first recap slide" disabled>Start Over</button>
-          <span aria-hidden="true">|</span>
-          <button id="prev" type="button" aria-label="Go Back to the previous slide" title="Go Back (← / Page Up)">Go Back</button>
-          <span aria-hidden="true">|</span>
-          <a class="previous-recap-link" href="../03/">Previous Recap</a>
-          <span aria-hidden="true">|</span>
-          <a class="next-recap-link" href="../05/">Next Recap</a>
+          <span class="reader-tool-group">
+            <button id="start-over" type="button" aria-label="Start Over at the first recap slide" disabled>Start Over</button>
+            <span aria-hidden="true">|</span>
+            <button id="prev" type="button" aria-label="Go Back to the previous slide" title="Go Back (← / Page Up)">Go Back</button>
+          </span>
+          <span class="reader-tool-group">
+            <a class="previous-recap-link" href="../03/">Previous Recap</a>
+            <span aria-hidden="true">|</span>
+            <a class="next-recap-link" href="../05/">Next Recap</a>
+          </span>
         </div>
         <div class="reader-options">
           <a id="source-link" class="source-link" target="_blank" rel="noopener noreferrer" hidden></a>

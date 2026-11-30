@@ -28,6 +28,19 @@ button {
   font: inherit;
 }
 
+a[target="_blank"]::after {
+  content: "↗" / "";
+  margin-inline-start: 0.25em;
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+@media print {
+  a[target="_blank"]::after {
+    content: none;
+  }
+}
+
 [hidden] {
   display: none !important;
 }
@@ -632,7 +645,29 @@ button {
   flex-wrap: wrap;
 }
 
-.reader-history>span[aria-hidden="true"] {
+.reader-tool-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.reader-tool-group + .reader-tool-group::before {
+  content: "|";
+  flex: 0 0 12px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .reader-history {
+    gap: 0 12px;
+  }
+
+  .reader-tool-group + .reader-tool-group::before {
+    content: none;
+  }
+}
+
+.reader-tool-group>span[aria-hidden="true"] {
   flex: 0 0 12px;
   text-align: center;
 }

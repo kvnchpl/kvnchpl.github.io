@@ -329,7 +329,7 @@
       storyLink.target = '_blank';
       storyLink.rel = 'noopener noreferrer';
       storyLink.textContent = label;
-      storyLink.setAttribute('aria-label', `${label}: ${nameVariant.value}`);
+      storyLink.setAttribute('aria-label', `${label}: ${nameVariant.value} (new tab)`);
       storyLinks.append(storyLink);
     };
     addStoryLink('Introduction', nameVariant.introLinkPage || nameVariant.sourcePage || character.introPage, 'profile-intro-link');
@@ -509,6 +509,7 @@
 
   function updateReadingStageControls(stage) {
     selectedReadingLink.textContent = stage.label;
+    selectedReadingLink.setAttribute('aria-label', `${stage.label} (new tab)`);
     // Scheduled segments are contiguous; each starts after the preceding end.
     const previousStage = stages[stageIndexByKey.get(stage.key) - 1];
     selectedReadingLink.href = `https://homestuck.com/story/${previousStage ? previousStage.endPage + 1 : 1}`;
@@ -891,7 +892,7 @@
     sourceLink.hidden = page === undefined;
     if (page !== undefined) {
       sourceLink.href = `https://homestuck.com/story/${page}`;
-      sourceLink.textContent = `p. ${page} ↗`;
+      sourceLink.textContent = `page ${page}`;
       sourceLink.setAttribute('aria-label', `Open Homestuck page ${page} (new tab)`);
     } else {
       sourceLink.removeAttribute('href');
