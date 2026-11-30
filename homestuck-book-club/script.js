@@ -333,7 +333,7 @@
       storyLinks.append(storyLink);
     };
     addStoryLink('Introduction', nameVariant.introLinkPage || nameVariant.sourcePage || character.introPage, 'profile-intro-link');
-    addStoryLink('First Appearance', character.firstAppearancePage, 'profile-first-appearance-link');
+    addStoryLink('First appearance', character.firstAppearancePage, 'profile-first-appearance-link');
     header.append(storyLinks);
 
     const stats = document.createElement('dl');
@@ -554,7 +554,21 @@
       .sort((a, b) => a.variant.term.localeCompare(b.variant.term, 'en'));
   }
 
-  function createAppendixLinker(available, ownId, className = 'concept-link', linkCharacters = false) {
+  function appendWorkTitleText(element, text) {
+    // Verified standalone works in appendix prose; keep source data plain text.
+    let cursor = 0;
+    for (const match of text.matchAll(/\b(?:Con Air|Homestuck|Sweet Bro and Hella Jeff)\b/g)) {
+      element.append(document.createTextNode(text.slice(cursor, match.index)));
+      const title = document.createElement('cite');
+      title.textContent = match[0];
+      element.append(title);
+      cursor = match.index + match[0].length;
+    }
+    element.append(document.createTextNode(text.slice(cursor)));
+  }
+
+  function createAppendixLinker(available, ownId, className = 'concept-link', linkCharacters = false,
+    appendText = (element, text) => element.append(document.createTextNode(text))) {
     const characterTargets = new Map(available.filter(entry => linkCharacters && entry.characterId &&
       referenceData.characters.some(character => character.id === entry.characterId &&
         hasReachedStage(character.reveal) && resolveVariant(character.name)))
@@ -571,7 +585,7 @@
       .sort((a, b) => b.length - a.length)
       .map(label => label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     if (!labels.length) {
-      return (element, text) => { element.textContent = text; };
+      return (element, text) => { appendText(element, text); };
     }
     // Keep the large name pattern inexpensive; check Unicode edges on candidates.
     // A right-hand guard also supports names ending in superscripts or parentheses.
@@ -586,7 +600,7 @@
             wordAfter.test(text.slice(match.index + match[0].length, match.index + match[0].length + 2))) continue;
         const id = phrases.get(match[1].toLowerCase());
         if (linked.has(id)) continue;
-        element.append(document.createTextNode(text.slice(cursor, match.index)));
+        appendText(element, text.slice(cursor, match.index));
         const link = document.createElement('a');
         link.className = className;
         const characterId = characterTargets.get(id);
@@ -602,7 +616,7 @@
         linked.add(id);
         cursor = match.index + match[0].length;
       }
-      element.append(document.createTextNode(text.slice(cursor)));
+      appendText(element, text.slice(cursor));
     };
   }
 
@@ -639,7 +653,7 @@
       copy.className = 'concept-copy';
       const definition = document.createElement('p');
       definition.className = 'concept-definition';
-      createAppendixLinker(available, id)(definition, variant.definition);
+      createAppendixLinker(available, id, 'concept-link', false, appendWorkTitleText)(definition, variant.definition);
       copy.append(definition);
       const profilePanel = profilePanels.find(panel => panel.dataset.characterId === characterId);
       if (profilePanel) {
@@ -892,7 +906,7 @@
     sourceLink.hidden = page === undefined;
     if (page !== undefined) {
       sourceLink.href = `https://homestuck.com/story/${page}`;
-      sourceLink.textContent = `page ${page}`;
+      sourceLink.textContent = `Page ${page}`;
       sourceLink.setAttribute('aria-label', `Open Homestuck page ${page} (new tab)`);
     } else {
       sourceLink.removeAttribute('href');

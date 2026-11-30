@@ -35,6 +35,12 @@ a[target="_blank"]::after {
   font-weight: 400;
 }
 
+/* Preserve the original comic's header and chat-log visual language. */
+.site-nav a[target="_blank"]::after,
+.pesterlog-content a[target="_blank"]::after {
+  content: none;
+}
+
 @media print {
   a[target="_blank"]::after {
     content: none;
@@ -651,24 +657,19 @@ a[target="_blank"]::after {
   flex-wrap: nowrap;
 }
 
-.reader-tool-group + .reader-tool-group::before {
-  content: "|";
-  flex: 0 0 12px;
-  text-align: center;
-}
-
 @media (max-width: 600px) {
   .reader-history {
     gap: 0 12px;
   }
 
-  .reader-tool-group + .reader-tool-group::before {
-    content: none;
+  .reader-group-separator {
+    display: none;
   }
 }
 
 .reader-tool-group>span[aria-hidden="true"] {
   flex: 0 0 12px;
+  min-width: 12px;
   text-align: center;
 }
 
