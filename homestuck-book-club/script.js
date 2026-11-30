@@ -1,4 +1,4 @@
-// Spoiler-aware character reference and concept appendix.
+// Spoiler-aware reference browser. The recap reader initializes separately below.
 (() => {
   'use strict';
 
@@ -156,6 +156,10 @@
   let rosterButtons = [];
   let profilePanels = [];
 
+  function shouldFollowNativeLink(event) {
+    return event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0;
+  }
+
   function clampReadingStage(valueOrKey) {
     const requested = stages.find(stage =>
       stage.key === String(valueOrKey) || stage.value === Number(valueOrKey)
@@ -310,7 +314,7 @@
     if (ownEntryId) {
       link.href = `#concept-${ownEntryId}`;
       link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
+        if (shouldFollowNativeLink(event)) return;
         event.preventDefault();
         showAppendixEntry(ownEntryId, { focusSearch: true });
       });
@@ -375,7 +379,7 @@
     return profilePanel;
   }
 
-  function createRosterButton(character, profilePanel, groupId) {
+  function createRosterButton(character, profilePanel) {
     const tab = document.createElement('button');
     tab.type = 'button';
     tab.className = 'roster-button';
@@ -437,6 +441,18 @@
     return tab;
   }
 
+  const profileGridClasses = {
+    'trolls': 'troll-grid',
+    'guardians-sprites': 'guardian-grid',
+    'pre-scratch-sprites': 'guardian-grid',
+    'post-scratch-guardians-sprites': 'guardian-grid',
+    'post-scratch-sprites': 'guardian-grid',
+    'exiles': 'exiles-grid',
+    'agents': 'agents-grid',
+    'felt-associates': 'felt-associates-grid',
+    'midnight-crew': 'midnight-crew-grid'
+  };
+
   function renderCharacters() {
     characterRoster.replaceChildren();
     characterProfiles.replaceChildren();
@@ -472,7 +488,7 @@
       heading.textContent = groupTitle;
       section.append(heading);
       const grid = document.createElement('div');
-      grid.className = `profile-grid ${group.id === 'trolls' ? 'troll-grid' : ['guardians-sprites', 'pre-scratch-sprites', 'post-scratch-guardians-sprites', 'post-scratch-sprites'].includes(group.id) ? 'guardian-grid' : group.id === 'exiles' ? 'exiles-grid' : group.id === 'agents' ? 'agents-grid' : group.id === 'felt-associates' ? 'felt-associates-grid' : group.id === 'midnight-crew' ? 'midnight-crew-grid' : 'kid-grid'}`;
+      grid.className = `profile-grid ${profileGridClasses[group.id] || 'kid-grid'}`;
       // Preserve links to the former combined group at the start of the exiles.
       if (group.id === 'exiles') grid.id = 'exiles-agents';
       section.append(grid);
@@ -482,7 +498,7 @@
       for (const character of groupCharacters) {
         const profilePanel = createCharacterProfile(character, group.id, appendixEntries);
         if (!profilePanel) continue;
-        const tab = createRosterButton(character, profilePanel, group.id);
+        const tab = createRosterButton(character, profilePanel);
         const column = character.rosterColumn || (rosterColumn % 4) + 1;
         if (column <= rosterColumn) rosterRow += 1;
         rosterColumn = column;
@@ -607,7 +623,7 @@
         link.href = characterId ? `#character-${characterId}` : `#concept-${id}`;
         link.textContent = match[0];
         link.addEventListener('click', event => {
-          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
+          if (shouldFollowNativeLink(event)) return;
           event.preventDefault();
           if (characterId) openCharacterProfile(characterId);
           else showAppendixEntry(id, { focusSearch: true });
@@ -664,7 +680,7 @@
         profileLink.textContent = 'View profile.';
         profileLink.setAttribute('aria-label', `View profile: ${variant.term}`);
         profileLink.addEventListener('click', event => {
-          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
+          if (shouldFollowNativeLink(event)) return;
           event.preventDefault();
           openCharacterProfile(characterId);
         });
@@ -813,6 +829,7 @@
   if (initialAppendixEntryId) showAppendixEntry(initialAppendixEntryId, { updateHash: false });
 })();
 
+// Recap reader: slide navigation, source links, panel loading, and printing.
 (() => {
   'use strict';
 
@@ -877,13 +894,14 @@
   function showSlide(nextSlideIndex, updateHash = true) {
     const previousSlideIndex = currentSlideIndex;
     currentSlideIndex = Math.max(0, Math.min(slides.length - 1, nextSlideIndex));
-    const isCover = slides[currentSlideIndex].classList.contains('slide-cover');
-    const page = isCover ? undefined : sourcePagesBySlide.get(slides[currentSlideIndex]);
+    const currentSlide = slides[currentSlideIndex];
+    const isCover = currentSlide.classList.contains('slide-cover');
+    const page = isCover ? undefined : sourcePagesBySlide.get(currentSlide);
     const isLastSlide = currentSlideIndex === slides.length - 1;
     const focusedElement = document.activeElement;
     const focusedSlide = focusedElement.closest('.slide');
     // Move focus before hiding/disabling anything: browsers otherwise reset it to body.
-    if ((focusedSlide && focusedSlide !== slides[currentSlideIndex]) ||
+    if ((focusedSlide && focusedSlide !== currentSlide) ||
       (focusedElement === sourceLink && page === undefined) ||
       (focusedElement === previousButton && currentSlideIndex === 0) ||
       (focusedElement === nextButton && isLastSlide) ||
@@ -897,10 +915,10 @@
       slide.setAttribute('aria-label', `Slide ${n + 1} of ${slides.length}`);
     });
     // Fetch the selected panel and one ahead; other slides stay lazy.
-    loadSlide(slides[currentSlideIndex]);
+    loadSlide(currentSlide);
     loadSlide(slides[currentSlideIndex + 1]);
     slideCounter.textContent = `${currentSlideIndex + 1} / ${slides.length}`;
-    (slides[currentSlideIndex].querySelector('.slide-media') || slides[currentSlideIndex]).append(slideCounter);
+    (currentSlide.querySelector('.slide-media') || currentSlide).append(slideCounter);
     slideCounter.hidden = isCover;
     startOverButton.disabled = isCover;
     sourceLink.hidden = page === undefined;
