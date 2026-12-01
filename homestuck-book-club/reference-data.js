@@ -4788,11 +4788,15 @@ window.HOMESTUCK_REFERENCE = {
           "id": "ancestor",
           "variants": [
             {
-              "from": "act-5-act-2-part-3",
+              "from": "act-5-act-2-part-2",
               "label": "Ancestor",
-              "value": "Mindfang",
+              "value": "Marquise Spinneret Mindfang",
               "sourcePage": 3475,
-              "sourceKind": "visual"
+              "sourceKind": "composite",
+              "sourcePages": [
+                2196,
+                2653
+              ]
             }
           ]
         },
@@ -9354,12 +9358,20 @@ window.HOMESTUCK_REFERENCE = {
           "id": "also-known-as",
           "variants": [
             {
+              "from": "intermission",
+              "value": "Scurrilous Straggler",
+              "sourcePage": 1274,
+              "sourceKind": "composite",
+              "label": "Also known as"
+            },
+            {
               "from": "act-6-act-6-intermission-5",
-              "value": "Robo Jack",
+              "value": "Scurrilous Straggler; Robo Jack",
               "sourcePage": 7521,
               "sourceKind": "composite",
               "sourcePages": [
-                7527
+                7527,
+                1274
               ],
               "label": "Also known as"
             }
@@ -9876,6 +9888,16 @@ window.HOMESTUCK_REFERENCE = {
               "value": "Black Queen of the trolls’ session",
               "sourcePage": 1674,
               "sourceKind": "direct"
+            },
+            {
+              "from": "act-5-act-1",
+              "label": "Formerly",
+              "value": "Black Queen of the trolls' session; Banished Quasiroyal in exile",
+              "sourcePage": 2310,
+              "sourceKind": "composite",
+              "sourcePages": [
+                1674
+              ]
             }
           ]
         },
@@ -10911,9 +10933,14 @@ window.HOMESTUCK_REFERENCE = {
       "name": [
         {
           "from": "act-5-act-2-part-2",
-          "value": "MINDFANG",
+          "value": "MARQUISE SPINNERET MINDFANG",
           "sourcePage": 3506,
-          "sourceKind": "direct"
+          "sourceKind": "composite",
+          "sourcePages": [
+            2196,
+            2653,
+            3475
+          ]
         }
       ],
       "rosterLabel": [
@@ -11085,7 +11112,7 @@ window.HOMESTUCK_REFERENCE = {
             {
               "from": "act-5-act-2-part-3",
               "label": "Formerly",
-              "value": "Imperial executioner",
+              "value": "Executor (imperial executioner)",
               "sourcePage": 4059,
               "sourceKind": "composite",
               "sourcePages": [
@@ -23988,11 +24015,14 @@ window.HOMESTUCK_REFERENCE = {
         {
           "from": "act-4",
           "term": "Jaspersprite",
-          "aliases": [],
+          "aliases": [
+            "Jaspers"
+          ],
           "definition": "Rose's sprite guide, combining her dead cat Jaspers with an eldritch princess doll. Affection and feline distractions accompany his advice. Like the other sprites, he is both a familiar presence from his player's life and a source of guidance within Sburb.",
           "sourcePage": 1626,
           "sourcePages": [
-            1674
+            1674,
+            225
           ],
           "sourceKind": "composite"
         },
@@ -25027,42 +25057,53 @@ window.HOMESTUCK_REFERENCE = {
         {
           "from": "intermission",
           "term": "Spades Slick",
-          "aliases": [],
+          "aliases": [
+            "Scurrilous Straggler"
+          ],
           "definition": "The vindictive leader of the Midnight Crew, raiding the Felt's mansion after their attack on his casino. Revenge suits his short temper and appetite for violence. He directs the gang toward Lord English's secret vault, contending with opponents whose time powers complicate the assault.",
           "sourcePage": 1155,
           "sourcePages": [
-            1172
+            1172,
+            1274
           ],
           "sourceKind": "composite"
         },
         {
           "from": "act-4",
           "term": "Spades Slick",
-          "aliases": [],
+          "aliases": [
+            "Scurrilous Straggler"
+          ],
           "definition": "The short-tempered leader of the Midnight Crew and the trolls' counterpart of Jack Noir. His relish for violent revenge shapes his campaign against the Felt, which belongs to a different session from the kids' struggle against their own increasingly dangerous archagent.",
           "sourcePage": 1155,
           "sourcePages": [
-            1674
+            1674,
+            1274
           ],
           "sourceKind": "composite"
         },
         {
           "from": "act-5-act-2-part-3",
           "term": "Spades Slick",
-          "aliases": [],
+          "aliases": [
+            "Scurrilous Straggler"
+          ],
           "definition": "The Midnight Crew's leader and the trolls' counterpart of Jack Noir. At the climax of Act 5, he shoots Snowman, whose life is tied to the trolls' universe, helping bring about that universe's destruction.",
           "sourcePage": 1155,
           "sourcePages": [
             1674,
             1268,
-            4109
+            4109,
+            1274
           ],
           "sourceKind": "composite"
         },
         {
           "from": "act-6-intermission-2",
           "term": "Spades Slick",
-          "aliases": [],
+          "aliases": [
+            "Scurrilous Straggler"
+          ],
           "definition": "The Midnight Crew's leader and the trolls' counterpart of Jack Noir. After the destruction of his universe, he recuperates with extensive robotic replacements under the author's care. When Lord English invades, the author tries to save Slick by throwing his hospital bed over a balcony.",
           "sourcePage": 4671,
           "sourceKind": "composite",
@@ -25072,13 +25113,16 @@ window.HOMESTUCK_REFERENCE = {
             4798,
             4799,
             1674,
-            1155
+            1155,
+            1274
           ]
         },
         {
           "from": "act-6-intermission-5",
           "term": "Spades Slick",
-          "aliases": [],
+          "aliases": [
+            "Scurrilous Straggler"
+          ],
           "definition": "The Midnight Crew's cyborg leader takes Lord English's Golden Cuestaff and uses Die's doll to bring back the Felt. He becomes their new boss and recruits Ms. Paint into the vacant eight-spot. After escaping Doc Scratch's apartment, he flies toward the new session with the gang stored inside Biscuits's oven.",
           "sourcePage": 6117,
           "sourceKind": "composite",
@@ -25090,13 +25134,15 @@ window.HOMESTUCK_REFERENCE = {
             6144,
             6149,
             6150,
-            1155
+            1155,
+            1274
           ]
         },
         {
           "from": "act-6-act-6-intermission-5",
           "term": "Spades Slick",
           "aliases": [
+            "Scurrilous Straggler",
             "Robo Jack"
           ],
           "definition": "Vriska nicknames the cybernetic former Midnight Crew leader Robo Jack. He enters the session carrying the Felt and associates in Biscuits's oven, unloads them before Jake, then pursues Lord Jack in his continuing hunt for Lord English. His rocket propulsion and magnifying cyber-eye are demonstrated despite the narrator's objections.",
@@ -25111,13 +25157,15 @@ window.HOMESTUCK_REFERENCE = {
             7974,
             7975,
             8085,
-            1155
+            1155,
+            1274
           ]
         },
         {
           "from": "act-6-act-6-act-6",
           "term": "Spades Slick",
           "aliases": [
+            "Scurrilous Straggler",
             "Robo Jack"
           ],
           "definition": "Spades Slick is the cybernetically rebuilt leader of the Midnight Crew. Slick's pursuit brings him into the fight between Lord Jack, Dave and Dirk. His own attack leaves Dirk caught between the two Jacks. Dave's decisive slash decapitates all three; unlike Dirk, Slick receives no revival in the aftermath.",
@@ -25126,7 +25174,8 @@ window.HOMESTUCK_REFERENCE = {
           "sourcePages": [
             8093,
             8094,
-            1155
+            1155,
+            1274
           ]
         }
       ]
@@ -25256,14 +25305,31 @@ window.HOMESTUCK_REFERENCE = {
           "sourceKind": "composite"
         },
         {
+          "from": "act-5-act-1",
+          "term": "Snowman",
+          "aliases": [
+            "Banished Quasiroyal"
+          ],
+          "definition": "Snowman is the trolls' former Black Queen, known in exile as the Banished Quasiroyal and now associated with the Felt. Maintaining a cold composure, she enjoys intimidating Slick. Her life is bound to the universe: killing her destroys it, making her a uniquely dangerous opponent for him.",
+          "sourcePage": 1674,
+          "sourcePages": [
+            1268,
+            2310
+          ],
+          "sourceKind": "composite"
+        },
+        {
           "from": "act-5-act-2-part-3",
           "term": "Snowman",
-          "aliases": [],
+          "aliases": [
+            "Banished Quasiroyal"
+          ],
           "definition": "The trolls' former Black Queen and a member of the Felt, whose life is tied to their universe. She intimidates Slick without losing her own composure. Spades Slick shoots her during Cascade, bringing her death and that universe's destruction into the Tumor's final countdown.",
           "sourcePage": 1674,
           "sourcePages": [
             1268,
-            4109
+            4109,
+            2310
           ],
           "sourceKind": "composite"
         }
@@ -27434,30 +27500,40 @@ window.HOMESTUCK_REFERENCE = {
       "variants": [
         {
           "from": "act-5-act-2-part-2",
-          "term": "Mindfang",
-          "aliases": [],
-          "definition": "Mindfang is an Alternian pirate fleet commander whose journal preserves much of the ancestors' history. She writes herself as the calculating center of a world of exploits, possessions and rivalries. She records her use of mind control and tangled dealings with other trolls' ancestors, including Darkleer, who makes her a robotic arm. It is both a source for Alternian history and a forceful account of how she wants her own part in it understood.",
+          "term": "Marquise Spinneret Mindfang",
+          "aliases": [
+            "Mindfang",
+            "Marquise Mindfang"
+          ],
+          "definition": "Marquise Spinneret Mindfang is an Alternian pirate fleet commander whose journal preserves much of the ancestors' history. She writes herself as the calculating center of a world of exploits, possessions and rivalries. She records her use of mind control and tangled dealings with other trolls' ancestors, including Darkleer, who makes her a robotic arm. It is both a source for Alternian history and a forceful account of how she wants her own part in it understood.",
           "sourcePage": 3475,
           "sourcePages": [
             3506,
             3748,
             3749,
             3756,
-            3507
+            3507,
+            2196,
+            2653
           ],
           "sourceKind": "composite"
         },
         {
           "from": "act-6-intermission-2",
-          "term": "Mindfang",
-          "aliases": [],
-          "definition": "Mindfang is an Alternian pirate fleet commander whose journal preserves much of the ancestors' history. Her journal gives her exploits a calculating, possessive voice that continues to shape how others encounter Alternian history. Aranea identifies herself as the pre-Scratch counterpart who would become the pirate in the later world. Watching that life does not make it her own: the ghost's fascination and the commander's recorded ambitions belong to distinct people, even when their resemblance invites comparison.",
+          "term": "Marquise Spinneret Mindfang",
+          "aliases": [
+            "Mindfang",
+            "Marquise Mindfang"
+          ],
+          "definition": "Marquise Spinneret Mindfang is an Alternian pirate fleet commander whose journal preserves much of the ancestors' history. Her journal gives her exploits a calculating, possessive voice that continues to shape how others encounter Alternian history. Aranea identifies herself as the pre-Scratch counterpart who would become the pirate in the later world. Watching that life does not make it her own: the ghost's fascination and the commander's recorded ambitions belong to distinct people, even when their resemblance invites comparison.",
           "sourcePage": 4769,
           "sourceKind": "composite",
           "sourcePages": [
             4777,
             3475,
-            3507
+            3507,
+            2196,
+            2653
           ]
         }
       ]
@@ -27470,8 +27546,13 @@ window.HOMESTUCK_REFERENCE = {
         {
           "from": "act-5-act-2-part-2",
           "term": "Darkleer",
-          "aliases": [],
-          "definition": "Darkleer is an exiled Alternian troll and a skilled machinist. Mindfang finds him withdrawn and melancholy, but making her replacement arm gives him a welcome distraction. His refuge also conceals her cue ball from Doc Scratch, whose awareness cannot reach the area surrounding him.",
+          "aliases": [
+            "The Expatriate",
+            "Expatriate",
+            "The Expatri8",
+            "Expatri8"
+          ],
+          "definition": "Known as the Expatriate, Darkleer is an exiled Alternian troll and a skilled machinist. Mindfang finds him withdrawn and melancholy, but making her replacement arm gives him a welcome distraction. His refuge also conceals her cue ball from Doc Scratch, whose awareness cannot reach the area surrounding him.",
           "sourcePage": 3754,
           "sourcePages": [
             3756,
@@ -27482,12 +27563,22 @@ window.HOMESTUCK_REFERENCE = {
         {
           "from": "act-5-act-2-part-3",
           "term": "Darkleer",
-          "aliases": [],
-          "definition": "Darkleer is a former imperial executioner whose decision to spare the Disciple leads to exile. Mindfang later encounters a melancholy machinist whose help includes making her a robotic arm. His ability to conceal nearby objects from Doc Scratch also makes his refuge valuable. A refusal to carry out one death changes both his own life and what survives of the Signless's movement.",
+          "aliases": [
+            "The Expatriate",
+            "Expatriate",
+            "The Expatri8",
+            "Expatri8",
+            "The Executor",
+            "Executor",
+            "The E%ecutor",
+            "E%ecutor"
+          ],
+          "definition": "Darkleer is an exiled Alternian executioner once called the Executor, banished after sparing the Disciple. Mindfang later encounters a melancholy machinist whose help includes making her a robotic arm. His ability to conceal nearby objects from Doc Scratch also makes his refuge valuable. A refusal to carry out one death changes both his own life and what survives of the Signless's movement.",
           "sourcePage": 4059,
           "sourcePages": [
             3756,
-            3757
+            3757,
+            3754
           ],
           "sourceKind": "composite"
         }
