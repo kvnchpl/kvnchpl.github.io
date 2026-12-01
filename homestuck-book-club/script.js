@@ -879,7 +879,7 @@
     const [, section, , paddedPage] = match;
     const page = Number(paddedPage);
     if (!Number.isSafeInteger(page) || page < 1) return;
-    const sectionLabel = /^R/i.test(section) ? `Recap ${Number(section.slice(1))}` :
+    const sectionLabel = /^R/i.test(section) ? `Recap #${Number(section.slice(1))}` :
       section.match(/[AI]\d+/gi).map(part =>
         `${/^I/i.test(part) ? 'Intermission' : 'Act'} ${part.slice(1)}`).join(', ');
     if (!img.hasAttribute('alt')) img.alt = `Homestuck ${sectionLabel}, page ${page}`;

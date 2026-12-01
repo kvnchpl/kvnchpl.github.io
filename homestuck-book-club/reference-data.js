@@ -860,7 +860,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-4",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Heir of Breath",
               "sourcePage": 1674,
               "sourceKind": "direct"
@@ -1242,7 +1242,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-4",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Seer of Light",
               "sourcePage": 1674,
               "sourceKind": "direct"
@@ -1602,7 +1602,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-4",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Knight of Time",
               "sourcePage": 1674,
               "sourceKind": "direct"
@@ -1956,7 +1956,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-4",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Witch of Space",
               "sourcePage": 1674,
               "sourceKind": "direct"
@@ -2456,7 +2456,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-5-act-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Maid of Time",
               "sourcePage": 2540,
               "sourceKind": "direct"
@@ -2753,7 +2753,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-5-act-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Page of Breath",
               "sourcePage": 2348,
               "sourceKind": "direct"
@@ -2995,7 +2995,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-5-act-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Mage of Doom",
               "sourcePage": 2514,
               "sourceKind": "direct"
@@ -3259,7 +3259,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-5-act-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Knight of Blood",
               "sourcePage": 2059,
               "sourceKind": "direct"
@@ -3578,7 +3578,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-5-act-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Rogue of Heart",
               "sourcePage": 2532,
               "sourceKind": "direct"
@@ -3782,7 +3782,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-5-act-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Sylph of Space",
               "sourcePage": 2565,
               "sourceKind": "direct"
@@ -4150,7 +4150,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-5-act-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Seer of Mind",
               "sourcePage": 2523,
               "sourceKind": "direct"
@@ -4570,7 +4570,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-5-act-2-part-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Thief of Light",
               "sourcePage": 3238,
               "sourceKind": "direct"
@@ -4905,7 +4905,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-5-act-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Heir of Void",
               "sourcePage": 2540,
               "sourceKind": "direct"
@@ -5167,7 +5167,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-5-act-2-part-2",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Bard of Rage",
               "sourcePage": 3360,
               "sourceKind": "direct"
@@ -5508,7 +5508,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-5-act-2-part-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Prince of Hope",
               "sourcePage": 3046,
               "sourceKind": "direct"
@@ -5713,7 +5713,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-5-act-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Witch of Life",
               "sourcePage": 2466,
               "sourceKind": "direct"
@@ -10112,7 +10112,7 @@ window.HOMESTUCK_REFERENCE = {
               "sourcePage": 5263,
               "sourceKind": "direct",
               "from": "act-6-intermission-3",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -11699,14 +11699,14 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-6-act-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Hero of Life",
               "sourcePage": 4144,
               "sourceKind": "direct"
             },
             {
               "from": "act-6-intermission-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Maid of Life",
               "sourcePage": 4401,
               "sourceKind": "composite",
@@ -12107,7 +12107,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-6-act-2",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Rogue of Void",
               "sourcePage": 4514,
               "sourceKind": "direct"
@@ -12604,7 +12604,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-6-act-2",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Prince of Heart",
               "sourcePage": 4564,
               "sourceKind": "direct"
@@ -12956,14 +12956,14 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-6-act-1",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Page",
               "sourcePage": 4215,
               "sourceKind": "direct"
             },
             {
               "from": "act-6-act-3",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Page of Hope",
               "sourcePage": 4875,
               "sourceKind": "direct"
@@ -13328,7 +13328,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-6-act-3",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Muse of Space",
               "sourcePage": 5093,
               "sourceKind": "direct"
@@ -13614,7 +13614,7 @@ window.HOMESTUCK_REFERENCE = {
               "value": "Muse of Space",
               "sourcePage": 7615,
               "sourceKind": "composite",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -14686,7 +14686,7 @@ window.HOMESTUCK_REFERENCE = {
           "variants": [
             {
               "from": "act-6-act-3",
-              "label": "Title",
+              "label": "Hero title",
               "value": "Hero of Time",
               "sourcePage": 5109,
               "sourceKind": "direct"
@@ -14699,7 +14699,7 @@ window.HOMESTUCK_REFERENCE = {
                 5093
               ],
               "from": "act-6-intermission-3",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -15237,7 +15237,7 @@ window.HOMESTUCK_REFERENCE = {
               "sourcePage": 5398,
               "sourceKind": "direct",
               "from": "act-6-intermission-3",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -15336,7 +15336,7 @@ window.HOMESTUCK_REFERENCE = {
               "sourcePage": 5398,
               "sourceKind": "direct",
               "from": "act-6-intermission-3",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -15459,7 +15459,7 @@ window.HOMESTUCK_REFERENCE = {
               "sourcePage": 5308,
               "sourceKind": "direct",
               "from": "act-6-intermission-3",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -15573,7 +15573,7 @@ window.HOMESTUCK_REFERENCE = {
               "sourcePage": 5263,
               "sourceKind": "direct",
               "from": "act-6-intermission-3",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -15684,7 +15684,7 @@ window.HOMESTUCK_REFERENCE = {
               "sourcePage": 5308,
               "sourceKind": "direct",
               "from": "act-6-intermission-3",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -15810,7 +15810,7 @@ window.HOMESTUCK_REFERENCE = {
               "sourcePage": 5263,
               "sourceKind": "direct",
               "from": "act-6-intermission-3",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -15948,7 +15948,7 @@ window.HOMESTUCK_REFERENCE = {
               "sourcePage": 5263,
               "sourceKind": "direct",
               "from": "act-6-intermission-3",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -16129,7 +16129,7 @@ window.HOMESTUCK_REFERENCE = {
               "value": "Sylph of Light",
               "sourcePage": 4775,
               "sourceKind": "direct",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -16368,7 +16368,7 @@ window.HOMESTUCK_REFERENCE = {
               "sourcePage": 5398,
               "sourceKind": "direct",
               "from": "act-6-intermission-3",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -16491,7 +16491,7 @@ window.HOMESTUCK_REFERENCE = {
               "sourcePage": 5308,
               "sourceKind": "direct",
               "from": "act-6-intermission-3",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -16632,7 +16632,7 @@ window.HOMESTUCK_REFERENCE = {
               "sourcePage": 5308,
               "sourceKind": "direct",
               "from": "act-6-intermission-3",
-              "label": "Title"
+              "label": "Hero title"
             }
           ]
         },
@@ -16778,7 +16778,7 @@ window.HOMESTUCK_REFERENCE = {
               "value": "Thief of Life",
               "sourcePage": 4778,
               "sourceKind": "composite",
-              "label": "Title",
+              "label": "Hero title",
               "sourcePages": [
                 4751,
                 4758
