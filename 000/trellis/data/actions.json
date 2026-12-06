@@ -79,8 +79,7 @@
       "plantType": null,
       "growthStage": null,
       "growthProgress": 0,
-      "readyToHarvest": false,
-      "moisture": 0
+      "readyToHarvest": false
     },
     "timeIncrement": 5
   },
