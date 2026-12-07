@@ -1,6 +1,6 @@
 import {debugHelp} from './debug.js';
 
-export function createDebugWindow({execute, exportGarden, blocked, onClose}) {
+export function createDebugWindow({execute, exportGarden, blocked, onClose, helpText=debugHelp}) {
     const dialog=document.getElementById('debug-window'), input=document.getElementById('debug-command'), output=document.getElementById('debug-output');
     let returnFocus=null;
     const lines=[];
@@ -11,7 +11,7 @@ export function createDebugWindow({execute, exportGarden, blocked, onClose}) {
     function open() {
         if(blocked() || dialog.open) return;
         returnFocus=document.activeElement;
-        if(!lines.length) log(debugHelp);
+        if(!lines.length) log(helpText);
         dialog.showModal(); input.focus();
     }
     function run(line) {log(`> ${line}\n${execute(line)}`);input.value='';input.focus();}
