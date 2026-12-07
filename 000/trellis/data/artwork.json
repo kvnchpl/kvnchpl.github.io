@@ -300,5 +300,8 @@
       }
     }
   },
-  "version": 1
+  "version": 1,
+  "speciesAliases": {
+    "poleBean": "beans"
+  }
 }

@@ -74,7 +74,8 @@
       "corn": "Corn",
       "walnut": "Walnut",
       "sugarMaple": "Sugar Maple",
-      "milkweed": "Milkweed"
+      "milkweed": "Milkweed",
+      "poleBean": "Pole bean"
     },
     "yields": {
       "strawberry": "Strawberries",

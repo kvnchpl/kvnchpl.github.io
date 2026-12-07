@@ -120,5 +120,23 @@
     "id": "milkweed",
     "sourceIds": [],
     "evidenceStatus": "prototype-placeholder"
+  },
+  "poleBean": {
+    "growthStages": [
+      "sprout",
+      "flower",
+      "pod"
+    ],
+    "growthTime": 2,
+    "harvestable": true,
+    "moistureUse": 4,
+    "fertilityUse": 2,
+    "id": "poleBean",
+    "sourceIds": [
+      "oneida-companion-planting",
+      "cornell-three-sisters"
+    ],
+    "evidenceStatus": "prototype-placeholder",
+    "growthHabit": "climbing"
   }
 }

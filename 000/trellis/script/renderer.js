@@ -1,3 +1,4 @@
+import {supportRelations} from './relationships.js';
 import {artworkProfile, artworkPaths} from './artwork.js';
 import {visualVariant} from './random.js';
 
@@ -25,7 +26,7 @@ export function createRenderer({rules, presentation: display, artwork}, getState
 
     function imageFor(tile, x, y) {
         const plant = Boolean(tile.plantType);
-        const variants = plant ? cache.plants[tile.plantType]?.[tile.growthStage] : cache.tiles[tile.tile];
+        const variants = plant ? cache.plants[artwork.speciesAliases?.[tile.plantType]??tile.plantType]?.[tile.growthStage] : cache.tiles[tile.tile];
         if (!variants?.length) return null;
         const legacy = plant ? tile.plantVariant : tile.tileVariant;
         const index = legacy == null ? visualVariant(getState().seed, `${x},${y}:${plant ? tile.plantType+':'+tile.growthStage : tile.tile}`, variants.length) : legacy % variants.length;
@@ -65,6 +66,13 @@ export function createRenderer({rules, presentation: display, artwork}, getState
             const image = imageFor(tile,x,y);
             if (image) ctx.drawImage(image,sx*tileSize,sy*tileSize,tileSize,tileSize);
             else { ctx.fillStyle = display.tiles.colors[tile.tile] ?? display.tiles.colors.default; ctx.fillRect(sx*tileSize,sy*tileSize,tileSize,tileSize); }
+        }
+        // Selection reveals available support, not an animated vine or a resource bonus.
+        ctx.strokeStyle='#b6df8a';ctx.lineWidth=2;
+        for(const relation of supportRelations(state,rules,state.selector.x,state.selector.y))for(const target of relation.available) {
+            if(!state.revealed[`${target.x},${target.y}`])continue;
+            ctx.beginPath();ctx.moveTo((state.selector.x-startX+.5)*tileSize,(state.selector.y-startY+.5)*tileSize);
+            ctx.lineTo((target.x-startX+.5)*tileSize,(target.y-startY+.5)*tileSize);ctx.stroke();
         }
         const size = tileSize * display.playerSize, offset = (tileSize-size)/2;
         ctx.fillStyle = display.playerColor;

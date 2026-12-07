@@ -67,9 +67,10 @@ export function validateDefinitions({world, species, relationships, actions, pre
     check(positive(presentation.viewport.tiles), 'display dimensions');
     for (const id of world.tileTypes) check(presentation.tiles.colors[id], `terrain display ${id}`);
     for (const [id, def] of Object.entries(species)) {
-        keys(def,['id','growthStages','growthTime','harvestable','moistureUse','fertilityUse','sourceIds','evidenceStatus','moistureResponse'],`species fields ${id}`);
+        keys(def,['id','growthStages','growthTime','harvestable','moistureUse','fertilityUse','sourceIds','evidenceStatus','moistureResponse','growthHabit'],`species fields ${id}`);
         check(unique(def.growthStages) && def.growthStages.every(text), `species stages ${id}`);
         check(def.evidenceStatus === 'prototype-placeholder', `species rate evidence ${id}`);
+        if(def.growthHabit!==undefined)check(def.growthHabit==='climbing',`growth habit ${id}`);
         check(def.id === id && positive(def.growthTime) && def.growthStages.length > 0 && new Set(def.growthStages).size === def.growthStages.length, `species ${id}`);
         check(typeof def.harvestable === 'boolean' && Number.isFinite(def.moistureUse) && def.moistureUse >= 0 && Number.isFinite(def.fertilityUse) && def.fertilityUse >= 0, `species rates ${id}`);
         check(presentation.plants.labels[id], `species display ${id}`);
@@ -86,12 +87,18 @@ export function validateDefinitions({world, species, relationships, actions, pre
     check(Array.isArray(relationships), 'relationships');
     const relationshipIds = new Set();
     for (const relationship of relationships) {
-        keys(relationship,['id','speciesIds','sourceIds'], 'relationship fields');
+        keys(relationship,['id','kind','speciesIds','climber','supporter','supportStages','adjacency','sourceIds','evidenceStatus','explanation','modelNote'], 'relationship fields');
         check(unique(relationship.speciesIds) && unique(relationship.sourceIds), 'relationship references');
         check(text(relationship.id) && typeof relationship.id === 'string' && !relationshipIds.has(relationship.id), 'relationship identifier');
         relationshipIds.add(relationship.id);
         check(relationship.speciesIds.length > 1 && relationship.speciesIds.every(id => Object.hasOwn(species, id)), 'relationship species');
         check(relationship.sourceIds.length > 0 && relationship.sourceIds.every(id => Object.hasOwn(sources, id)), 'relationship sources');
+        check(relationship.kind==='climbing-support'&&relationship.adjacency==='orthogonal','relationship kind/adjacency');
+        check(relationship.speciesIds.length===2&&relationship.climber!==relationship.supporter&&relationship.speciesIds.includes(relationship.climber)&&relationship.speciesIds.includes(relationship.supporter),'relationship roles');
+        check(species[relationship.climber]?.growthHabit==='climbing','relationship climber habit');
+        check(Array.isArray(relationship.supportStages)&&relationship.supportStages.length>0&&unique(relationship.supportStages)&&relationship.supportStages.every(stage=>species[relationship.supporter]?.growthStages.includes(stage)),'support stages');
+        check(relationship.evidenceStatus==='source-informed-simplification'&&text(relationship.explanation)&&text(relationship.modelNote),'relationship interpretation');
+
     }
     for (const [id, source] of Object.entries(sources)) {
         keys(source,['title','attribution','url'], `source fields ${id}`);

@@ -427,3 +427,9 @@ canvas {
 a,a:visited{color:#fff;text-decoration:underline;text-underline-offset:.15em;text-transform:uppercase}
 a:hover,a:focus-visible{text-transform:lowercase}
 :focus-visible{outline:2px dotted currentColor;outline-offset:5px}
+
+#relationship-care {border-top:1px solid #777;margin-top:12px;padding-top:12px;line-height:1.5;overflow-wrap:anywhere;}
+#relationship-care[hidden] {display:none;}
+#relationship-care p {margin:8px 0;}
+#relationship-care summary {cursor:pointer;min-height:44px;padding:10px 0;}
+#relationship-sources a {display:block;margin:8px 0;}

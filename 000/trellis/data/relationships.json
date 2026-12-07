@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "corn-pole-bean-support",
+    "kind": "climbing-support",
+    "speciesIds": [
+      "corn",
+      "poleBean"
+    ],
+    "climber": "poleBean",
+    "supporter": "corn",
+    "supportStages": [
+      "stalk",
+      "cob"
+    ],
+    "adjacency": "orthogonal",
+    "sourceIds": [
+      "oneida-companion-planting",
+      "cornell-three-sisters"
+    ],
+    "evidenceStatus": "source-informed-simplification",
+    "explanation": "The Oneida Indian Nation describes corn stalks supporting twining pole beans within its account of Haudenosaunee Three Sisters planting. Cornell gives a practical example of establishing corn before adding pole beans.",
+    "modelNote": "Trellis marks support availability across one touching tile when corn reaches stalk or cob. This grid distance and stage threshold are authored game rules, not inches or planting dates. Availability does not change growth, yield or fertility. Only this physical relationship is represented, not the complete Three Sisters practice or community endorsement. Pole bean rates and borrowed bean artwork remain placeholders. Attachment, stalk strength and vine load are not simulated."
+  }
+]

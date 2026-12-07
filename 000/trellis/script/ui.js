@@ -1,3 +1,4 @@
+import {supportRelations} from './relationships.js';
 import {growthPausedForMoisture} from './state.js';
 import {evaluateCondition, getBlockedActionMessages} from './actions.js';
 
@@ -112,6 +113,24 @@ export function createUI({rules, presentation: display, strings, sources}, rende
                 link.textContent = `${source.title} — ${source.attribution}`;
                 $('care-sources').append(link);
             }
+        }
+        const relation=supportRelations(state,rules,state.selector.x,state.selector.y)[0],relationship=$('relationship-care');
+        relationship.hidden=!relation;
+        const relationshipKey=relation?`${tile.plantType}:${relation.definition.id}`:'';
+        if(relationship.dataset.relationship!==relationshipKey)relationship.querySelector('details').open=false;
+        relationship.dataset.relationship=relationshipKey;
+        if(relation) {
+            const r=relation.definition;
+            $('relationship-status').textContent=relation.role==='climber'
+                ?relation.available.length?`Corn support available: ${relation.available.length} touching stalk${relation.available.length===1?'':'s'}.`
+                    :relation.nearby.length?'Nearby corn is still too young for this support indicator.':'No sturdy corn support beside this pole bean.'
+                :relation.ready?relation.available.length?`Qualifying corn support beside ${relation.available.length} pole bean${relation.available.length===1?'':'s'}.`:'This corn qualifies for the support indicator; no pole bean is on a touching tile.'
+                    :'This corn is too young for the support indicator.';
+            $('relationship-explanation').textContent=r.explanation;
+            $('relationship-model-note').textContent=r.modelNote+' A pale green connector marks available support when either plant is selected. Other supports are not evaluated.';
+            $('relationship-art-note').textContent=relation.role==='climber'?'Pole bean is an explicitly climbing type. Generic Beans keep their unspecified habit. Pole bean currently reuses generic bean sprites.':'';
+            $('relationship-sources').replaceChildren();
+            for(const id of r.sourceIds){const source=sources[id],link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=`${source.title} — ${source.attribution}`;$('relationship-sources').append(link);}
         }
         const actions = $('tile-actions'); actions.replaceChildren();
         for (const [name, def] of Object.entries(rules.actions).sort(([a],[b]) => Number(display.keyBindings.actions[a])-Number(display.keyBindings.actions[b]))) {
