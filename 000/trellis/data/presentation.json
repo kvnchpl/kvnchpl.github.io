@@ -1,9 +1,9 @@
 {
   "saveSizeWarningKB": 750,
   "saveSizeCriticalKB": 950,
-  "playerColor": "#FFD700",
-  "playerSize": 0.6,
-  "selectorColor": "#00FFFF",
+  "playerColor": "#ffe4a3",
+  "playerSize": 0.65,
+  "selectorColor": "#7de4e0",
   "viewport": {
     "tiles": 11
   },
@@ -34,11 +34,14 @@
   },
   "tiles": {
     "colors": {
-      "soil": "#5A381E",
-      "tilled": "#A0522D",
-      "grass": "#4CAF50",
-      "rock": "#888888",
-      "default": "#333333"
+      "soil": "#34272c",
+      "tilled": "#654136",
+      "grass": "#173b36",
+      "rock": "#293741",
+      "default": "#333333",
+      "rockySoil": "#654136",
+      "wildflowers": "#173b36",
+      "water": "#173b50"
     },
     "detailsOrder": [
       "tile",
@@ -62,7 +65,10 @@
       "mulch": "Mulched",
       "readyToHarvest": "Ready to Harvest",
       "plantType": "Plant",
-      "growthStage": "Growth Stage"
+      "growthStage": "Growth Stage",
+      "rockySoil": "Stony Soil",
+      "wildflowers": "Wildflower Patch",
+      "water": "Water"
     }
   },
   "plants": {

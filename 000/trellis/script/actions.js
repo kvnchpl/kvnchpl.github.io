@@ -1,9 +1,13 @@
+import { isSoil } from "./terrain.js";
 export function resetPlantState(tile) {
-    Object.assign(tile, {
-        plantType: null, growthStage: null, growthProgress: 0,
-        readyToHarvest: false, plantVariant: null
-    });
-    return tile;
+  Object.assign(tile, {
+    plantType: null,
+    growthStage: null,
+    growthProgress: 0,
+    readyToHarvest: false,
+    plantVariant: null,
+  });
+  return tile;
 }
 
 /**
@@ -14,23 +18,23 @@ export function resetPlantState(tile) {
  * @returns {boolean} true if all conditions are met
  */
 export function evaluateCondition(tile, condition) {
-    if (!condition) return true;
+  if (!condition) return true;
 
-    if (condition.or && Array.isArray(condition.or)) {
-        return condition.or.some(sub => evaluateCondition(tile, sub));
+  if (condition.or && Array.isArray(condition.or)) {
+    return condition.or.some((sub) => evaluateCondition(tile, sub));
+  }
+
+  return Object.entries(condition).every(([key, val]) => {
+    if (typeof val === "object" && val !== null) {
+      if ("lt" in val) return tile[key] < val.lt;
+      if ("gt" in val) return tile[key] > val.gt;
+      if ("not" in val) return tile[key] !== val.not;
+      // nested AND in object
+      return evaluateCondition(tile[key], val);
+    } else {
+      return tile[key] === val;
     }
-
-    return Object.entries(condition).every(([key, val]) => {
-        if (typeof val === "object" && val !== null) {
-            if ("lt" in val) return tile[key] < val.lt;
-            if ("gt" in val) return tile[key] > val.gt;
-            if ("not" in val) return tile[key] !== val.not;
-            // nested AND in object
-            return evaluateCondition(tile[key], val);
-        } else {
-            return tile[key] === val;
-        }
-    });
+  });
 }
 
 /**
@@ -41,24 +45,32 @@ export function evaluateCondition(tile, condition) {
  * @returns {Object} The new tile object after applying effects.
  */
 export function applyActionEffects(tile, actionDef, config) {
-    const newTile = {
-        ...tile
-    };
-    Object.entries(actionDef.effect).forEach(([key, change]) => {
-        if (change !== null && typeof change === 'object') {
-            if ('inc' in change) {
-                newTile[key] = Math.min(config[`${key}Range`].max, tile[key] + change.inc);
-            }
-            if ('dec' in change) {
-                newTile[key] = Math.max(config[`${key}Range`].min, tile[key] - change.dec);
-            }
-        } else {
-            newTile[key] = change;
-        }
-    });
-    if (!newTile.plantType) resetPlantState(newTile);
-    if (newTile.tile !== tile.tile) newTile.tileVariant = null;
-    return newTile;
+  const newTile = {
+    ...tile,
+  };
+  Object.entries(actionDef.effect).forEach(([key, change]) => {
+    if (change !== null && typeof change === "object") {
+      if ("inc" in change) {
+        newTile[key] = Math.min(
+          config[`${key}Range`].max,
+          tile[key] + change.inc,
+        );
+      }
+      if ("dec" in change) {
+        newTile[key] = Math.max(
+          config[`${key}Range`].min,
+          tile[key] - change.dec,
+        );
+      }
+    } else {
+      newTile[key] = change;
+    }
+  });
+  // Excluded-surface placeholders are not a measured stock transferable to soil.
+  if (newTile.tile === "soil" && !isSoil(tile)) newTile.moisture = 0;
+  if (!newTile.plantType) resetPlantState(newTile);
+  if (newTile.tile !== tile.tile) newTile.tileVariant = null;
+  return newTile;
 }
 
 /**
@@ -71,72 +83,80 @@ export function applyActionEffects(tile, actionDef, config) {
  * @returns {string[]} Array of human-readable messages
  */
 export function getBlockedActionMessages(tile, actionDef, strings) {
-    if (!tile || !actionDef || !strings?.messages?.blockedAction) return [];
+  if (!tile || !actionDef || !strings?.messages?.blockedAction) return [];
 
-    const actionName = actionDef.name;
-    const blockedStrings = strings.messages.blockedAction[actionName] || {};
-    const keyMap = strings.conditionKeyMap || {};
-    const blockedKeyMap = strings.blockedKeyMap || {};
+  const actionName = actionDef.name;
+  const blockedStrings = strings.messages.blockedAction[actionName] || {};
+  const keyMap = strings.conditionKeyMap || {};
+  const blockedKeyMap = strings.blockedKeyMap || {};
 
-    function collectFailedConditions(tile, condition) {
-        if (!condition) return [];
+  function collectFailedConditions(tile, condition) {
+    if (!condition) return [];
 
-        // OR condition: fail only if all subconditions fail
-        if (condition.or && Array.isArray(condition.or)) {
-            const subFailed = condition.or.map(sub => collectFailedConditions(tile, sub));
-            if (subFailed.every(f => f.length > 0)) return subFailed.flat();
-            return [];
-        }
-
-        const failed = [];
-        for (const [key, val] of Object.entries(condition)) {
-            const tileVal = tile[key];
-            if (val && typeof val === 'object' && !Array.isArray(val)) {
-                if ('lt' in val && !(tileVal < val.lt)) failed.push({ key, type: 'lt' });
-                else if ('gt' in val && !(tileVal > val.gt)) failed.push({ key, type: 'gt' });
-                else if ('not' in val && tileVal === val.not) failed.push({ key, type: 'not' });
-                else failed.push(...collectFailedConditions(tileVal, val));
-            } else if (tileVal !== val) {
-                failed.push({ key, value: val });
-            }
-        }
-        return failed;
+    // OR condition: fail only if all subconditions fail
+    if (condition.or && Array.isArray(condition.or)) {
+      const subFailed = condition.or.map((sub) =>
+        collectFailedConditions(tile, sub),
+      );
+      if (subFailed.every((f) => f.length > 0)) return subFailed.flat();
+      return [];
     }
 
-    const failedConditions = collectFailedConditions(tile, actionDef.condition);
-
-    const actionKeyMap = blockedKeyMap[actionName] || {};
-
-    // First pass: collect explicit per-action blocked reasons
-    const explicitBlockedMessages = failedConditions
-        .map(f => {
-            const mapVal = actionKeyMap[f.key];
-            if (typeof mapVal === 'string') return blockedStrings[mapVal];
-            if (mapVal && typeof mapVal === 'object') {
-                const tileValue = tile[f.key];
-                if (tileValue !== undefined && mapVal[tileValue]) {
-                    return blockedStrings[mapVal[tileValue]];
-                }
-            }
-            return null;
-        })
-        .filter(Boolean);
-
-    if (explicitBlockedMessages.length > 0) {
-        return [...new Set(explicitBlockedMessages)];
+    const failed = [];
+    for (const [key, val] of Object.entries(condition)) {
+      const tileVal = tile[key];
+      if (val && typeof val === "object" && !Array.isArray(val)) {
+        if ("lt" in val && !(tileVal < val.lt))
+          failed.push({ key, type: "lt" });
+        else if ("gt" in val && !(tileVal > val.gt))
+          failed.push({ key, type: "gt" });
+        else if ("not" in val && tileVal === val.not)
+          failed.push({ key, type: "not" });
+        else failed.push(...collectFailedConditions(tileVal, val));
+      } else if (tileVal !== val) {
+        failed.push({ key, value: val });
+      }
     }
+    return failed;
+  }
 
-    const fallbackBlockedMessages = failedConditions.map(f => {
-        // Then try conditionKeyMap
-        if (f.type && keyMap[f.key]?.[f.type]) return keyMap[f.key][f.type];
-        if (f.value !== undefined && keyMap[f.key]?.[f.value] !== undefined) return keyMap[f.key][f.value];
+  const failedConditions = collectFailedConditions(tile, actionDef.condition);
 
-        // Last fallback: dev warning
-        console.warn(`Unmapped blocked condition for action '${actionName}':`, f);
-        return null;
-    }).filter(Boolean);
+  const actionKeyMap = blockedKeyMap[actionName] || {};
 
-    return [...new Set(fallbackBlockedMessages)]; // remove duplicates and falsy
+  // First pass: collect explicit per-action blocked reasons
+  const explicitBlockedMessages = failedConditions
+    .map((f) => {
+      const mapVal = actionKeyMap[f.key];
+      if (typeof mapVal === "string") return blockedStrings[mapVal];
+      if (mapVal && typeof mapVal === "object") {
+        const tileValue = tile[f.key];
+        if (tileValue !== undefined && mapVal[tileValue]) {
+          return blockedStrings[mapVal[tileValue]];
+        }
+      }
+      return null;
+    })
+    .filter(Boolean);
+
+  if (explicitBlockedMessages.length > 0) {
+    return [...new Set(explicitBlockedMessages)];
+  }
+
+  const fallbackBlockedMessages = failedConditions
+    .map((f) => {
+      // Then try conditionKeyMap
+      if (f.type && keyMap[f.key]?.[f.type]) return keyMap[f.key][f.type];
+      if (f.value !== undefined && keyMap[f.key]?.[f.value] !== undefined)
+        return keyMap[f.key][f.value];
+
+      // Last fallback: dev warning
+      console.warn(`Unmapped blocked condition for action '${actionName}':`, f);
+      return null;
+    })
+    .filter(Boolean);
+
+  return [...new Set(fallbackBlockedMessages)]; // remove duplicates and falsy
 }
 
 /**
@@ -148,36 +168,65 @@ export function getBlockedActionMessages(tile, actionDef, strings) {
  * @param {Object} dailyStats - Object to track daily stats (optional).
  * @returns {Object} Result object with success boolean and optional messages or plantModal.
  */
-export function attemptActionOnTile(tile, actionLabel, config, strings, dailyStats) {
-    const actionDef = config.actions[actionLabel];
-    if (!actionDef) return false;
+export function attemptActionOnTile(
+  tile,
+  actionLabel,
+  config,
+  strings,
+  dailyStats,
+) {
+  const actionDef = config.actions[actionLabel];
+  if (!actionDef) return false;
 
-    const valid = evaluateCondition(tile, actionDef.condition);
-    if (!valid) {
-        const failedReasons = getBlockedActionMessages(tile, { ...actionDef, name: actionLabel }, strings);
-        return {
-            success: false,
-            message: failedReasons.length > 0 ? failedReasons : "The tile does not meet the requirements for this action."
-        };
-    }
+  const valid = evaluateCondition(tile, actionDef.condition);
+  if (!valid) {
+    const failedReasons = getBlockedActionMessages(
+      tile,
+      { ...actionDef, name: actionLabel },
+      strings,
+    );
+    return {
+      success: false,
+      message:
+        failedReasons.length > 0
+          ? failedReasons
+          : "The tile does not meet the requirements for this action.",
+    };
+  }
 
-    if (actionLabel === 'plant') {
-        return {
-            success: true,
-            plantModal: { tile, x: tile.x, y: tile.y } // delegate to UI to show modal
-        };
-    }
+  if (actionLabel === "plant") {
+    return {
+      success: true,
+      plantModal: { tile, x: tile.x, y: tile.y }, // delegate to UI to show modal
+    };
+  }
 
-    const newTile = applyActionEffects(tile, actionDef, config);
-    Object.assign(tile, newTile); // update tile in place
+  const newTile = applyActionEffects(tile, actionDef, config);
+  Object.assign(tile, newTile); // update tile in place
 
-    // Increment daily stats
-    if (dailyStats) {
-        if (actionLabel === 'till') dailyStats.tilled++;
-        if (actionLabel === 'water') dailyStats.watered++;
-        if (actionLabel === 'fertilize') dailyStats.fertilized++;
-        if (actionLabel === 'harvest') dailyStats.harvested++;
-    }
+  // Increment daily stats
+  if (dailyStats) {
+    if (actionLabel === "till") dailyStats.tilled++;
+    if (actionLabel === "water") dailyStats.watered++;
+    if (actionLabel === "fertilize") dailyStats.fertilized++;
+    if (actionLabel === "harvest") dailyStats.harvested++;
+  }
 
-    return { success: true };
+  return { success: true };
+}
+
+// Costs belong to the opening terrain, before the action changes it.
+export const actionMinutes = (tile, definition) =>
+  definition.timeIncrementByTerrain?.[tile.tile] ?? definition.timeIncrement;
+export function workTime(minutes) {
+  const hours = Math.floor(minutes / 60),
+    rest = minutes % 60;
+  return (
+    [
+      hours ? `${hours} hour${hours === 1 ? "" : "s"}` : "",
+      rest ? `${rest} minute${rest === 1 ? "" : "s"}` : "",
+    ]
+      .filter(Boolean)
+      .join(" ") || "0 minutes"
+  );
 }

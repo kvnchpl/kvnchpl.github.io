@@ -102,6 +102,15 @@
         },
         {
           "tile": "rock"
+        },
+        {
+          "tile": "rockySoil"
+        },
+        {
+          "tile": "wildflowers"
+        },
+        {
+          "tile": "water"
         }
       ]
     },
@@ -113,6 +122,13 @@
       "mulch": false,
       "weeds": false
     },
-    "timeIncrement": 5
+    "timeIncrement": 5,
+    "timeIncrementByTerrain": {
+      "grass": 30,
+      "wildflowers": 30,
+      "rockySoil": 60,
+      "rock": 120,
+      "water": 240
+    }
   }
 }

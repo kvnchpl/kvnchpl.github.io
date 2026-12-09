@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "rechecked": "2026-12-07",
+  "notes": [
+    {
+      "id": "strawberry-water",
+      "title": "Water near strawberry roots",
+      "kind": "horticulture",
+      "plants": [
+        "strawberry"
+      ],
+      "context": "University of Minnesota Extension guidance for strawberry growing. The cited pages were reviewed in 2021; soil and cultivar conditions matter.",
+      "paragraphs": [
+        "Strawberry roots are generally shallow, with their reach affected by soil conditions. The water available around those roots matters to the plant.",
+        "UMN Extension recommends observing soil moisture alongside weather when deciding about irrigation. A plant’s water needs cannot be read from a calendar alone."
+      ],
+      "game": "In this garden, water delivered during an interval contributes to authored growth progress. Look at water requested and supplied in the plant’s account: ending reserve alone does not tell you whether its request was met. The reserve units, compressed weeks, linear progress rule and retained harvest readiness are Trellis choices. They are not irrigation thresholds or a diagnosis of plant health.",
+      "questions": [
+        "After a week of tending or watching, what changed around the strawberry, and what does its water account tell you?"
+      ],
+      "sourceIds": [
+        "umn-strawberry-irrigation",
+        "umn-strawberry-growth"
+      ],
+      "relatedNoteIds": [
+        "soil-cover-water"
+      ]
+    },
+    {
+      "id": "oneida-three-sisters",
+      "title": "The Three Sisters in an Oneida account",
+      "kind": "community-account",
+      "plants": [
+        "corn",
+        "poleBean",
+        "winterSquash"
+      ],
+      "context": "Oneida Indian Nation in New York, a Haudenosaunee nation. This note follows the Nation’s own public account of agricultural and spiritual relationships.",
+      "paragraphs": [
+        "The Oneida Indian Nation’s account describes corn, beans and squash as gifts of the Creator. It connects growing these crops with nourishment and spiritual relationships.",
+        "The account also describes corn supporting twining beans and spreading squash helping retain moisture. The meaning of the planting extends beyond a list of useful effects."
+      ],
+      "game": "Trellis marks available corn support and models an authored squash cover–water tradeoff. Its grid, stages and numerical responses do not represent the full agricultural or spiritual practice. Source attribution does not imply community endorsement of the game. Nitrogen transfer, attachment and ceremonies are not simulated.",
+      "questions": [
+        "What changes when you look at this planting as a set of relationships rather than separate crops?"
+      ],
+      "sourceIds": [
+        "oneida-companion-planting"
+      ],
+      "relatedNoteIds": [
+        "corn-bean-support",
+        "soil-cover-water"
+      ]
+    },
+    {
+      "id": "trellis-attention",
+      "title": "Making room to notice",
+      "kind": "trellis-reflection",
+      "plants": [],
+      "context": "Written for Trellis. These optional questions are artistic invitations, not a community teaching or a horticultural recommendation.",
+      "paragraphs": [
+        "A quiet visit can be an occasion to notice soil, plants and relationships. You can tend, wait, or leave a patch as it is."
+      ],
+      "game": "There is no answer to submit, score to gain or reading checklist to complete. Reading and reflection do not advance the garden.",
+      "questions": [
+        "What might care mean here besides making a plant grow faster?",
+        "What would you like to notice when you return?"
+      ],
+      "sourceIds": []
+    },
+    {
+      "id": "corn-bean-support",
+      "title": "Growing toward support",
+      "kind": "horticulture",
+      "plants": [
+        "corn",
+        "poleBean"
+      ],
+      "context": "NC State Extension distinguishes common-bean growth forms. Sandy Vanno’s Cornell Cooperative Extension Warren County guide describes one practical planting arrangement, updated November 9, 2021. The Oneida account has its own related note.",
+      "paragraphs": [
+        "Common beans include climbing and bush forms. A climbing pole bean needs support; a compact bush bean does not need climbing support. The form matters when planning a planting.",
+        "Cornell’s guide describes one arrangement in which corn establishes before pole beans are planted. This is a practical example, not a universal timetable or a community-authored protocol. Corn variety and growing conditions matter."
+      ],
+      "game": "An eligible neighboring corn stage marks support as available. Trellis does not simulate a bean attaching, a stalk bearing its weight, or a support-related growth bonus or penalty. The grid and eligible stages are authored choices, not a conversion from a real corn height. Unsupported beans can still progress under the current water-only growth rule.",
+      "questions": [
+        "What changes in the support observation as neighboring corn grows—or is removed?"
+      ],
+      "sourceIds": [
+        "nc-common-bean",
+        "cornell-three-sisters"
+      ],
+      "relatedNoteIds": [
+        "oneida-three-sisters"
+      ]
+    },
+    {
+      "id": "soil-cover-water",
+      "title": "Cover, mulch and soil water",
+      "kind": "horticulture",
+      "plants": [
+        "winterSquash",
+        "strawberry"
+      ],
+      "context": "University of Minnesota Extension guidance on applied mulch, alongside FAO’s explanation of evaporation and transpiration. These sources explain processes; they do not calibrate this garden’s water rates.",
+      "paragraphs": [
+        "Applied mulch can reduce evaporation from the soil surface. Materials and growing conditions affect the result. A layer of mulch and a living covering plant are different kinds of cover.",
+        "Living leaves can shade soil, while plants take up water and release much of it through transpiration. Soil evaporation and plant transpiration need to be considered together when asking about water use. Less soil evaporation alone does not establish lower total water use or adequate water for neighboring plants."
+      ],
+      "game": "Mulch and squash cover reduce an authored soil-evaporation request; squash also has its own plant-water request. Delivered plant water is a simplified withdrawal, not a measured transpiration rate. Cover effectiveness, fixed root footprint and water rates are game choices. Existing cover remains during shortages. Read the selected patch’s water account for evaporation, all plant uptake and remaining reserve, and its plant account for supply and shortfall. Later care and next-interval cover are separate from that completed account. A single changing-weather week cannot isolate a cover effect or establish water savings or health.",
+      "questions": [
+        "As cover changes, what do you notice about soil evaporation and water supplied to plants?",
+        "What else changed during that interval, including rain and your tending?"
+      ],
+      "sourceIds": [
+        "umn-mulch",
+        "fao-evapotranspiration"
+      ],
+      "relatedNoteIds": [
+        "strawberry-water",
+        "oneida-three-sisters"
+      ]
+    }
+  ],
+  "sources": {
+    "umn-mulch": {
+      "title": "Mulching for soil and garden health",
+      "attribution": "Robin Trott, University of Minnesota Extension; reviewed 2026.",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health"
+    },
+    "fao-evapotranspiration": {
+      "title": "Introduction to evapotranspiration",
+      "attribution": "Richard G. Allen, Luis S. Pereira, Dirk Raes and Martin Smith, FAO Irrigation and Drainage Paper 56, Chapter 1; 1998 edition.",
+      "url": "https://www.fao.org/4/X0490E/x0490e04.htm"
+    }
+  }
+}

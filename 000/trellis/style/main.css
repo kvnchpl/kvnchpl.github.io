@@ -309,6 +309,7 @@ canvas {
 .modal { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
 
 #farm-view {
+    position: relative;
     display: flex;
     flex: 1;
     min-width: 0;
@@ -433,3 +434,26 @@ a:hover,a:focus-visible{text-transform:lowercase}
 #relationship-care p {margin:8px 0;}
 #relationship-care summary {cursor:pointer;min-height:44px;padding:10px 0;}
 #relationship-sources a {display:block;margin:8px 0;}
+
+#graphics-key { width:90dvw; max-width:1100px; margin:12px auto 0; font-size:var(--font-small); line-height:1.6; }
+#graphics-key summary { cursor:pointer; min-height:44px; padding:10px 0; }
+#graphics-key p { color:#fff2cf; text-transform:none; }
+
+/* Read-only map identification: no layout shift or animation. */
+#tile-identification {
+    position: absolute;
+    z-index: 5;
+    width: max-content;
+    max-width: min(260px, calc(100vw - 16px));
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid #7de4e0;
+    background: #10201f;
+    color: #ffe4a3;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
+#tile-identification strong, #tile-identification span { display: block; }
+#tile-identification span { color: #f0eee1; }

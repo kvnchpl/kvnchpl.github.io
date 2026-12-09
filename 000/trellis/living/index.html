@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><base href="../">
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8" />
+    <!-- <base href="/trellis/"> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trellis · living garden</title>
+    <link rel="stylesheet" href="style/main.css" />
+    <link rel="icon" href="favicon.ico" />
+  
+<link rel="stylesheet" href="living/living.css"></head>
+
+<body>
+  
+  <header id="living-banner"><h1>A small living garden</h1><p>Four young plantings share this small garden. Observe, tend or wait, and return to see what changed. Nothing advances while idle or away.</p><details><summary>Our environmental assumptions</summary><p>Each completed tending session is one model week, with seven water-accounting slots. The 52-week observation window uses four synthetic rainfall phases; temperature, frost and seasonal plant death are outside this nonfreezing model. Water is a bounded local reserve, 0–100 abstract units, not percent water content or millimetres. One shared seeded weather event runs before plant responses; actions happen before it. Nothing advances while idle or closed.</p><p>Squash effective cover buffers evaporation while its fixed root shares request water from touching cells. Mulch buffers evaporation without a plant withdrawal. Overlapping cover is counted once using the strongest fraction. All plants respond to actual delivered water. Shortages delay this prototype’s stage progress; no injury, survival or recovery is inferred. Fertility and wild vegetation growth are outside this first ecosystem. A seeded landscape surrounds the starter bed. Grass and flowering cover, rocks and water can be retained or cleared/filled after reviewing the loss; exposed soil then enters the soil-water model. Unidentified flowering patches do not imply simulated pollinators. Water beneath natural cover and in open-water patches is not simulated; clearing adds no stored water.</p><p>Named plant roles and water dependence are source-informed; requests, calendar compression, stage rates, linear growth credit, canopy increments and grid geometry are authored game parameters. Mature markers remain ready until harvest removes the plant; repeated bearing, pollination, nitrogen transfer and viable-canopy decline are not simulated. Plant sprites are stylized illustrations, not botanical identification evidence. The bean silhouette does not model attachment or self-support; squash fruit color does not identify a cultivar.</p></details><details><summary>Relationships and knowledge</summary><p>The Oneida Indian Nation’s <a href="https://www.oneidaindiannation.org/companion-planting" target="_blank" rel="noopener noreferrer">Companion Planting account</a> guides the priority given to plant relationships, including its agricultural and spiritual context. Corn/common-bean support and squash cover are limited physical aspects; this garden is not the complete Three Sisters practice or a claim of community endorsement. Strawberry is an additional observation crop. Species care references are linked in the selected-plant panel.</p><p>Composition and local water conditions help us observe relationships and care. They do not combine into a biodiversity or ecological-health score. The rest of the legacy catalog remains outside this focused first ecosystem.</p></details><p><a href="./">Original Trellis garden</a></p></header>
+    <div id="top-button-bar">
+        <div id="game-controls">
+            <button id="new-game" class="ui-button">New Game</button>
+            <button id="debug-toggle" class="ui-button" title="Open with the backtick key">Debug</button>
+            <span id="save-size" role="status" aria-live="polite"></span>
+            <button id="download-save" class="ui-button" hidden>Download previous save</button>
+            <button id="download-backup" class="ui-button" hidden>Download upgrade backup</button>
+        </div>
+        <div id="day-controls">
+            <button id="end-day" class="ui-button">End Day</button>
+        </div>
+    </div>
+    <details id="graphics-key" hidden><summary>Reading the garden</summary><p>Warmer, lighter earth shows less stored water; darker earth shows more. Straw marks mulch. Plant size follows stage progress; a pale gold square marks harvest readiness. These are game cues, not measured plant size or health. Canopies can overlap neighboring cells; the selection outline marks the selected plant’s root cell. Visual spread does not change modeled roots, shade or relationships.</p></details>
+    <div id="game-container">
+        <div id="farm-view">
+            <canvas id="game-canvas" tabindex="0" aria-label="Farm. Use W A S D to move, arrow keys to select, and 1 to 8 for actions."></canvas>
+            <div id="touch-controls" aria-label="Farm controls">
+                <div class="control-pad" role="group" aria-labelledby="move-label">
+                    <h2 id="move-label">Move</h2>
+                    <div class="direction-pad">
+                        <button class="ui-button pad-up" data-control="up" aria-label="Move up">↑</button>
+                        <button class="ui-button pad-left" data-control="left" aria-label="Move left">←</button>
+                        <span class="pad-center" aria-hidden="true">•</span>
+                        <button class="ui-button pad-right" data-control="right" aria-label="Move right">→</button>
+                        <button class="ui-button pad-down" data-control="down" aria-label="Move down">↓</button>
+                    </div>
+                </div>
+                <div class="control-pad" role="group" aria-labelledby="select-label">
+                    <h2 id="select-label">Select tile</h2>
+                    <div class="direction-pad">
+                        <button class="ui-button pad-up" data-control="selectUp" aria-label="Select tile above">↑</button>
+                        <button class="ui-button pad-left" data-control="selectLeft" aria-label="Select tile to the left">←</button>
+                        <button class="ui-button pad-center" data-control="resetSelector" aria-label="Select current tile">Here</button>
+                        <button class="ui-button pad-right" data-control="selectRight" aria-label="Select tile to the right">→</button>
+                        <button class="ui-button pad-down" data-control="selectDown" aria-label="Select tile below">↓</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="info-panel">
+            <div id="time-display"></div>
+            <h2>Tile Info</h2>
+            <img id="tile-image" src="" alt="Tile Image" />
+            <div id="tile-details"></div>
+            <div id="tile-actions"></div>
+            <section id="plant-care" hidden aria-label="Plant care">
+                <p id="growth-condition" role="status"></p>
+                <details>
+                    <summary>About this plant’s water needs</summary>
+                    <p id="care-explanation"></p>
+                    <p id="care-model-note"></p>
+                    <div id="care-sources"></div>
+                </details>
+            </section>
+            <section id="relationship-care" hidden aria-label="Plant relationships">
+                <p id="relationship-status" role="status"></p>
+                <details>
+                    <summary>About this plant relationship</summary>
+                    <p id="relationship-explanation"></p>
+                    <p id="relationship-model-note"></p>
+                    <p id="relationship-art-note"></p>
+                    <div id="relationship-sources"></div>
+                </details>
+            </section>
+        </div>
+    </div>
+    <div id="plant-modal-overlay" class="modal-overlay" style="display:none;">
+        <div id="plant-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="plant-modal-title">
+            <button id="plant-modal-cancel" class="ui-button" aria-label="Cancel planting">X</button>
+            <h3 id="plant-modal-title">Select a plant</h3>
+            <div id="plant-modal-buttons"></div>
+        </div>
+    </div>
+    <div id="game-message-overlay" class="modal-overlay" style="display:none;">
+        <div id="game-message-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="game-message-title" aria-describedby="game-message-content">
+            <h3 id="game-message-title"></h3>
+            <div id="game-message-content"></div>
+            <div id="game-message-buttons">
+                <button id="game-message-confirm" class="ui-button">OK</button>
+                <button id="game-message-cancel" class="ui-button">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <dialog id="debug-window" aria-labelledby="debug-title" aria-describedby="debug-description">
+        <h2 id="debug-title">Garden debug</h2>
+        <p id="debug-description">Commands edit this garden and save immediately. Export a copy first, or undo the last debug edit. Normal play clears undo.</p>
+        <pre id="debug-output" role="log" aria-live="polite" tabindex="0"></pre>
+        <form id="debug-form">
+            <label for="debug-command">Cheat code</label>
+            <input id="debug-command" name="command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="help" />
+            <button class="ui-button" type="submit">Run</button>
+        </form>
+        <div id="debug-buttons">
+            <button class="ui-button" id="debug-undo" type="button">Undo edit</button>
+            <button class="ui-button" id="debug-export" type="button">Export garden</button>
+            <button class="ui-button" id="debug-close" type="button">Close</button>
+        </div>
+    </dialog>
+    <script type="module" src="living/living-controller.mjs"></script>
+</body>
+
+</html>

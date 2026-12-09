@@ -1,5 +1,5 @@
 {
-  "defaultProfile": "png-palette-16-55ee7d15748d4078",
+  "defaultProfile": "png-contrast-16-47cc1d3543f51e33",
   "profiles": {
     "current": {
       "fallback": "assets/debug/missing.png",
@@ -150,9 +150,136 @@
         ]
       }
     },
+    "png-contrast-16-47cc1d3543f51e33": {
+      "fallback": "assets/exports/png-contrast-16-47cc1d3543f51e33/debug/missing.png",
+      "label": "PNG \u00b7 32px \u00b7 16 colors \u00b7 high contrast",
+      "plantRendering": {
+        "mode": "layered",
+        "scales": {
+          "apple": {
+            "fruiting": 1.7,
+            "tree": 1.7
+          },
+          "beans": {
+            "flower": 1.15,
+            "pod": 1.25
+          },
+          "corn": {
+            "cob": 1.4,
+            "stalk": 1.2
+          },
+          "pumpkin": {
+            "fruiting": 1.25,
+            "vine": 1.15
+          },
+          "sugarMaple": {
+            "tree": 1.8
+          },
+          "walnut": {
+            "tree": 1.8
+          }
+        }
+      },
+      "plants": {
+        "apple": {
+          "fruiting": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/apple/fruiting.png"
+          ],
+          "sapling": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/apple/sapling.png"
+          ],
+          "tree": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/apple/tree.png"
+          ]
+        },
+        "beans": {
+          "flower": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/beans/flower.png"
+          ],
+          "pod": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/beans/pod.png"
+          ],
+          "sprout": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/beans/sprout.png"
+          ]
+        },
+        "corn": {
+          "cob": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/corn/cob.png"
+          ],
+          "shoot": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/corn/shoot.png"
+          ],
+          "stalk": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/corn/stalk.png"
+          ]
+        },
+        "milkweed": {
+          "flower": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/milkweed/flower.png"
+          ],
+          "sprout": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/milkweed/sprout.png"
+          ]
+        },
+        "pumpkin": {
+          "fruiting": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/pumpkin/fruiting.png"
+          ],
+          "sprout": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/pumpkin/sprout.png"
+          ],
+          "vine": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/pumpkin/vine.png"
+          ]
+        },
+        "strawberry": {
+          "flower": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/strawberry/flower.png"
+          ],
+          "fruiting": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/strawberry/fruiting.png"
+          ],
+          "sprout": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/strawberry/sprout.png"
+          ]
+        },
+        "sugarMaple": {
+          "sapling": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/sugarMaple/sapling.png"
+          ],
+          "tree": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/sugarMaple/tree.png"
+          ]
+        },
+        "walnut": {
+          "sapling": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/walnut/sapling.png"
+          ],
+          "tree": [
+            "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/walnut/tree.png"
+          ]
+        }
+      },
+      "player": "assets/exports/png-contrast-16-47cc1d3543f51e33/characters/orb.png",
+      "tiles": {
+        "grass": [
+          "assets/exports/png-contrast-16-47cc1d3543f51e33/tiles/grass.png"
+        ],
+        "rock": [
+          "assets/exports/png-contrast-16-47cc1d3543f51e33/tiles/rock.png"
+        ],
+        "soil": [
+          "assets/exports/png-contrast-16-47cc1d3543f51e33/tiles/soil.png"
+        ],
+        "tilled": [
+          "assets/exports/png-contrast-16-47cc1d3543f51e33/tiles/tilled.png"
+        ]
+      }
+    },
     "png-palette-16-55ee7d15748d4078": {
       "fallback": "assets/exports/png-palette-16-55ee7d15748d4078/debug/missing.png",
-      "label": "PNG · 32px · 16 colors",
+      "label": "PNG \u00b7 32px \u00b7 16 colors",
       "plants": {
         "apple": {
           "fruiting": [
@@ -300,8 +427,8 @@
       }
     }
   },
-  "version": 1,
   "speciesAliases": {
     "poleBean": "beans"
-  }
+  },
+  "version": 1
 }

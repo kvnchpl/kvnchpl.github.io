@@ -3,8 +3,11 @@
   "mapHeight": 64,
   "initialTileWeights": {
     "soil": 0.3,
-    "grass": 0.6,
-    "rock": 0.1
+    "rockySoil": 0.12,
+    "grass": 0.24,
+    "wildflowers": 0.12,
+    "rock": 0.1,
+    "water": 0.12
   },
   "dayStartHour": 7,
   "dayEndHour": 19,
@@ -28,11 +31,15 @@
     "soil",
     "tilled",
     "grass",
-    "rock"
+    "rock",
+    "rockySoil",
+    "wildflowers",
+    "water"
   ],
   "revealRadius": 3,
   "timeStep": {
     "weeksPerCompletedDay": 1,
     "growthUpdatesPerCompletedDay": 1
-  }
+  },
+  "terrainPatchSize": 3
 }

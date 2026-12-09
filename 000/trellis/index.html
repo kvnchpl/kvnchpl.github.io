@@ -17,6 +17,7 @@
   <div class="portfolio-heading"><h1>TRELLIS</h1></div>
     <div id="top-button-bar">
         <div id="game-controls">
+            <a class="ui-button" href="living/">Enter the living garden</a>
             <button id="new-game" class="ui-button">New Game</button>
             <button id="debug-toggle" class="ui-button" title="Open with the backtick key">Debug</button>
             <span id="save-size" role="status" aria-live="polite"></span>
@@ -27,6 +28,7 @@
             <button id="end-day" class="ui-button">End Day</button>
         </div>
     </div>
+    <details id="graphics-key" hidden><summary>Reading the garden</summary><p>Warmer, lighter earth shows less stored water; darker earth shows more. Straw marks mulch. Plant size follows stage progress; a pale gold square marks harvest readiness. These are game cues, not measured plant size or health. Canopies can overlap neighboring cells; the selection outline marks the selected plant’s root cell. Visual spread does not change modeled roots, shade or relationships.</p></details>
     <div id="game-container">
         <div id="farm-view">
             <canvas id="game-canvas" tabindex="0" aria-label="Farm. Use W A S D to move, arrow keys to select, and 1 to 8 for actions."></canvas>

@@ -1,0 +1,650 @@
+import {
+  generatedTerrain,
+  isSoil,
+  blocksTravel,
+} from "../script/terrain.js";
+import { createSimulation } from "../script/simulation.js";
+import { createState, createTile, emptyStats } from "../script/state.js";
+import { serializeGame, parseSavedGame } from "../script/saves.js";
+import { supportRelations } from "../script/relationships.js";
+import {
+  createWeatherState as createTimingLab,
+  sampleWeather as timingWeather,
+  allocateWater,
+  growWithWater as supportedGrowth,
+} from "../script/environment.js";
+export const REVISION = "living-garden-2",
+  SIZE = 5,
+  MAX_WEEKS = 52;
+export const KEYS = Object.freeze(
+  Array.from(
+    { length: SIZE * SIZE },
+    (_, i) => `${i % SIZE},${Math.floor(i / SIZE)}`,
+  ),
+);
+export const IDENTITIES = Object.freeze({
+  strawberry: "Strawberry (Fragaria; cultivar unresolved)",
+  corn: "Corn (Zea mays; cultivar unspecified)",
+  poleBean: "Climbing common bean (Phaseolus vulgaris)",
+  winterSquash: "Trailing winter squash (Cucurbita maxima)",
+});
+export const SOURCES = Object.freeze({
+  "umn-corn": {
+    title: "Growing sweet corn in home gardens",
+    attribution: "University of Minnesota Extension",
+    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-sweet-corn",
+  },
+  "umn-beans": {
+    title: "Growing beans in home gardens",
+    attribution: "University of Minnesota Extension",
+    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-beans",
+  },
+  "umn-winter-squash": {
+    title: "Growing pumpkins and winter squash in home gardens",
+    attribution: "University of Minnesota Extension",
+    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/pumpkins-and-winter-squash",
+  },
+  "nc-squash": {
+    title: "Cucurbita maxima",
+    attribution: "NC State Extension Gardener Plant Toolbox",
+    url: "https://plants.ces.ncsu.edu/plants/cucurbita-maxima/",
+  },
+  "nc-common-bean": {
+    title: "Phaseolus vulgaris",
+    attribution: "NC State Extension Gardener Plant Toolbox",
+    url: "https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/",
+  },
+});
+const exact = (o, keys) =>
+    o &&
+    typeof o === "object" &&
+    !Array.isArray(o) &&
+    Object.keys(o).sort().join(",") === [...keys].sort().join(","),
+  require = (ok, msg) => {
+    if (!ok) throw Error(msg);
+  },
+  bounded = (v, a, b) => Number.isFinite(v) && v >= a && v <= b;
+const stable = (v) =>
+  JSON.stringify(v, (_, o) =>
+    o && typeof o === "object" && !Array.isArray(o)
+      ? Object.fromEntries(
+          Object.keys(o)
+            .sort()
+            .map((k) => [k, o[k]]),
+        )
+      : o,
+  );
+export function livingRules(authored) {
+  require(authored.weeksPerSeason === 13 &&
+    authored.seasons.length === 4 &&
+    authored.timeStep.weeksPerCompletedDay === 1 &&
+    authored.timeStep.growthUpdatesPerCompletedDay ===
+      1, "This living garden uses the declared 13-week rainfall phases and one-week tending clock.");
+  const species = Object.fromEntries(
+    ["strawberry", "corn", "poleBean"].map((id) => [
+      id,
+      structuredClone(authored.species[id]),
+    ]),
+  );
+  species.winterSquash = {
+    ...structuredClone(authored.species.pumpkin),
+    id: "winterSquash",
+    sourceIds: ["nc-squash", "umn-winter-squash"],
+  };
+  for (const [id, def] of Object.entries(species)) {
+    require(Number.isFinite(def.moistureUse) &&
+      def.moistureUse > 0 &&
+      def.moistureUse <=
+        100, "Selected plants need a positive bounded prototype water request.");
+    const ids =
+      id === "strawberry"
+        ? def.sourceIds
+        : id === "corn"
+          ? ["umn-corn"]
+          : id === "poleBean"
+            ? [...def.sourceIds, "umn-beans", "nc-common-bean"]
+            : ["nc-squash", "umn-winter-squash"];
+    def.sourceIds = [...new Set(ids)];
+    def.moistureResponse = {
+      pauseAtOrBelow: 0,
+      evidenceStatus: "source-informed-simplification",
+      sourceIds:
+        id === "poleBean"
+          ? ["umn-beans"]
+          : id === "winterSquash"
+            ? ["umn-winter-squash"]
+            : def.sourceIds,
+      explanation:
+        id === "strawberry"
+          ? authored.species.strawberry.moistureResponse.explanation
+          : "Growing plants depend on water; dry conditions can limit growth. This garden uses an explicit water-supply response.",
+      modelNote:
+        "Water dependence is source-informed. Requests, linear supported-time stage progress, instant resumption and permanent readiness are authored prototype rules, not calibrated biology.",
+    };
+  }
+  return {
+    ...authored,
+    mapWidth: SIZE,
+    mapHeight: SIZE,
+    revealRadius: SIZE,
+    initialTileWeights: { soil: 1 },
+    species,
+  };
+}
+const signature = (rules, legacy = false) =>
+  stable({
+    revision: legacy ? "living-garden-1" : REVISION,
+    species: Object.fromEntries(
+      Object.entries(rules.species).map(([id, d]) => [
+        id,
+        Object.fromEntries(
+          [
+            "id",
+            "growthStages",
+            "growthTime",
+            "harvestable",
+            "moistureUse",
+          ].map((k) => [k, d[k]]),
+        ),
+      ]),
+    ),
+    relationships: rules.relationships.map((r) =>
+      Object.fromEntries(
+        [
+          "id",
+          "kind",
+          "climber",
+          "supporter",
+          "supportStages",
+          "adjacency",
+        ].map((k) => [k, r[k]]),
+      ),
+    ),
+    actions: legacy
+      ? {
+          ...rules.actions,
+          clear: {
+            ...rules.actions.clear,
+            timeIncrementByTerrain: undefined,
+            condition: {
+              or: rules.actions.clear.condition.or.filter(
+                (c) => !["rockySoil", "wildflowers", "water"].includes(c.tile),
+              ),
+            },
+          },
+        }
+      : rules.actions,
+    clock: [
+      rules.dayStartHour,
+      rules.dayEndHour,
+      rules.weeksPerSeason,
+      rules.timeStep,
+    ],
+    size: SIZE,
+  });
+const configFor = (seed, rules) =>
+  createTimingLab(seed, rules.species.strawberry, { persistence: 0.75 }).config;
+const point = (p) =>
+  exact(p, ["x", "y"]) &&
+  Number.isInteger(p.x) &&
+  Number.isInteger(p.y) &&
+  p.x >= 0 &&
+  p.x < SIZE &&
+  p.y >= 0 &&
+  p.y < SIZE;
+export function livingFootprint(garden, plants) {
+  const cells = Object.fromEntries(
+    KEYS.map((k) => [k, { cover: 0, shadeSources: [], requests: [] }]),
+  );
+  for (const key of Object.keys(plants).sort()) {
+    const tile = garden.map[key],
+      defId = tile.plantType,
+      [x, y] = key.split(",").map(Number),
+      cross = [
+        [0, 0],
+        [0, -1],
+        [1, 0],
+        [0, 1],
+        [-1, 0],
+      ]
+        .map(([dx, dy]) => `${x + dx},${y + dy}`)
+        .filter((k) => Object.hasOwn(cells, k));
+    const roots = (defId === "winterSquash" ? cross : [key]).filter((k) =>
+      isSoil(garden.map[k]),
+    );
+    for (const k of roots)
+      cells[k].requests.push({ key, share: 1 / roots.length });
+    if (defId === "winterSquash")
+      for (const k of roots) {
+        cells[k].cover = Math.max(cells[k].cover, plants[key].cover);
+        cells[k].shadeSources.push(key);
+      }
+  }
+  return cells;
+}
+export function decodeLiving(raw, authored) {
+  require(typeof raw === "string" &&
+    raw.length <= 8 * 1024 * 1024 &&
+    new TextEncoder().encode(raw).length <=
+      8 * 1024 * 1024, "Choose a living-garden checkpoint of at most 8 MiB.");
+  let s;
+  try {
+    s = JSON.parse(raw);
+  } catch {
+    throw Error("Unreadable garden JSON.");
+  }
+  const rules = livingRules(authored);
+  require(exact(s, [
+    "kind",
+    "revision",
+    "signature",
+    "week",
+    "wet",
+    "config",
+    "garden",
+    "plants",
+  ]) &&
+    s.kind === "trellis-living-garden" &&
+    ((s.revision === REVISION && s.signature === signature(rules)) ||
+      (s.revision === "living-garden-1" &&
+        s.signature ===
+          signature(
+            rules,
+            true,
+          ))), "Unsupported or incompatible living garden.");
+  require(exact(s.garden, [
+    "version",
+    "seed",
+    "ecologyState",
+    "player",
+    "selector",
+    "map",
+    "revealed",
+    "time",
+    "dailyStats",
+  ]) &&
+    exact(s.garden.time, ["hour", "minute", "week", "seasonIndex"]) &&
+    exact(
+      s.garden.dailyStats,
+      Object.keys(emptyStats()),
+    ), "Invalid garden record.");
+  require(Number.isSafeInteger(s.week) &&
+    s.week >= 0 &&
+    s.week <= MAX_WEEKS &&
+    (s.week === 0
+      ? s.wet === null
+      : typeof s.wet === "boolean"), "Invalid ecological interval.");
+  require(stable(s.config) ===
+    stable(
+      configFor(s.garden?.seed, rules),
+    ), "Environmental assumptions differ.");
+  require(exact(s.garden?.map, KEYS) &&
+    exact(s.garden?.revealed, KEYS) &&
+    Object.values(s.garden.revealed).every((v) => v === true) &&
+    point(s.garden.player) &&
+    point(s.garden.selector) &&
+    !blocksTravel(s.garden.map[`${s.garden.player.x},${s.garden.player.y}`]) &&
+    Math.abs(s.garden.player.x - s.garden.selector.x) +
+      Math.abs(s.garden.player.y - s.garden.selector.y) <=
+      1, "Invalid fixed garden or view.");
+  require(s.garden.version === 2 &&
+    s.garden.time.seasonIndex === (1 + Math.floor(s.week / 13)) % 4 &&
+    s.garden.time.week ===
+      (s.week % 13) + 1, "Clock differs from ecological week.");
+  const parsed = parseSavedGame(JSON.stringify(s.garden), rules);
+  parsed.selector = { ...s.garden.selector };
+  const planted = KEYS.filter((k) => parsed.map[k].plantType);
+  require(exact(
+    s.plants,
+    planted,
+  ), "Plant response state differs from occupants.");
+  for (const k of KEYS) {
+    const t = parsed.map[k],
+      d = rules.species[t.plantType];
+    require(stable(t) ===
+      stable(
+        s.garden.map[k],
+      ), "Checkpoint tile requires normalization; choose an exact current checkpoint.");
+    require(exact(s.garden.map[k], Object.keys(createTile())) &&
+      rules.tileTypes.includes(t.tile) &&
+      (s.revision !== "living-garden-1" ||
+        ["soil", "tilled"].includes(t.tile)) &&
+      (isSoil(t) || (t.moisture === 0 && !t.mulch && !t.plantType)) &&
+      t.fertility === 100 &&
+      !t.weeds, "Unsupported terrain/fertility state.");
+    if (!d)
+      require(t.growthStage === null &&
+        t.growthProgress === 0 &&
+        !t.readyToHarvest, "Empty soil has plant progress.");
+    if (d) {
+      const p = s.plants[k];
+      require(t.tile === "tilled" &&
+        exact(p, ["credit", "cover"]) &&
+        bounded(p.credit, 0, 1) &&
+        p.credit < 1 &&
+        Number.isSafeInteger(t.growthProgress) &&
+        t.growthProgress < d.growthTime &&
+        bounded(p.cover, 0, 1) &&
+        (t.plantType === "winterSquash" ? p.cover >= 0.1 : p.cover === 0) &&
+        (!t.readyToHarvest || p.credit === 0), "Invalid growth/cover state.");
+    }
+  }
+  return { ...structuredClone(s), garden: parsed };
+}
+export function createLivingGarden(
+  authored,
+  { seed = 108, saved = null, starter = true, landscape = false } = {},
+) {
+  const rules = livingRules(authored);
+  let loaded = saved === null ? null : decodeLiving(saved, authored),
+    inner,
+    week = loaded?.week ?? 0,
+    wet = loaded?.wet ?? null,
+    plants = loaded?.plants ?? {},
+    observed = null,
+    undo = null,
+    config;
+  if (loaded) {
+    inner = createSimulation(rules, { savedState: loaded.garden });
+    config = loaded.config;
+  } else {
+    require(Number.isSafeInteger(seed) &&
+      seed >= 0 &&
+      seed <= 4294967295, "Invalid seed.");
+    const g = createState(rules, seed),
+      lab = createTimingLab(seed, rules.species.strawberry, {
+        persistence: 0.75,
+      });
+    g.ecologyState = lab.ecologyState;
+    g.time = { seasonIndex: 1, week: 1, hour: rules.dayStartHour, minute: 0 };
+    g.map = Object.fromEntries(
+      KEYS.map((k) => [
+        k,
+        { ...createTile("tilled"), moisture: 20, fertility: 100 },
+      ]),
+    );
+    if (landscape)
+      for (const key of KEYS) {
+        const [x, y] = key.split(",").map(Number);
+        // Keep the starter bed, its root cells and two walking lanes unchanged.
+        if ((x >= 1 && x <= 3 && y >= 1 && y <= 3) || key === "2,4") continue;
+        const tile = generatedTerrain(authored, seed, x, y);
+        g.map[key] = {
+          ...createTile(tile),
+          moisture: isSoil({ tile }) ? 20 : 0,
+          fertility: 100,
+        };
+      }
+    g.revealed = Object.fromEntries(KEYS.map((k) => [k, true]));
+    if (starter)
+      for (const [key, id] of [
+        ["1,1", "corn"],
+        ["2,1", "poleBean"],
+        ["2,3", "winterSquash"],
+        ["1,3", "strawberry"],
+      ]) {
+        Object.assign(g.map[key], {
+          plantType: id,
+          growthStage: rules.species[id].growthStages[0],
+        });
+        plants[key] = { credit: 0, cover: id === "winterSquash" ? 0.1 : 0 };
+      }
+    inner = createSimulation(rules, { savedState: g });
+    config = lab.config;
+  }
+  const snapshot = () =>
+    structuredClone({
+      kind: "trellis-living-garden",
+      revision: REVISION,
+      signature: signature(rules),
+      week,
+      wet,
+      config,
+      garden: JSON.parse(serializeGame(inner.state)),
+      plants,
+    });
+  const restore = (s) => {
+    const g = structuredClone(s.garden);
+    delete g.version;
+    inner = createSimulation(rules, { savedState: g });
+    plants = structuredClone(s.plants);
+    week = s.week;
+    wet = s.wet;
+  };
+  function advance(forcing = null) {
+    require(week < MAX_WEEKS, "This 52-week observation window is complete.");
+    const prior = inner.state,
+      next = structuredClone(prior),
+      foot = livingFootprint(prior, plants),
+      pnext = structuredClone(plants),
+      weatherState = { week, wet, ecologyState: prior.ecologyState, config },
+      weather = timingWeather(weatherState, forcing),
+      accounts = Object.fromEntries(
+        Object.keys(plants)
+          .sort()
+          .map((k) => [
+            k,
+            {
+              species: prior.map[k].plantType,
+              requested: rules.species[prior.map[k].plantType].moistureUse,
+              uptake: 0,
+              unmet: 0,
+            },
+          ]),
+      ),
+      rows = {};
+    for (const key of KEYS) {
+      if (!isSoil(prior.map[key])) {
+        rows[key] = {
+          initial: 0,
+          rain: 0,
+          reserve: 0,
+          evaporation: 0,
+          uptake: 0,
+          overflow: 0,
+          residual: 0,
+          cover: 0,
+          mulch: false,
+          modeled: false,
+        };
+        continue;
+      }
+      const t = prior.map[key],
+        f = foot[key],
+        requests = f.requests.map((r) => ({
+          ...r,
+          requested: accounts[r.key].requested * r.share,
+        })),
+        request = requests.reduce((n, r) => n + r.requested, 0),
+        evapRequest =
+          weather.demand * (1 - 0.5 * Math.max(f.cover, t.mulch ? 1 : 0));
+      let reserve = t.moisture,
+        evaporation = 0,
+        uptake = 0,
+        overflow = 0;
+      for (let day = 0; day < 7; day++) {
+        const a = allocateWater(
+          reserve,
+          day === weather.sampledDay ? weather.rain : 0,
+          evapRequest / 7,
+          request / 7,
+          "proportional",
+        );
+        reserve = a.reserve;
+        evaporation += a.evaporation;
+        uptake += a.uptake;
+        overflow += a.overflow;
+        for (const r of requests)
+          accounts[r.key].uptake += request
+            ? (a.uptake * r.requested) / request
+            : 0;
+      }
+      const residual =
+        t.moisture + weather.rain - reserve - evaporation - uptake - overflow;
+      require(Math.abs(residual) < 1e-8, "Cell water balance failed.");
+      next.map[key].moisture = reserve;
+      rows[key] = {
+        initial: t.moisture,
+        rain: weather.rain,
+        reserve,
+        evaporation,
+        uptake,
+        overflow,
+        residual,
+        cover: f.cover,
+        mulch: t.mulch,
+      };
+    }
+    for (const key of Object.keys(plants).sort()) {
+      const a = accounts[key],
+        d = rules.species[a.species];
+      a.unmet = Math.max(0, a.requested - a.uptake);
+      a.support = Math.min(1, a.uptake / a.requested);
+      const growth = supportedGrowth(
+        Object.freeze(next.map[key]),
+        d,
+        plants[key].credit,
+        a.support,
+      );
+      next.map[key] = growth.tile;
+      pnext[key].credit = growth.credit;
+      if (a.species === "winterSquash") {
+        const value = Math.min(1, plants[key].cover + 0.3 * a.support);
+        pnext[key].cover = value >= 1 - 1e-12 ? 1 : value;
+      }
+      a.openingCover = plants[key].cover;
+      a.nextCover = pnext[key].cover;
+    }
+    const completed = week + 1;
+    next.ecologyState = weatherState.ecologyState;
+    next.time = {
+      seasonIndex: (1 + Math.floor(completed / 13)) % 4,
+      week: (completed % 13) + 1,
+      hour: rules.dayStartHour,
+      minute: 0,
+    };
+    next.dailyStats = emptyStats();
+    inner = createSimulation(rules, { savedState: next });
+    plants = pnext;
+    week = completed;
+    wet = weatherState.wet;
+    observed = { week, weather, rows, plants: accounts };
+  }
+  function dispatch(command) {
+    const debug = command?.type === "debug",
+      line =
+        debug && typeof command.line === "string" ? command.line.trim() : "";
+    if (debug) {
+      if (line === "inspect")
+        return {
+          status: "debug",
+          message: JSON.stringify(snapshot(), null, 2),
+        };
+      if (line === "help")
+        return {
+          status: "debug",
+          message:
+            "inspect · advance 1–52 within the window · undo. Edits stay in this living garden.",
+        };
+      if (line === "undo") {
+        if (!undo) return { status: "debug", message: "No advance to undo." };
+        restore(undo.state);
+        observed = undo.observed;
+        undo = null;
+        return {
+          status: "changed",
+          message: "Restored complete garden, ecology and observations.",
+        };
+      }
+      if (!/^advance \d+$/.test(line))
+        return { status: "debug", message: "Use inspect, advance or undo." };
+    }
+    if (command?.type === "completeDay" || debug) {
+      const count = debug ? Number(line.split(" ")[1]) : 1,
+        before = snapshot(),
+        last = structuredClone(observed);
+      try {
+        require(count >= 1 &&
+          count <= 52 &&
+          Number.isSafeInteger(count) &&
+          count <= MAX_WEEKS - week, "Advance must fit the remaining window.");
+        for (let i = 0; i < count; i++) advance(command.forcing ?? null);
+        undo = debug ? { state: before, observed: last } : null;
+        return { status: "changed", dayComplete: false };
+      } catch (error) {
+        restore(before);
+        observed = last;
+        return { status: "blocked", message: error.message };
+      }
+    }
+    if (week >= MAX_WEEKS && !["move", "select"].includes(command?.type))
+      return {
+        status: "blocked",
+        message:
+          "The observation window is complete; inspect or export this garden.",
+      };
+    if (command?.action === "fertilize" || command?.action === "weed")
+      return {
+        status: "blocked",
+        message:
+          "Fertility and wild vegetation are outside this first ecosystem.",
+      };
+    const candidate = createSimulation(rules, { savedState: inner.state }),
+      result = candidate.dispatch(command);
+    if (result.status !== "changed") return result;
+    const key = `${candidate.state.selector.x},${candidate.state.selector.y}`;
+    if (command.type === "plant")
+      plants[key] = {
+        credit: 0,
+        cover: command.speciesId === "winterSquash" ? 0.1 : 0,
+      };
+    else if (
+      command.type === "action" &&
+      ["clear", "harvest"].includes(command.action)
+    )
+      delete plants[key];
+    if (week >= MAX_WEEKS && ["move", "select"].includes(command.type)) {
+      candidate.state.time = { ...inner.state.time };
+      result.dayComplete = false;
+    }
+    inner = candidate;
+    undo = null;
+    return result;
+  }
+  return {
+    rules,
+    dispatch,
+    snapshot,
+    get state() {
+      return inner.state;
+    },
+    get week() {
+      return week;
+    },
+    get observation() {
+      return structuredClone(observed);
+    },
+    get responses() {
+      return structuredClone(plants);
+    },
+    get footprint() {
+      return livingFootprint(inner.state, plants);
+    },
+    get composition() {
+      const counts = Object.fromEntries(
+        Object.keys(rules.species).map((id) => [id, 0]),
+      );
+      for (const p of Object.values(inner.state.map))
+        if (p.plantType) counts[p.plantType]++;
+      return counts;
+    },
+    get relationships() {
+      return KEYS.flatMap((k) => {
+        const [x, y] = k.split(",").map(Number);
+        return supportRelations(inner.state, rules, x, y)
+          .filter((r) => r.role === "climber")
+          .map((r) => ({ key: k, available: r.available.length }));
+      });
+    },
+  };
+}

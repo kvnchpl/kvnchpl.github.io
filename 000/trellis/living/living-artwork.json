@@ -1,0 +1,82 @@
+{
+  "fallback": "assets/exports/png-contrast-16-47cc1d3543f51e33/debug/missing.png",
+  "label": "PNG · 32px · 16 colors · high contrast",
+  "plantRendering": {
+    "mode": "layered",
+    "scales": {
+      "corn": {
+        "cob": 1.4,
+        "stalk": 1.2
+      },
+      "poleBean": {
+        "flower": 1.15,
+        "pod": 1.25
+      },
+      "winterSquash": {
+        "fruiting": 1.25,
+        "vine": 1.15
+      }
+    }
+  },
+  "plants": {
+    "strawberry": {
+      "flower": [
+        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/strawberry/flower.png"
+      ],
+      "fruiting": [
+        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/strawberry/fruiting.png"
+      ],
+      "sprout": [
+        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/strawberry/sprout.png"
+      ]
+    },
+    "corn": {
+      "cob": [
+        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/corn/cob.png"
+      ],
+      "shoot": [
+        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/corn/shoot.png"
+      ],
+      "stalk": [
+        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/corn/stalk.png"
+      ]
+    },
+    "poleBean": {
+      "flower": [
+        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/beans/flower.png"
+      ],
+      "pod": [
+        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/beans/pod.png"
+      ],
+      "sprout": [
+        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/beans/sprout.png"
+      ]
+    },
+    "winterSquash": {
+      "fruiting": [
+        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/pumpkin/fruiting.png"
+      ],
+      "sprout": [
+        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/pumpkin/sprout.png"
+      ],
+      "vine": [
+        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/pumpkin/vine.png"
+      ]
+    }
+  },
+  "player": "assets/exports/png-contrast-16-47cc1d3543f51e33/characters/orb.png",
+  "tiles": {
+    "grass": [
+      "assets/exports/png-contrast-16-47cc1d3543f51e33/tiles/grass.png"
+    ],
+    "rock": [
+      "assets/exports/png-contrast-16-47cc1d3543f51e33/tiles/rock.png"
+    ],
+    "soil": [
+      "assets/exports/png-contrast-16-47cc1d3543f51e33/tiles/soil.png"
+    ],
+    "tilled": [
+      "assets/exports/png-contrast-16-47cc1d3543f51e33/tiles/tilled.png"
+    ]
+  }
+}

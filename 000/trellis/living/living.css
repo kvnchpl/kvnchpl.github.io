@@ -1,0 +1,61 @@
+#living-banner,#living-tools{width:90dvw;max-width:1100px;font:13px/1.6 monospace;margin:18px 0;padding:14px;border:1px solid #777;overflow-wrap:anywhere}#living-banner h1{font-size:22px}#living-banner p,#living-tools p{margin:10px 0}#living-banner summary{min-height:44px;cursor:pointer;padding-top:10px}#living-banner *,#living-tools *{text-transform:none}#living-tools label{display:grid;gap:7px;margin:12px 0}#living-tools input{font:inherit;max-width:100%}#living-observations{grid-column:1/-1;border-top:1px solid #777;margin-top:16px;padding-top:12px;font-size:12px;line-height:1.6}#living-observations p{margin:12px 0}#living-observations summary{min-height:44px;cursor:pointer}#living-current{color:#bfdbb2}@media(max-width:700px){#living-banner,#living-tools{width:94dvw}} 
+
+#living-observations p{text-transform:none}
+
+#top-button-bar{flex-wrap:wrap;gap:12px}#game-controls{flex:1 1 100%}#day-controls{flex:1 1 100%;text-align:left}#end-day{min-width:180px}
+
+#living-banner{margin-bottom:8px;padding:12px 14px}#living-banner>p{margin:6px 0}#living-visit h2{font-size:14px;font-weight:400;color:#c5e775;margin-top:8px}#living-visit p{margin:6px 0}#living-visit-care{color:#d9d0b4}#living-visit-changes{padding-left:20px}#living-visit-changes li{margin:8px 0}#living-guide{border-top:1px solid #777;margin-top:16px;padding-top:8px}#living-guide summary{min-height:44px;cursor:pointer;padding-top:10px}#living-guide #graphics-key{width:100%;margin:0;max-width:none}#living-guide>details{padding-left:10px}#living-guide>details p{margin:10px 0}#top-button-bar{margin-top:8px;gap:6px}#save-size{font-size:11px}
+@media(min-width:701px){#game-container{height:clamp(380px,calc(100dvh - 330px),720px)}}
+
+#living-observe-nearby{display:block;width:100%;min-height:44px;margin:8px 0 12px}
+@media(max-width:700px){#info-panel{grid-template:"time preview" auto "heading preview" auto "actions actions" auto "advance advance" auto "details details" auto / minmax(0,1fr) 64px}#living-observe-nearby{grid-area:advance}}
+
+#living-patch-comparison{border-top:1px solid #556052;margin-top:12px;padding-top:4px}#living-patch-comparison label{display:grid;gap:6px;margin:8px 0}#living-compare-patch{width:100%;max-width:420px;min-height:44px;font:inherit;background:#161f24;color:#fff2cf;border:1px solid #9d9f91;padding:6px}#living-compare-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:480px}#living-compare-images figure{margin:0;min-width:0}#living-compare-images img{display:block;width:96px;max-width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;border:1px solid #777;margin:6px 0}#living-compare-images figcaption{color:#c5e775}#living-compare-images p{font-size:12px;overflow-wrap:anywhere}
+
+#living-learning{width:90dvw;max-width:1100px;font:13px/1.6 monospace;margin:18px 0;padding:14px;border:1px solid #777;overflow-wrap:anywhere}#living-learning *{text-transform:none}#living-learning h2{font-size:18px}#living-learning h3{font-size:17px;margin:8px 0}#living-learning h4{font-size:13px;font-weight:400;color:#c5e775;margin-top:16px}#living-learning p{margin:10px 0}#living-learning summary{min-height:44px;padding-top:10px;cursor:pointer}#living-learning label{display:grid;gap:6px;margin:12px 0}#living-learning-choice{font:inherit;max-width:100%;width:100%;min-height:44px;padding:6px;background:#161f24;color:#fff2cf;border:1px solid #9d9f91}#living-learning-kind{color:#c5e775}#living-learning-context,#living-learning-patch{color:#d9d0b4}#living-learning article{max-width:72ch}#living-learning-questions{padding-left:20px}#living-learning-questions li{margin:8px 0}#living-learning a{color:#a5e5df;text-decoration:underline}#living-open-learning{display:block;min-height:44px;width:100%;margin-bottom:12px}
+@media(max-width:700px){#living-learning{width:94dvw}}
+
+#living-learning-return{min-height:44px;margin-top:14px}#living-learning a{display:inline-block;min-height:44px;padding:10px 0}
+
+#living-learning-observation{margin:16px 0;border-top:1px solid #556052;border-bottom:1px solid #556052;padding:4px 0}#living-learning-observation ul{padding-left:20px}#living-learning-observation li{margin:10px 0}#living-learning-observation button{display:block;min-height:44px;margin-top:8px}#living-compare-back-to-reading{min-height:44px;margin:10px 0}
+
+#living-learning-related{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#living-learning-related button{min-height:44px;white-space:normal;text-align:left;max-width:100%}
+
+#game-message-modal:has(#living-removal-copy){max-height:88dvh;overflow-y:auto;max-width:560px}#game-message-modal:has(#living-removal-copy) *{text-transform:none}#living-removal-copy{padding-left:20px;text-align:left;line-height:1.6}#living-removal-copy li{margin:10px 0}#living-removal-details{text-align:left;line-height:1.6;margin:14px 0}#living-removal-more{min-height:44px;cursor:pointer;padding-top:10px}#living-removal-details table{width:100%;border-collapse:collapse;margin-top:12px}#living-removal-details caption{margin-bottom:8px}#living-removal-details th,#living-removal-details td{padding:5px;text-align:left;border-bottom:1px solid #556052}#game-message-modal:has(#living-removal-copy) button{min-height:44px;white-space:normal}
+
+#tile-actions [hidden],#living-removal-numbers[hidden]{display:none}
+
+#living-pass-on{margin:16px 0;border-top:1px solid #556052;padding-top:8px}#living-pass-on summary{min-height:44px;cursor:pointer;padding-top:10px}#living-handoff-note{display:block;width:100%;max-width:72ch;box-sizing:border-box;min-height:108px;resize:vertical;background:#000;color:#fff2cf;border:1px solid #777;padding:8px;font:16px/1.5 monospace}#living-incoming-note-text,#living-handoff-preview p{white-space:pre-wrap;overflow-wrap:anywhere}#living-incoming-note{border-top:1px solid #556052;margin-top:12px;padding-top:4px}#living-incoming-note[hidden],#living-read-note[hidden]{display:none}#game-message-modal:has(#living-handoff-preview){max-height:88dvh;overflow-y:auto;max-width:560px}#game-message-modal:has(#living-handoff-preview) *{text-transform:none}#living-handoff-preview{text-align:left;line-height:1.6;border-top:1px solid #556052;margin-top:12px;padding-top:8px}#living-handoff-preview p{margin:10px 0}#living-note-return,#living-read-note,#living-handoff-export{min-height:44px}
+
+#game-message-modal:has(#living-handoff-preview) button{min-height:44px;white-space:normal}
+
+#living-patch-overview{font-size:13px;line-height:1.6;margin:12px 0}#living-patch-overview p{margin:7px 0;text-transform:none}#living-patch-plant{color:#c5e775}#living-patch-recent{color:#d9d0b4}#living-patch-details>summary{min-height:44px;cursor:pointer;padding-top:10px}#living-patch-details p{text-transform:none}#living-water-charts figure{margin:16px 0;padding-top:12px;border-top:1px solid #556052}#living-water-charts figcaption{color:#c5e775;margin-bottom:8px}#living-water-charts svg{display:block;width:100%;height:auto;max-height:58px;margin:10px 0}#living-water-charts table{width:100%;border-collapse:collapse;font-size:12px}#living-water-charts caption{text-align:left;margin-bottom:8px}#living-water-charts th,#living-water-charts td{padding:6px 3px;border-bottom:1px solid #556052;text-align:left;font-weight:400;overflow-wrap:anywhere}#living-water-charts td{text-align:right;min-width:4ch}#living-water-charts p{font-size:12px}#living-patch-relationships[hidden]{display:none}
+@media(max-width:700px){#info-panel{grid-template:"time preview" auto "heading preview" auto "overview overview" auto "actions actions" auto "advance advance" auto "details details" auto / minmax(0,1fr) 64px}#living-patch-overview{grid-area:overview}#living-observations{grid-area:details}#living-patch-overview{margin:4px 0 8px}}
+
+.living-water-swatch{display:inline-block;width:10px;height:10px;margin-right:6px;border:1px solid #000}
+
+#living-water-charts th:last-child,#living-water-charts td:last-child{white-space:nowrap;overflow-wrap:normal;width:6ch}
+
+/* Conversation mode keeps the map and ordinary language together. */
+.adventure-mode #living-banner>p{display:none}
+.adventure-mode #living-banner{margin:8px 0;padding:6px 12px;border:0}
+.adventure-mode #game-container{height:min(72dvh,720px);width:94dvw;max-width:1400px}
+.adventure-mode #info-panel{display:block;width:410px;min-width:300px;box-sizing:border-box;overflow-y:auto;padding:14px}
+.adventure-mode #touch-controls{display:none}
+.adventure-mode #info-panel *{text-transform:none}
+#garden-adventure{font:13px/1.6 monospace;min-width:0}
+#garden-adventure h2{font-size:18px;margin:8px 0}#garden-adventure h3{font-size:13px;margin:16px 0 8px;color:#c5e775}
+#adventure-description{margin:10px 0;color:#e6dfbd}
+#adventure-actions,#adventure-choices,#adventure-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#garden-adventure button{font:inherit;min-height:44px;padding:7px 9px;max-width:100%;white-space:normal;text-align:left;cursor:pointer;color:#e9e7d3;background:#112522;border:1px solid #688879}
+#adventure-actions button{border-color:#7de4e0}#adventure-choices button{border-color:#e8c878}
+#adventure-journal{list-style:none;max-height:230px;overflow-y:auto;padding:10px;border-top:1px solid #526455;border-bottom:1px solid #526455;margin:8px 0;scroll-behavior:auto}
+#adventure-journal li{margin:8px 0;overflow-wrap:anywhere}#adventure-journal li:last-child{color:#c5e775}
+#adventure-form label{display:block;margin-bottom:6px}#adventure-form>div{display:flex;gap:6px}
+#adventure-command{font:16px/1.5 monospace;background:#090e10;color:#fff2cf;padding:9px;min-width:0;width:100%;border:1px solid #7de4e0;box-sizing:border-box}
+#adventure-help{font-size:11px;color:#d9d0b4;margin:8px 0}
+#adventure-more{border-top:1px solid #526455;margin-top:16px;padding-top:6px;font-size:12px}#adventure-more>summary{cursor:pointer;min-height:44px;padding:10px 0}
+#adventure-more #top-button-bar{display:flex;width:100%;margin:12px 0}#adventure-more #living-visit{margin:12px 0}
+.adventure-mode #living-landscape{width:90dvw;max-width:1100px;font:13px/1.6 monospace;margin:12px 0}.adventure-mode #living-landscape summary{min-height:44px;cursor:pointer}
+@media(max-width:700px){.adventure-mode #game-container{height:auto}.adventure-mode #info-panel{width:100%;min-width:0;margin-top:12px;overflow:visible}.adventure-mode #farm-view{width:100%}#adventure-journal{max-height:190px}}
+#adventure-quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#adventure-command-list>summary{min-height:44px;cursor:pointer;padding:10px 0}#adventure-quick button{font-size:11px}
