@@ -36,26 +36,19 @@
 
 #living-water-charts th:last-child,#living-water-charts td:last-child{white-space:nowrap;overflow-wrap:normal;width:6ch}
 
-/* Conversation mode keeps the map and ordinary language together. */
-.adventure-mode #living-banner>p{display:none}
-.adventure-mode #living-banner{margin:8px 0;padding:6px 12px;border:0}
-.adventure-mode #game-container{height:min(72dvh,720px);width:94dvw;max-width:1400px}
-.adventure-mode #info-panel{display:block;width:410px;min-width:300px;box-sizing:border-box;overflow-y:auto;padding:14px}
-.adventure-mode #touch-controls{display:none}
-.adventure-mode #info-panel *{text-transform:none}
-#garden-adventure{font:13px/1.6 monospace;min-width:0}
-#garden-adventure h2{font-size:18px;margin:8px 0}#garden-adventure h3{font-size:13px;margin:16px 0 8px;color:#c5e775}
-#adventure-description{margin:10px 0;color:#e6dfbd}
-#adventure-actions,#adventure-choices,#adventure-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-#garden-adventure button{font:inherit;min-height:44px;padding:7px 9px;max-width:100%;white-space:normal;text-align:left;cursor:pointer;color:#e9e7d3;background:#112522;border:1px solid #688879}
-#adventure-actions button{border-color:#7de4e0}#adventure-choices button{border-color:#e8c878}
-#adventure-journal{list-style:none;max-height:230px;overflow-y:auto;padding:10px;border-top:1px solid #526455;border-bottom:1px solid #526455;margin:8px 0;scroll-behavior:auto}
-#adventure-journal li{margin:8px 0;overflow-wrap:anywhere}#adventure-journal li:last-child{color:#c5e775}
-#adventure-form label{display:block;margin-bottom:6px}#adventure-form>div{display:flex;gap:6px}
-#adventure-command{font:16px/1.5 monospace;background:#090e10;color:#fff2cf;padding:9px;min-width:0;width:100%;border:1px solid #7de4e0;box-sizing:border-box}
-#adventure-help{font-size:11px;color:#d9d0b4;margin:8px 0}
-#adventure-more{border-top:1px solid #526455;margin-top:16px;padding-top:6px;font-size:12px}#adventure-more>summary{cursor:pointer;min-height:44px;padding:10px 0}
-#adventure-more #top-button-bar{display:flex;width:100%;margin:12px 0}#adventure-more #living-visit{margin:12px 0}
-.adventure-mode #living-landscape{width:90dvw;max-width:1100px;font:13px/1.6 monospace;margin:12px 0}.adventure-mode #living-landscape summary{min-height:44px;cursor:pointer}
-@media(max-width:700px){.adventure-mode #game-container{height:auto}.adventure-mode #info-panel{width:100%;min-width:0;margin-top:12px;overflow:visible}.adventure-mode #farm-view{width:100%}#adventure-journal{max-height:190px}}
-#adventure-quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#adventure-command-list>summary{min-height:44px;cursor:pointer;padding:10px 0}#adventure-quick button{font-size:11px}
+/* Classic layout, with text commands in place of the tile action grid. */
+#garden-adventure { min-width: 0; margin: 8px 0 12px; font: 13px/1.6 monospace; }
+#garden-adventure * { text-transform: none; }
+#adventure-form label { display: block; margin-bottom: 6px; }
+#adventure-form > div { display: flex; gap: 6px; }
+#adventure-command { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px; border: 1px solid #7de4e0; background: #000; color: #fff2cf; font: 16px/1.5 monospace; }
+#adventure-form button { min-height: 44px; padding: 8px; border: 1px solid #777; background: #000; color: #fff2cf; font: inherit; cursor: pointer; }
+#adventure-help { margin: 7px 0; font-size: 11px; color: #d9d0b4; }
+#adventure-response { margin: 10px 0; color: #c5e775; overflow-wrap: anywhere; }
+#adventure-command-list, #adventure-more { border-top: 1px solid #556052; }
+#adventure-command-list > summary, #adventure-more > summary { min-height: 44px; padding: 10px 0; cursor: pointer; box-sizing: border-box; }
+#adventure-actions, #adventure-quick, #adventure-suggestions, #adventure-choices { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0; }
+#adventure-actions button, #adventure-quick button, #adventure-suggestions button, #adventure-choices button { max-width: 100%; min-height: 44px; padding: 4px 0; border: 0; background: transparent; color: #a5e5df; text-align: left; text-decoration: underline; white-space: normal; font: inherit; cursor: pointer; }
+#adventure-journal { list-style: none; max-height: 190px; overflow-y: auto; margin: 6px 0; padding: 0; }
+#adventure-journal li { margin: 8px 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) { #garden-adventure { grid-area: actions; } }

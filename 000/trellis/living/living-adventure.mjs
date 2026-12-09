@@ -15,44 +15,19 @@ export function createGardenAdventure({
   read,
   save,
 }) {
-  const $ = (id) => document.getElementById(id),
-    panel = $("info-panel"),
-    old = [...panel.children];
+  const $ = (id) => document.getElementById(id);
   const el = (tag, text) => {
-    const e = document.createElement(tag);
-    if (text !== undefined) e.textContent = text;
-    return e;
+    const element = document.createElement(tag);
+    if (text !== undefined) element.textContent = text;
+    return element;
   };
-  const more = el("details");
-  more.id = "adventure-more";
-  more.append(el("summary", "More controls and detail"));
   const section = el("section");
   section.id = "garden-adventure";
-  section.setAttribute("aria-label", "Garden conversation");
-  section.innerHTML =
-    '<h2>Here in the garden</h2><p id="adventure-description"></p><div id="adventure-actions" aria-label="Actions for this patch"></div><div id="adventure-choices" aria-label="Choose a patch"></div><h3>Your garden journal</h3><ol id="adventure-journal" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Recent garden conversation"></ol><form id="adventure-form"><label for="adventure-command">What would you like to do?</label><div><input id="adventure-command" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="adventure-help"><button type="submit">Do</button></div></form><p id="adventure-help">Click a map patch or type a command. Save a garden file to keep this visit.</p><div id="adventure-suggestions" aria-label="Suggested commands"></div>';
-  const form = section.querySelector("form"),
-    help = section.querySelector("#adventure-help"),
-    journalHeading = section.querySelector("h3");
-  section.insertBefore(form, journalHeading);
-  section.insertBefore(help, journalHeading);
-  const commandList = el("details");
-  commandList.id = "adventure-command-list";
-  commandList.append(
-    el("summary", "Commands and directions"),
-    section.querySelector("#adventure-suggestions"),
-  );
-  section.append(commandList);
-  const quick = el("div");
-  quick.id = "adventure-quick";
-  quick.setAttribute("aria-label", "Garden commands");
-  section.insertBefore(quick, journalHeading);
-  for (const node of old)
-    if (!["time-display", "living-time-left"].includes(node.id))
-      more.append(node);
-  panel.append(section, more);
-  more.append($("top-button-bar"), $("living-visit"));
-  document.body.classList.add("adventure-mode");
+  section.setAttribute("aria-label", "Garden commands");
+  section.innerHTML = '<p id="adventure-description" hidden></p><form id="adventure-form"><label for="adventure-command">Command</label><div><input id="adventure-command" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="water, plant strawberry, look around…" aria-describedby="adventure-help"><button type="submit">Do</button></div></form><p id="adventure-help">Click a map tile to choose a patch. Type help for commands.</p><p id="adventure-response" role="status" aria-live="polite" aria-atomic="true"></p><details id="adventure-command-list"><summary>Commands and directions</summary><div id="adventure-actions" aria-label="Commands for this patch"></div><div id="adventure-quick" aria-label="Garden commands"></div><div id="adventure-suggestions" aria-label="Directions and help"></div></details><div id="adventure-choices" aria-label="Choose a patch"></div><details id="adventure-more"><summary>Recent responses</summary><ol id="adventure-journal" role="log" aria-live="off" tabindex="0" aria-label="Recent garden conversation"></ol></details>';
+  $("tile-actions").before(section);
+  $("tile-actions").hidden = true;
+  document.body.classList.add("command-mode");
   let target = null,
     choicesContext = null;
   const label = (id) =>
@@ -80,6 +55,7 @@ export function createGardenAdventure({
   function say(text) {
     const item = el("li", text);
     $("adventure-journal").append(item);
+    $("adventure-response").textContent = text;
     while ($("adventure-journal").children.length > 40)
       $("adventure-journal").firstElementChild.remove();
     $("adventure-journal").scrollTop = $("adventure-journal").scrollHeight;
@@ -105,11 +81,7 @@ export function createGardenAdventure({
     clearChoices();
     target = k;
     refresh();
-    if (scroll && innerWidth <= 700)
-      $("adventure-actions").scrollIntoView({
-        block: "nearest",
-        behavior: "auto",
-      });
+
   }
   function routeAction(command) {
     const k = key(),
