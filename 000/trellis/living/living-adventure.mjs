@@ -28,6 +28,15 @@ export function createGardenAdventure({
   $("tile-actions").before(section);
   $("tile-actions").hidden = true;
   document.body.classList.add("command-mode");
+  const menu=el("details");menu.id="garden-menu";menu.append(el("summary","Garden menu"));
+  $("game-container").after(menu);
+  // Keep the original information available without adding extra main-view cards.
+  for(const id of ["living-open-learning","living-banner","living-guide","living-observations","living-landscape","living-learning","living-tools"]) if($(id))menu.append($(id));
+  $("living-export").textContent="Save garden";$("game-controls").append($("living-export"));
+  $("living-observe-nearby").hidden=true;
+  $("info-panel").querySelector("h2").textContent="Tile info";
+  if(!document.querySelector(".portfolio-heading")){const title=el("div");title.className="portfolio-heading";title.append(el("h1","Trellis"));$("top-button-bar").before(title);}
+
   let target = null,
     choicesContext = null;
   const label = (id) =>
@@ -182,6 +191,7 @@ export function createGardenAdventure({
       return;
     }
     if (intent.kind === "read") {
+      menu.open=true;
       read();
       say("The field notes are open.");
       return;
