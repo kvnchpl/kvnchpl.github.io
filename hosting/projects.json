@@ -2,7 +2,7 @@
   {"directory":"jungle","visibility":"listed","entry":"index.html","publicPaths":["index.html","404.html","favicon.ico","0/","a/","css/","js/"]},
   {"directory":"each-all","visibility":"listed","entry":"index.html","runtimeModule":"each-all/scripts/runtime.cjs"},
   {"directory":"000/exp","visibility":"unlisted","entry":"index.html","publicPaths":["index.html","nowhere.html","favicon.ico","0/","a/","css/","js/","json/"],"legacyDirectory":"exp"},
-  {"directory":"000/trellis","visibility":"unlisted","entry":"index.html","publicPaths":["index.html","favicon.ico","config.json","assets/","data/","script/","style/","living/"],"legacyDirectory":"trellis"},
+  {"directory":"000/trellis","visibility":"unlisted","entry":"index.html","publicPaths":["index.html","favicon.ico","config.json","assets/","data/","script/","style/","living/","classic/"],"legacyDirectory":"trellis"},
   {"directory":"desire-path","visibility":"unlisted","entry":"index.html","publicPaths":["index.html","css/","js/","data/","media/","vendor/"]},
   {"directory":"000/ephemeris","visibility":"unlisted","entry":"index.html","runtimeModule":"000/ephemeris/scripts/runtime.cjs","legacyDirectory":"ephemeris"},
   {"directory":"homestuck-book-club","visibility":"linked","entry":"index.html","publicPaths":["index.html","script.js","styles.css","reference-data.js","assets/","recaps/","reference/","schedule/"]},
