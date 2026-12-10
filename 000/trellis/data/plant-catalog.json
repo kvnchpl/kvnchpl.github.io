@@ -1,0 +1,874 @@
+{
+  "version": 1,
+  "rechecked": "2026-12-10",
+  "plants": {
+    "strawberry": {
+      "id": "strawberry",
+      "name": "Strawberry",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Fragaria",
+        "resolution": "genus",
+        "cultivar": null,
+        "display": "Strawberry (Fragaria; cultivar unresolved)",
+        "sourceIds": [
+          "umn-strawberry-growth"
+        ]
+      },
+      "context": "Qualitative reference guidance. UMN examples concern Minnesota gardens; NC State profiles are broad horticultural references. Species, cultivar, soil and climate affect the result. This garden has no chosen real-world location.",
+      "needs": {
+        "habit": {
+          "summary": "A low plant with a crown; many cultivated strawberries spread through runners.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-strawberry-growth"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "Garden strawberries can be kept across growing seasons; bearing pattern and winter care depend on the type and climate.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-home-strawberries"
+          ]
+        },
+        "light": {
+          "summary": "Cultivated garden strawberries fruit best in full sun; woodland strawberries can tolerate shadier places. The Trellis strawberry type is still open.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-home-strawberries"
+          ]
+        },
+        "water": {
+          "summary": "Generally shallow roots make water near the soil surface important. Watch soil moisture as well as weather.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-strawberry-irrigation",
+            "umn-strawberry-growth"
+          ]
+        },
+        "soil": {
+          "summary": "Garden strawberries need soil that drains well. Waterlogged ground is unsuitable.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-home-strawberries"
+          ]
+        },
+        "temperature": {
+          "summary": "Winter hardiness and fruiting seasons depend on type, cultivar and local conditions. Minnesota dates are not a universal calendar.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-home-strawberries"
+          ]
+        },
+        "reproduction": {
+          "summary": "Flowers develop fruit after pollination; many cultivated types also make daughter plants on runners.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-strawberry-growth"
+          ]
+        }
+      },
+      "relationships": [],
+      "game": {
+        "summary": "Water supplied during a week contributes to growth. No supplied water means no new growth; existing progress remains. Harvest removes the whole plant, rather than picking berries repeatedly.",
+        "limits": [
+          "Light, temperature, frost, dormancy and real seasonal life cycles do not affect growth yet.",
+          "Fertility, weeds, pollination, injury, death and repeated picking are not simulated in this garden.",
+          "The 0–100 soil-water reserve and compressed weeks are game units, not irrigation advice.",
+          "Stage timing, water requests and linear growth response are authored tuning; source references do not validate the numbers."
+        ],
+        "rules": {
+          "growthStages": [
+            "sprout",
+            "flower",
+            "fruiting"
+          ],
+          "growthTime": 2,
+          "harvestable": true,
+          "moistureUse": 5,
+          "fertilityUse": 2,
+          "id": "strawberry",
+          "sourceIds": [
+            "umn-strawberry-irrigation",
+            "umn-strawberry-growth"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "umn-strawberry-irrigation",
+              "umn-strawberry-growth"
+            ],
+            "explanation": "Strawberries have shallow roots and need a reliable water supply. Too little water stresses the plant.",
+            "modelNote": "Water dependence is source-informed. Requests, linear supported-time stage progress, instant resumption and permanent readiness are authored prototype rules, not calibrated biology."
+          }
+        }
+      },
+      "nextDecision": "Choose a species or hybrid and bearing type before adding a fruiting calendar or runner behavior.",
+      "proposedIdentity": {
+        "name": "Garden strawberry",
+        "scientificName": "Fragaria × ananassa",
+        "reason": "A cultivated perennial strawberry would align the reference identity with the garden-growing material already used. Bearing type and cultivar remain open; this proposal does not redefine the existing genus-only plant.",
+        "sourceIds": [
+          "nc-garden-strawberry"
+        ]
+      }
+    },
+    "corn": {
+      "id": "corn",
+      "name": "Corn",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Zea mays",
+        "resolution": "species",
+        "cultivar": null,
+        "display": "Corn (Zea mays; cultivar unspecified)",
+        "sourceIds": [
+          "nc-corn"
+        ]
+      },
+      "context": "Qualitative reference guidance. UMN examples concern Minnesota gardens; NC State profiles are broad horticultural references. Species, cultivar, soil and climate affect the result. This garden has no chosen real-world location.",
+      "needs": {
+        "habit": {
+          "summary": "An upright crop with a tall stem and leaves.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-corn"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "Grown as an annual crop. Variety affects when it is ready to pick.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-corn"
+          ]
+        },
+        "light": {
+          "summary": "Grow in full sun. Tall plants can shade neighboring crops.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-corn"
+          ]
+        },
+        "water": {
+          "summary": "Needs a dependable water supply; sweet corn can suffer in hot, dry spells. This does not set a water requirement for every corn variety.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-corn"
+          ]
+        },
+        "soil": {
+          "summary": "Prefers fertile soil that drains well.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-corn"
+          ]
+        },
+        "temperature": {
+          "summary": "A warm-season crop; soil warmth matters for starting plants. No temperature threshold is applied in Trellis yet.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-corn"
+          ]
+        },
+        "reproduction": {
+          "summary": "Wind carries pollen. Plant arrangement matters to pollination; a lone game corn can still reach its final stage.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-corn"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "community-account",
+          "summary": "The Oneida Indian Nation describes corn, beans and squash through agricultural and spiritual relationships, including corn supporting twining beans. This is one situated account, not a universal planting recipe or an endorsement of Trellis.",
+          "sourceIds": [
+            "oneida-companion-planting"
+          ]
+        },
+        {
+          "kind": "horticulture",
+          "summary": "Cornell describes an arrangement with corn established before pole beans. Trellis uses authored eligible stages and touching grid cells, without modeling stalk strength or attachment.",
+          "sourceIds": [
+            "cornell-three-sisters"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Water supplied during a week contributes to growth. Later corn stages can offer neighboring climbing beans support. This is an observation, not a growth bonus. Harvest removes the whole plant.",
+        "limits": [
+          "Light, temperature, frost, dormancy and real seasonal life cycles do not affect growth yet.",
+          "Fertility, weeds, pollination, injury, death and repeated picking are not simulated in this garden.",
+          "The 0–100 soil-water reserve and compressed weeks are game units, not irrigation advice.",
+          "Stage timing, water requests and linear growth response are authored tuning; source references do not validate the numbers."
+        ],
+        "rules": {
+          "growthStages": [
+            "shoot",
+            "stalk",
+            "cob"
+          ],
+          "growthTime": 3,
+          "harvestable": true,
+          "moistureUse": 6,
+          "fertilityUse": 3,
+          "id": "corn",
+          "sourceIds": [
+            "umn-corn"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "umn-corn"
+            ],
+            "explanation": "Growing plants depend on water; dry conditions can limit growth. This garden uses an explicit water-supply response.",
+            "modelNote": "Water dependence is source-informed. Requests, linear supported-time stage progress, instant resumption and permanent readiness are authored prototype rules, not calibrated biology."
+          }
+        }
+      },
+      "nextDecision": "Choose a corn type and cultivar before adding pollination, maturity or stalk-strength differences.",
+      "proposedIdentity": null
+    },
+    "poleBean": {
+      "id": "poleBean",
+      "name": "Climbing common bean",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Phaseolus vulgaris",
+        "resolution": "species",
+        "cultivar": null,
+        "display": "Climbing common bean (Phaseolus vulgaris)",
+        "sourceIds": [
+          "nc-common-bean"
+        ]
+      },
+      "context": "Qualitative reference guidance. UMN examples concern Minnesota gardens; NC State profiles are broad horticultural references. Species, cultivar, soil and climate affect the result. This garden has no chosen real-world location.",
+      "needs": {
+        "habit": {
+          "summary": "This entry is a climbing common bean. Pole forms need support; bush forms are different.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-common-bean"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "Usually grown as an annual warm-season crop.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-common-bean"
+          ]
+        },
+        "light": {
+          "summary": "Prefers full sun.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-common-bean"
+          ]
+        },
+        "water": {
+          "summary": "Watering needs depend on the soil: sandy ground can dry faster than soil that holds more water. Check moisture in the root zone.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-beans"
+          ]
+        },
+        "soil": {
+          "summary": "Prefers fertile soil with good drainage.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-common-bean"
+          ]
+        },
+        "temperature": {
+          "summary": "Plant in warm soil after frost risk has passed; local timing varies.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-beans"
+          ]
+        },
+        "reproduction": {
+          "summary": "Pods contain seeds. Picking young snap beans differs from leaving beans to mature for drying.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-common-bean"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Climbing common beans require support in real gardens. Trellis currently reports available corn support without a growth penalty for its absence.",
+          "sourceIds": [
+            "nc-common-bean",
+            "cornell-three-sisters"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Water supplied during a week contributes to growth. Nearby eligible corn is shown as available support. A bean still grows without it under the current rule. Harvest removes the whole plant.",
+        "limits": [
+          "Light, temperature, frost, dormancy and real seasonal life cycles do not affect growth yet.",
+          "Fertility, weeds, pollination, injury, death and repeated picking are not simulated in this garden.",
+          "The 0–100 soil-water reserve and compressed weeks are game units, not irrigation advice.",
+          "Stage timing, water requests and linear growth response are authored tuning; source references do not validate the numbers."
+        ],
+        "rules": {
+          "growthStages": [
+            "sprout",
+            "flower",
+            "pod"
+          ],
+          "growthTime": 2,
+          "harvestable": true,
+          "moistureUse": 4,
+          "fertilityUse": 2,
+          "id": "poleBean",
+          "sourceIds": [
+            "oneida-companion-planting",
+            "cornell-three-sisters",
+            "umn-beans",
+            "nc-common-bean"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "growthHabit": "climbing",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "umn-beans"
+            ],
+            "explanation": "Growing plants depend on water; dry conditions can limit growth. This garden uses an explicit water-supply response.",
+            "modelNote": "Water dependence is source-informed. Requests, linear supported-time stage progress, instant resumption and permanent readiness are authored prototype rules, not calibrated biology."
+          }
+        }
+      },
+      "nextDecision": "Choose a cultivar and snap/dry use before adding picking cycles or maturity differences.",
+      "proposedIdentity": null
+    },
+    "winterSquash": {
+      "id": "winterSquash",
+      "name": "Trailing winter squash",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Cucurbita maxima",
+        "resolution": "species",
+        "cultivar": null,
+        "display": "Trailing winter squash (Cucurbita maxima)",
+        "sourceIds": [
+          "nc-squash"
+        ]
+      },
+      "context": "Qualitative reference guidance. UMN examples concern Minnesota gardens; NC State profiles are broad horticultural references. Species, cultivar, soil and climate affect the result. This garden has no chosen real-world location.",
+      "needs": {
+        "habit": {
+          "summary": "This entry uses a trailing form of Cucurbita maxima. Vines can spread along the ground; some can climb using tendrils.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-squash"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "A warm-season annual vine.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-squash"
+          ]
+        },
+        "light": {
+          "summary": "Prefers full sun.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-squash"
+          ]
+        },
+        "water": {
+          "summary": "Prefers moderately moist soil. Watering needs also depend on soil and weather.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-squash",
+            "umn-winter-squash"
+          ]
+        },
+        "soil": {
+          "summary": "Prefers moist soil with good drainage and organic matter.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-squash"
+          ]
+        },
+        "temperature": {
+          "summary": "Starts best in warm soil after frost risk has passed. “Winter squash” names the crop, not a tolerance of winter growing conditions.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-squash",
+            "umn-winter-squash"
+          ]
+        },
+        "reproduction": {
+          "summary": "Flower pollination and fruiting details remain to be documented for the selected cultivar.",
+          "status": "unresolved",
+          "sourceIds": []
+        }
+      },
+      "relationships": [
+        {
+          "kind": "community-account",
+          "summary": "The Oneida Indian Nation describes spreading squash helping retain moisture within the Three Sisters relationship. Its agricultural and spiritual context is wider than the cover rule used in Trellis.",
+          "sourceIds": [
+            "oneida-companion-planting"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Water supplied during a week contributes to growth and new cover. Cover can reduce soil evaporation, while the squash itself draws water from soil in its fixed footprint. Existing cover remains during dry weeks. Harvest removes the whole plant and its cover.",
+        "limits": [
+          "Light, temperature, frost, dormancy and real seasonal life cycles do not affect growth yet.",
+          "Fertility, weeds, pollination, injury, death and repeated picking are not simulated in this garden.",
+          "The 0–100 soil-water reserve and compressed weeks are game units, not irrigation advice.",
+          "Stage timing, water requests and linear growth response are authored tuning; source references do not validate the numbers."
+        ],
+        "rules": {
+          "growthStages": [
+            "sprout",
+            "vine",
+            "fruiting"
+          ],
+          "growthTime": 4,
+          "harvestable": true,
+          "moistureUse": 6,
+          "fertilityUse": 3,
+          "id": "winterSquash",
+          "sourceIds": [
+            "nc-squash",
+            "umn-winter-squash"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "umn-winter-squash"
+            ],
+            "explanation": "Growing plants depend on water; dry conditions can limit growth. This garden uses an explicit water-supply response.",
+            "modelNote": "Water dependence is source-informed. Requests, linear supported-time stage progress, instant resumption and permanent readiness are authored prototype rules, not calibrated biology."
+          }
+        }
+      },
+      "nextDecision": "Choose a trailing cultivar before assigning real spread, fruit characteristics or maturity dates.",
+      "proposedIdentity": null
+    },
+    "apple": {
+      "id": "apple",
+      "name": "Apple",
+      "availability": "classic-prototype",
+      "identity": {
+        "scientificName": null,
+        "resolution": "unresolved",
+        "cultivar": null,
+        "display": "Apple (identity unresolved)",
+        "sourceIds": []
+      },
+      "context": "A retained Classic prototype. Needs are deliberately unresolved until its intended biological identity and growing context are selected.",
+      "needs": {
+        "habit": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "lifeCycle": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "light": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "water": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "soil": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "temperature": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "reproduction": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        }
+      },
+      "relationships": [],
+      "game": {
+        "summary": "Available only in Classic with placeholder stage timing and resource use. Those numbers do not establish real growing needs.",
+        "limits": [
+          "Not available to plant in the focused living garden.",
+          "Classic timing and resource consumption remain uncalibrated placeholders."
+        ],
+        "rules": null
+      },
+      "nextDecision": "Choose an apple taxon, cultivar and rootstock before assigning size, pollination partners or winter needs.",
+      "proposedIdentity": {
+        "name": "Cultivated apple",
+        "scientificName": "Malus domestica",
+        "reason": "A deciduous fruit tree offers a longer-lived reference than annual crops. Cultivar, rootstock, pollen partners and climate must be chosen before assigning size or fruiting rules.",
+        "sourceIds": [
+          "nc-apple"
+        ]
+      }
+    },
+    "pumpkin": {
+      "id": "pumpkin",
+      "name": "Pumpkin",
+      "availability": "classic-prototype",
+      "identity": {
+        "scientificName": null,
+        "resolution": "unresolved",
+        "cultivar": null,
+        "display": "Pumpkin (identity unresolved)",
+        "sourceIds": []
+      },
+      "context": "A retained Classic prototype. Needs are deliberately unresolved until its intended biological identity and growing context are selected.",
+      "needs": {
+        "habit": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "lifeCycle": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "light": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "water": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "soil": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "temperature": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "reproduction": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        }
+      },
+      "relationships": [],
+      "game": {
+        "summary": "Available only in Classic with placeholder stage timing and resource use. Those numbers do not establish real growing needs.",
+        "limits": [
+          "Not available to plant in the focused living garden.",
+          "Classic timing and resource consumption remain uncalibrated placeholders."
+        ],
+        "rules": null
+      },
+      "nextDecision": "Choose a Cucurbita species and growth form. Pumpkin is not automatically the focused Cucurbita maxima.",
+      "proposedIdentity": {
+        "name": "Vining pumpkin",
+        "scientificName": "Cucurbita pepo",
+        "reason": "Choose a pumpkin cultivar with a trailing habit, distinct from the existing Cucurbita maxima. Species alone does not select a cultivar or establish its spread or water use.",
+        "sourceIds": [
+          "nc-pumpkin"
+        ]
+      }
+    },
+    "beans": {
+      "id": "beans",
+      "name": "Beans",
+      "availability": "classic-prototype",
+      "identity": {
+        "scientificName": null,
+        "resolution": "unresolved",
+        "cultivar": null,
+        "display": "Beans (identity unresolved)",
+        "sourceIds": []
+      },
+      "context": "A retained Classic prototype. Needs are deliberately unresolved until its intended biological identity and growing context are selected.",
+      "needs": {
+        "habit": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "lifeCycle": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "light": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "water": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "soil": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "temperature": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "reproduction": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        }
+      },
+      "relationships": [],
+      "game": {
+        "summary": "Available only in Classic with placeholder stage timing and resource use. Those numbers do not establish real growing needs.",
+        "limits": [
+          "Not available to plant in the focused living garden.",
+          "Classic timing and resource consumption remain uncalibrated placeholders."
+        ],
+        "rules": null
+      },
+      "nextDecision": "Choose a bean species and bush, climbing or other habit. This legacy entry is not automatically poleBean.",
+      "proposedIdentity": {
+        "name": "Bush common bean",
+        "scientificName": "Phaseolus vulgaris",
+        "reason": "Choose a bush form to give this legacy entry a clear contrast with the climbing common bean. The two would be growth forms of the same species, not two species for a diversity count.",
+        "sourceIds": [
+          "nc-common-bean",
+          "umn-beans"
+        ]
+      }
+    },
+    "walnut": {
+      "id": "walnut",
+      "name": "Walnut",
+      "availability": "classic-prototype",
+      "identity": {
+        "scientificName": null,
+        "resolution": "unresolved",
+        "cultivar": null,
+        "display": "Walnut (identity unresolved)",
+        "sourceIds": []
+      },
+      "context": "A retained Classic prototype. Needs are deliberately unresolved until its intended biological identity and growing context are selected.",
+      "needs": {
+        "habit": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "lifeCycle": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "light": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "water": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "soil": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "temperature": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "reproduction": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        }
+      },
+      "relationships": [],
+      "game": {
+        "summary": "Available only in Classic with placeholder stage timing and resource use. Those numbers do not establish real growing needs.",
+        "limits": [
+          "Not available to plant in the focused living garden.",
+          "Classic timing and resource consumption remain uncalibrated placeholders."
+        ],
+        "rules": null
+      },
+      "nextDecision": "Choose a Juglans species before assigning climate, size or neighboring-plant effects.",
+      "proposedIdentity": {
+        "name": "Black walnut",
+        "scientificName": "Juglans nigra",
+        "reason": "An explicit deciduous nut-tree reference would replace the ambiguous walnut name. Its tree scale and establishment need separate design work; no universal neighboring-plant penalty is proposed.",
+        "sourceIds": [
+          "nc-black-walnut"
+        ]
+      }
+    },
+    "sugarMaple": {
+      "id": "sugarMaple",
+      "name": "Sugar Maple",
+      "availability": "classic-prototype",
+      "identity": {
+        "scientificName": null,
+        "resolution": "unresolved",
+        "cultivar": null,
+        "display": "Sugar Maple (identity unresolved)",
+        "sourceIds": []
+      },
+      "context": "A retained Classic prototype. Needs are deliberately unresolved until its intended biological identity and growing context are selected.",
+      "needs": {
+        "habit": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "lifeCycle": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "light": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "water": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "soil": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "temperature": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "reproduction": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        }
+      },
+      "relationships": [],
+      "game": {
+        "summary": "Available only in Classic with placeholder stage timing and resource use. Those numbers do not establish real growing needs.",
+        "limits": [
+          "Not available to plant in the focused living garden.",
+          "Classic timing and resource consumption remain uncalibrated placeholders."
+        ],
+        "rules": null
+      },
+      "nextDecision": "Confirm Acer saccharum as the intended identity and choose regional assumptions before assigning tolerances.",
+      "proposedIdentity": {
+        "name": "Sugar maple",
+        "scientificName": "Acer saccharum",
+        "reason": "This is a direct named reference for the existing label: a deciduous tree. Shade, dormancy, growth across years and any sap use would need separate modeling.",
+        "sourceIds": [
+          "nc-sugar-maple"
+        ]
+      }
+    },
+    "milkweed": {
+      "id": "milkweed",
+      "name": "Milkweed",
+      "availability": "classic-prototype",
+      "identity": {
+        "scientificName": null,
+        "resolution": "unresolved",
+        "cultivar": null,
+        "display": "Milkweed (identity unresolved)",
+        "sourceIds": []
+      },
+      "context": "A retained Classic prototype. Needs are deliberately unresolved until its intended biological identity and growing context are selected.",
+      "needs": {
+        "habit": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "lifeCycle": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "light": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "water": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "soil": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "temperature": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        },
+        "reproduction": {
+          "summary": "Not assigned until the intended plant and growing context are chosen.",
+          "status": "unresolved",
+          "sourceIds": []
+        }
+      },
+      "relationships": [],
+      "game": {
+        "summary": "Available only in Classic with placeholder stage timing and resource use. Those numbers do not establish real growing needs.",
+        "limits": [
+          "Not available to plant in the focused living garden.",
+          "Classic timing and resource consumption remain uncalibrated placeholders."
+        ],
+        "rules": null
+      },
+      "nextDecision": "Choose an Asclepias species and regional context before assigning moisture or habitat needs.",
+      "proposedIdentity": {
+        "name": "Swamp milkweed",
+        "scientificName": "Asclepias incarnata",
+        "reason": "A perennial associated with wet sites would introduce a useful reference contrast with drained crop beds. This suggests a future moist-edge planting, not planting directly into current water tiles or claiming animal visits are simulated.",
+        "sourceIds": [
+          "nc-swamp-milkweed"
+        ]
+      }
+    }
+  }
+}

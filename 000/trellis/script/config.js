@@ -1,3 +1,4 @@
+import { validatePlantCatalog } from "./plant-catalog.js";
 import { validateArtwork } from "./artwork.js";
 const record = (value) =>
   value !== null && typeof value === "object" && !Array.isArray(value);
@@ -112,6 +113,7 @@ export function validateDefinitions({
   sources,
   strings,
   artwork,
+  plantCatalog,
 }, { includeArtwork = true } = {}) {
   const check = (valid, message) => {
     if (!valid) throw new Error(`Invalid definitions: ${message}`);
@@ -399,7 +401,8 @@ export function validateDefinitions({
       `action ${id}`,
     );
   check(strings.actions && Object.keys(species).length > 0, "labels");
-  const rules = { ...world, species, relationships, actions };
+  validatePlantCatalog(plantCatalog, species, sources);
+  const rules = { ...world, species, relationships, actions, plantCatalog };
   if (includeArtwork) validateArtwork(artwork, rules);
   return { rules, presentation, sources, strings, artwork };
 }

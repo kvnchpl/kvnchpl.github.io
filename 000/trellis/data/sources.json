@@ -18,5 +18,70 @@
     "title": "Creating a Three Sisters Garden",
     "attribution": "Sandy Vanno, Cornell Cooperative Extension Warren County; updated November 9, 2021",
     "url": "https://warren.cce.cornell.edu/gardening-landscape/warren-county-master-gardener-articles/creating-a-three-sisters-garden"
+  },
+  "umn-corn": {
+    "title": "Growing sweet corn in home gardens",
+    "attribution": "University of Minnesota Extension",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-sweet-corn"
+  },
+  "umn-beans": {
+    "title": "Growing beans in home gardens",
+    "attribution": "University of Minnesota Extension",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-beans"
+  },
+  "umn-winter-squash": {
+    "title": "Growing pumpkins and winter squash in home gardens",
+    "attribution": "University of Minnesota Extension",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/pumpkins-and-winter-squash"
+  },
+  "nc-squash": {
+    "title": "Cucurbita maxima",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/cucurbita-maxima/"
+  },
+  "nc-common-bean": {
+    "title": "Phaseolus vulgaris",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/"
+  },
+  "nc-corn": {
+    "title": "Zea mays",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/zea-mays/"
+  },
+  "umn-home-strawberries": {
+    "title": "Growing strawberries in the home garden",
+    "attribution": "University of Minnesota Extension; Minnesota home-garden guidance",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-strawberries-in-the-home-garden"
+  },
+  "nc-garden-strawberry": {
+    "title": "Fragaria × ananassa",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/"
+  },
+  "nc-pumpkin": {
+    "title": "Cucurbita pepo",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/cucurbita-pepo/"
+  },
+  "nc-apple": {
+    "title": "Malus domestica",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/malus-domestica/"
+  },
+  "nc-black-walnut": {
+    "title": "Juglans nigra",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/juglans-nigra/"
+  },
+  "nc-sugar-maple": {
+    "title": "Acer saccharum",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/acer-saccharum/"
+  },
+  "nc-swamp-milkweed": {
+    "title": "Asclepias incarnata",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/asclepias-incarnata/"
   }
 }

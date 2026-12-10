@@ -22,39 +22,6 @@ export const KEYS = Object.freeze(
     (_, i) => `${i % SIZE},${Math.floor(i / SIZE)}`,
   ),
 );
-export const IDENTITIES = Object.freeze({
-  strawberry: "Strawberry (Fragaria; cultivar unresolved)",
-  corn: "Corn (Zea mays; cultivar unspecified)",
-  poleBean: "Climbing common bean (Phaseolus vulgaris)",
-  winterSquash: "Trailing winter squash (Cucurbita maxima)",
-});
-export const SOURCES = Object.freeze({
-  "umn-corn": {
-    title: "Growing sweet corn in home gardens",
-    attribution: "University of Minnesota Extension",
-    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-sweet-corn",
-  },
-  "umn-beans": {
-    title: "Growing beans in home gardens",
-    attribution: "University of Minnesota Extension",
-    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-beans",
-  },
-  "umn-winter-squash": {
-    title: "Growing pumpkins and winter squash in home gardens",
-    attribution: "University of Minnesota Extension",
-    url: "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/pumpkins-and-winter-squash",
-  },
-  "nc-squash": {
-    title: "Cucurbita maxima",
-    attribution: "NC State Extension Gardener Plant Toolbox",
-    url: "https://plants.ces.ncsu.edu/plants/cucurbita-maxima/",
-  },
-  "nc-common-bean": {
-    title: "Phaseolus vulgaris",
-    attribution: "NC State Extension Gardener Plant Toolbox",
-    url: "https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/",
-  },
-});
 const exact = (o, keys) =>
     o &&
     typeof o === "object" &&
@@ -81,47 +48,10 @@ export function livingRules(authored) {
     authored.timeStep.growthUpdatesPerCompletedDay ===
       1, "This living garden uses the declared 13-week rainfall phases and one-week tending clock.");
   const species = Object.fromEntries(
-    ["strawberry", "corn", "poleBean"].map((id) => [
-      id,
-      structuredClone(authored.species[id]),
-    ]),
+    Object.entries(authored.plantCatalog.plants)
+      .filter(([, plant]) => plant.availability === "playable")
+      .map(([id, plant]) => [id, structuredClone(plant.game.rules)]),
   );
-  species.winterSquash = {
-    ...structuredClone(authored.species.pumpkin),
-    id: "winterSquash",
-    sourceIds: ["nc-squash", "umn-winter-squash"],
-  };
-  for (const [id, def] of Object.entries(species)) {
-    require(Number.isFinite(def.moistureUse) &&
-      def.moistureUse > 0 &&
-      def.moistureUse <=
-        100, "Selected plants need a positive bounded prototype water request.");
-    const ids =
-      id === "strawberry"
-        ? def.sourceIds
-        : id === "corn"
-          ? ["umn-corn"]
-          : id === "poleBean"
-            ? [...def.sourceIds, "umn-beans", "nc-common-bean"]
-            : ["nc-squash", "umn-winter-squash"];
-    def.sourceIds = [...new Set(ids)];
-    def.moistureResponse = {
-      pauseAtOrBelow: 0,
-      evidenceStatus: "source-informed-simplification",
-      sourceIds:
-        id === "poleBean"
-          ? ["umn-beans"]
-          : id === "winterSquash"
-            ? ["umn-winter-squash"]
-            : def.sourceIds,
-      explanation:
-        id === "strawberry"
-          ? authored.species.strawberry.moistureResponse.explanation
-          : "Growing plants depend on water; dry conditions can limit growth. This garden uses an explicit water-supply response.",
-      modelNote:
-        "Water dependence is source-informed. Requests, linear supported-time stage progress, instant resumption and permanent readiness are authored prototype rules, not calibrated biology.",
-    };
-  }
   return {
     ...authored,
     mapWidth: SIZE,

@@ -1,3 +1,4 @@
+import { NEED_LABELS } from "../script/plant-catalog.js";
 import { createRecoverySlot, readRecovery, RECOVERY_KEY } from "./living-recovery.mjs";
 import { installFieldControls } from "./living-controls.mjs";
 import { createGardenAdventure } from "./living-adventure.mjs";
@@ -16,8 +17,6 @@ import { installControls } from "../script/player.js";
 import { createDebugWindow } from "../script/debug-window.js";
 import {
   createLivingGarden,
-  IDENTITIES,
-  SOURCES,
   MAX_WEEKS,
 } from "./living-garden.mjs";
 import { previewLivingRemoval } from "./living-removal.mjs";
@@ -65,7 +64,8 @@ async function start() {
     fieldControls = null,
     busy = false;
   defs.rules = sim.rules;
-  defs.sources = { ...defs.sources, ...SOURCES };
+  const IDENTITIES = Object.fromEntries(Object.entries(authored.plantCatalog.plants)
+    .map(([id, plant]) => [id, plant.identity.display]));
   defs.presentation.viewport.tiles = 5;
   defs.presentation.tiles.detailsOrder =
     defs.presentation.tiles.detailsOrder.filter(
@@ -73,8 +73,8 @@ async function start() {
     );
   defs.presentation.plants.labels = {
     ...defs.presentation.plants.labels,
-    winterSquash: "Trailing winter squash",
-    poleBean: "Climbing common bean",
+    ...Object.fromEntries(Object.keys(sim.rules.species).map(id =>
+      [id, authored.plantCatalog.plants[id].name])),
   };
   defs.presentation.plants.yields.winterSquash = "Winter squash";
   defs.artwork = validateArtwork({
@@ -195,6 +195,64 @@ async function start() {
   guide.append($("graphics-key"));
   tools.append(guide);
   const label = (id) => defs.presentation.plants.labels[id] ?? id;
+  const plantGuide = document.createElement("details");
+  plantGuide.id = "living-plant-guide";
+  plantGuide.innerHTML = '<summary>Plant guide · growing needs and behavior</summary><p>Reference needs describe real gardens. Only the behavior listed under “In this garden” affects play.</p><label>Plant<select id="living-plant-choice"></select></label><article aria-labelledby="living-plant-title"><h3 id="living-plant-title"></h3><p id="living-plant-identity"></p><p id="living-plant-context"></p><h4>Growing needs and habits</h4><div id="living-plant-needs"></div><h4>Relationships in context</h4><div id="living-plant-relations"></div><h4>In this garden</h4><p id="living-plant-behavior"></p><ul id="living-plant-limits"></ul><details><summary>Game numbers and open questions</summary><p id="living-plant-tuning"></p><p id="living-plant-next"></p><div id="living-plant-proposal"></div></details></article>';
+  guide.before(plantGuide);
+  const choice = $("living-plant-choice");
+  for (const [availability, title] of [["playable", "In this garden"], ["classic-prototype", "Classic prototypes · identity still open"]]) {
+    const group = document.createElement("optgroup");
+    group.label = title;
+    for (const plant of Object.values(authored.plantCatalog.plants).filter(p => p.availability === availability)) {
+      const option = document.createElement("option");
+      option.value = plant.id;
+      option.textContent = plant.name;
+      group.append(option);
+    }
+    choice.append(group);
+  }
+  function referenceParagraph(summary, ids) {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = summary;
+    for (const id of ids) {
+      const source = defs.sources[id], link = document.createElement("a");
+      link.href = source.url;
+      link.textContent = source.title;
+      link.title = source.attribution;
+      link.setAttribute("aria-label", source.title + " · " + source.attribution);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      paragraph.append(" · ", link);
+    }
+    return paragraph;
+  }
+  function showPlantGuide() {
+    if (!plantGuide.open) return;
+    const plant = authored.plantCatalog.plants[choice.value];
+    $("living-plant-title").textContent = plant.name;
+    $("living-plant-identity").textContent = plant.identity.display;
+    $("living-plant-context").textContent = plant.context;
+    $("living-plant-needs").replaceChildren(...Object.entries(plant.needs).map(([key, fact]) =>
+      referenceParagraph(NEED_LABELS[key] + ": " + fact.summary, fact.sourceIds)));
+    $("living-plant-relations").replaceChildren(...(plant.relationships.length
+      ? plant.relationships.map(relation => referenceParagraph(
+        (relation.kind === "community-account" ? "Community account: " : "Horticultural guidance: ") + relation.summary, relation.sourceIds))
+      : [referenceParagraph("No relationship profile has been added for this entry yet.", [])]));
+    $("living-plant-behavior").textContent = plant.game.summary;
+    $("living-plant-limits").replaceChildren(...plant.game.limits.map(copy => {
+      const item = document.createElement("li"); item.textContent = copy; return item;
+    }));
+    const rules = plant.game.rules ?? authored.species[plant.id];
+    $("living-plant-tuning").textContent = plant.availability === "playable"
+      ? `Authored tuning: ${rules.growthTime} supplied growth opportunities per stage; ${rules.moistureUse} relative water units requested per week. Stages: ${rules.growthStages.join(" → ")}. These numbers are not measured needs or calendar weeks to harvest.`
+      : "Classic uses placeholder timing and resource use. This entry has no play rules in the focused garden.";
+    $("living-plant-next").textContent = plant.nextDecision;
+    const proposal = plant.proposedIdentity;
+    $("living-plant-proposal").replaceChildren(...(proposal ? [referenceParagraph(
+      `Proposed reference · ${proposal.name} (${proposal.scientificName}). ${proposal.reason} This proposal has not changed the current plant or its game behavior.`, proposal.sourceIds)] : []));
+  }
+  plantGuide.addEventListener("toggle", showPlantGuide);
+  choice.addEventListener("change", showPlantGuide);
   let waterChartSignature = null;
   function showWaterAccounts() {
     if (!$("living-patch-details").open || !$("living-water-details").open)
@@ -792,7 +850,7 @@ async function start() {
           : "Watering acts immediately before the next weather interval. Planting, tilling, harvest and clearing preserve the remaining soil reserve.";
     if (tile.plantType) {
       $("growth-condition").textContent =
-        `${tile.readyToHarvest ? "Stage marker ready; water demand continues." : `Carried supported time ${fmt(meta.credit)}.`}${tile.plantType === "winterSquash" ? ` Authored cover-effectiveness index ${fmt(meta.cover * 100)}% within the fixed footprint. Existing cover is retained during shortages; roots continue requesting 6 units.` : ""}`;
+        `${tile.readyToHarvest ? "Stage marker ready; water demand continues." : `Carried supported time ${fmt(meta.credit)}.`}${tile.plantType === "winterSquash" ? ` Authored cover-effectiveness index ${fmt(meta.cover * 100)}% within the fixed footprint. Existing cover is retained during shortages; roots continue requesting ${sim.rules.species.winterSquash.moistureUse} units.` : ""}`;
       $("care-model-note").textContent =
         "Water dependence is source-informed. Stage timing, requests, proportional growth credit, canopy expansion and shade strength are authored game parameters. Readiness is not health; injury, pollination and seasonal life cycles are not modeled.";
     }

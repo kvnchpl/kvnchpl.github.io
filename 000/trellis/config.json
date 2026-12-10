@@ -8,6 +8,7 @@
     "presentation": "data/presentation.json",
     "sources": "data/sources.json",
     "strings": "data/strings.json",
-    "artwork": "data/artwork.json"
+    "artwork": "data/artwork.json",
+    "plantCatalog": "data/plant-catalog.json"
   }
 }
