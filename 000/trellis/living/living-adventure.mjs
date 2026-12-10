@@ -53,6 +53,7 @@ export function createGardenAdventure({
   section.querySelector("details#adventure-more").replaceWith(transcript);
   $("adventure-command-list").querySelector("summary").after($("adventure-help"), $("adventure-actions"), $("adventure-progress"));
   section.append(transcript, $("adventure-form"));
+  menu.before($("adventure-command-list"));
   $("adventure-form").querySelector("label").textContent = ">";
   $("adventure-command").setAttribute("aria-label", "Garden command");
   if(!document.querySelector(".portfolio-heading")){const title=el("div");title.className="portfolio-heading";title.append(el("h1","Trellis"));$("top-button-bar").before(title);}

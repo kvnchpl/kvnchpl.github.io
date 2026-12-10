@@ -141,7 +141,9 @@
 #adventure-form { border-top: 1px solid #556052; padding-top: 10px; display: flex; align-items: center; gap: 8px; }
 #adventure-form label { margin: 0; color: #a5e5df; }
 #adventure-form > div { flex: 1; min-width: 0; }
-#adventure-command-list[open] { max-height: 160px; overflow-y: auto; }
+#adventure-command-list { width:90dvw; max-width:1100px; margin:16px 0 0; font:13px/1.6 monospace; overflow-wrap:anywhere; }
+#adventure-command-list * { text-transform:none; }
+@media(max-width:700px) { #adventure-command-list { width:94dvw; } }
 @media (min-width: 701px) {
   .command-mode #game-container { height: clamp(680px, calc(100dvh - 330px), 900px); }
   .command-mode #garden-adventure { height: auto; }
