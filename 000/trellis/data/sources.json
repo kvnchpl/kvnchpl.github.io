@@ -83,5 +83,45 @@
     "title": "Asclepias incarnata",
     "attribution": "NC State Extension Gardener Plant Toolbox",
     "url": "https://plants.ces.ncsu.edu/plants/asclepias-incarnata/"
+  },
+  "umn-day-neutral-strawberries": {
+    "title": "Day-neutral strawberries",
+    "attribution": "Madeline Wimmer, Annie Klodd, Emily Tepe and Emily Hoover, University of Minnesota Extension",
+    "url": "https://extension.umn.edu/agriculture/specialty-crops/commercial-fruit-production/strawberry-farming/day-neutral-strawberries"
+  },
+  "rhs-golden-bantam": {
+    "title": "Zea mays 'Golden Bantam'",
+    "attribution": "Royal Horticultural Society; UK horticultural reference",
+    "url": "https://www.rhs.org.uk/plants/120586/zea-mays-golden-bantam/details"
+  },
+  "burpee-kentucky-wonder-pole": {
+    "title": "Kentucky Wonder Pole Bean",
+    "attribution": "Burpee Seeds & Plants; cultivar supplier description",
+    "url": "https://www.burpee.com/products/bean-pole-kentucky-wonder-prod000588"
+  },
+  "johnnys-provider": {
+    "title": "Provider Bean Seed",
+    "attribution": "Johnny’s Selected Seeds; cultivar supplier description",
+    "url": "https://www.johnnyseeds.com/vegetables/beans/bush-beans/provider-bean-seed-10.html"
+  },
+  "johnnys-burgess-buttercup": {
+    "title": "Buttercup (Burgess Strain)",
+    "attribution": "Johnny’s Selected Seeds; cultivar supplier description",
+    "url": "https://www.johnnyseeds.com/vegetables/squash/winter-squash/buttercup-burgess-strain-organic-buttercup-squash-seed-2416.11.html"
+  },
+  "seedway-burgess-buttercup": {
+    "title": "Burgess Buttercup Squash",
+    "attribution": "SEEDWAY; cultivar supplier description",
+    "url": "https://www.seedway.com/product/burgess-buttercup-squash-organic/"
+  },
+  "rhs-small-sugar": {
+    "title": "Cucurbita pepo 'Small Sugar'",
+    "attribution": "Royal Horticultural Society; UK horticultural reference",
+    "url": "https://www.rhs.org.uk/plants/199834/cucurbita-pepo-small-sugar/details"
+  },
+  "uvm-liberty-apple": {
+    "title": "Liberty, a scab-resistant apple with a future!",
+    "attribution": "University of Vermont, Tree Fruit: Horticulture; page byline/date not established",
+    "url": "https://www.uvm.edu/~orchard/fruit/treefruit/tf_horticulture/src/liberty.html"
   }
 }

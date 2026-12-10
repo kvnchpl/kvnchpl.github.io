@@ -7,35 +7,37 @@
       "name": "Strawberry",
       "availability": "playable",
       "identity": {
-        "scientificName": "Fragaria",
-        "resolution": "genus",
-        "cultivar": null,
-        "display": "Strawberry (Fragaria; cultivar unresolved)",
+        "scientificName": "Fragaria × ananassa",
+        "resolution": "hybrid",
+        "cultivar": "Albion",
+        "display": "Strawberry (Fragaria × ananassa 'Albion')",
         "sourceIds": [
-          "umn-strawberry-growth"
+          "nc-garden-strawberry",
+          "umn-day-neutral-strawberries"
         ]
       },
-      "context": "Qualitative reference guidance. UMN examples concern Minnesota gardens; NC State profiles are broad horticultural references. Species, cultivar, soil and climate affect the result. This garden has no chosen real-world location.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically.",
       "needs": {
         "habit": {
-          "summary": "A low plant with a crown; many cultivated strawberries spread through runners.",
+          "summary": "A low, crown-forming plant that can produce runners and daughter plants.",
           "status": "source-informed",
           "sourceIds": [
-            "umn-strawberry-growth"
+            "nc-garden-strawberry"
           ]
         },
         "lifeCycle": {
-          "summary": "Garden strawberries can be kept across growing seasons; bearing pattern and winter care depend on the type and climate.",
+          "summary": "Albion is a day-neutral garden strawberry. The plant is perennial, even where growers manage it as a one-season crop.",
           "status": "source-informed",
           "sourceIds": [
-            "umn-home-strawberries"
+            "umn-day-neutral-strawberries",
+            "nc-garden-strawberry"
           ]
         },
         "light": {
-          "summary": "Cultivated garden strawberries fruit best in full sun; woodland strawberries can tolerate shadier places. The Trellis strawberry type is still open.",
+          "summary": "Full sun supports fruiting; some shade is tolerated.",
           "status": "source-informed",
           "sourceIds": [
-            "umn-home-strawberries"
+            "nc-garden-strawberry"
           ]
         },
         "water": {
@@ -54,10 +56,10 @@
           ]
         },
         "temperature": {
-          "summary": "Winter hardiness and fruiting seasons depend on type, cultivar and local conditions. Minnesota dates are not a universal calendar.",
+          "summary": "Day-neutral fruiting is still affected by temperature and growing conditions; it does not mean fruit all year in every climate.",
           "status": "source-informed",
           "sourceIds": [
-            "umn-home-strawberries"
+            "umn-day-neutral-strawberries"
           ]
         },
         "reproduction": {
@@ -105,15 +107,7 @@
           }
         }
       },
-      "nextDecision": "Choose a species or hybrid and bearing type before adding a fruiting calendar or runner behavior.",
-      "proposedIdentity": {
-        "name": "Garden strawberry",
-        "scientificName": "Fragaria × ananassa",
-        "reason": "A cultivated perennial strawberry would align the reference identity with the garden-growing material already used. Bearing type and cultivar remain open; this proposal does not redefine the existing genus-only plant.",
-        "sourceIds": [
-          "nc-garden-strawberry"
-        ]
-      }
+      "nextDecision": "Next behavior: pick ripe berries while keeping the Albion plant. A later fruiting cycle must depend on growing conditions; day-neutral does not mean a guaranteed harvest every week. Runners and winter survival are separate additions."
     },
     "corn": {
       "id": "corn",
@@ -122,19 +116,20 @@
       "identity": {
         "scientificName": "Zea mays",
         "resolution": "species",
-        "cultivar": null,
-        "display": "Corn (Zea mays; cultivar unspecified)",
+        "cultivar": "Golden Bantam",
+        "display": "Corn (Zea mays 'Golden Bantam')",
         "sourceIds": [
-          "nc-corn"
+          "nc-corn",
+          "rhs-golden-bantam"
         ]
       },
-      "context": "Qualitative reference guidance. UMN examples concern Minnesota gardens; NC State profiles are broad horticultural references. Species, cultivar, soil and climate affect the result. This garden has no chosen real-world location.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically.",
       "needs": {
         "habit": {
-          "summary": "An upright crop with a tall stem and leaves.",
+          "summary": "Golden Bantam is a sweet-corn reference with an upright stalk.",
           "status": "source-informed",
           "sourceIds": [
-            "nc-corn"
+            "rhs-golden-bantam"
           ]
         },
         "lifeCycle": {
@@ -159,10 +154,10 @@
           ]
         },
         "soil": {
-          "summary": "Prefers fertile soil that drains well.",
+          "summary": "Golden Bantam suits moist soil with good drainage.",
           "status": "source-informed",
           "sourceIds": [
-            "nc-corn"
+            "rhs-golden-bantam"
           ]
         },
         "temperature": {
@@ -230,8 +225,7 @@
           }
         }
       },
-      "nextDecision": "Choose a corn type and cultivar before adding pollination, maturity or stalk-strength differences.",
-      "proposedIdentity": null
+      "nextDecision": "Next behavior: distinguish Golden Bantam stalk growth, pollination and a usable sweet-corn ear. Strength and support load need their own rules; this cultivar is not declared a substitute for corn in any community’s Three Sisters practice."
     },
     "poleBean": {
       "id": "poleBean",
@@ -240,19 +234,21 @@
       "identity": {
         "scientificName": "Phaseolus vulgaris",
         "resolution": "species",
-        "cultivar": null,
-        "display": "Climbing common bean (Phaseolus vulgaris)",
+        "cultivar": "Kentucky Wonder",
+        "display": "Climbing common bean (Phaseolus vulgaris 'Kentucky Wonder')",
         "sourceIds": [
-          "nc-common-bean"
+          "nc-common-bean",
+          "burpee-kentucky-wonder-pole"
         ]
       },
-      "context": "Qualitative reference guidance. UMN examples concern Minnesota gardens; NC State profiles are broad horticultural references. Species, cultivar, soil and climate affect the result. This garden has no chosen real-world location.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically.",
       "needs": {
         "habit": {
-          "summary": "This entry is a climbing common bean. Pole forms need support; bush forms are different.",
+          "summary": "The selected Kentucky Wonder is the pole form: an annual climbing common bean, distinct from a bush form sold under a similar name.",
           "status": "source-informed",
           "sourceIds": [
-            "nc-common-bean"
+            "burpee-kentucky-wonder-pole",
+            "umn-beans"
           ]
         },
         "lifeCycle": {
@@ -291,10 +287,10 @@
           ]
         },
         "reproduction": {
-          "summary": "Pods contain seeds. Picking young snap beans differs from leaving beans to mature for drying.",
+          "summary": "Kentucky Wonder pods can be picked young or left to mature for shell beans. That choice differs from removing the whole plant.",
           "status": "source-informed",
           "sourceIds": [
-            "nc-common-bean"
+            "burpee-kentucky-wonder-pole"
           ]
         }
       },
@@ -346,8 +342,7 @@
           }
         }
       },
-      "nextDecision": "Choose a cultivar and snap/dry use before adding picking cycles or maturity differences.",
-      "proposedIdentity": null
+      "nextDecision": "Next behavior: distinguish climbing support from a growth bonus, then separate picking young pods from letting seeds mature. Do not add automatic nitrogen gifts to neighboring plants."
     },
     "winterSquash": {
       "id": "winterSquash",
@@ -356,19 +351,21 @@
       "identity": {
         "scientificName": "Cucurbita maxima",
         "resolution": "species",
-        "cultivar": null,
-        "display": "Trailing winter squash (Cucurbita maxima)",
+        "cultivar": "Burgess Buttercup",
+        "display": "Trailing winter squash (Cucurbita maxima 'Burgess Buttercup'; SEEDWAY full-vine line)",
         "sourceIds": [
-          "nc-squash"
+          "nc-squash",
+          "johnnys-burgess-buttercup",
+          "seedway-burgess-buttercup"
         ]
       },
-      "context": "Qualitative reference guidance. UMN examples concern Minnesota gardens; NC State profiles are broad horticultural references. Species, cultivar, soil and climate affect the result. This garden has no chosen real-world location.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. For vine habit, Trellis follows the full-vine SEEDWAY line.",
       "needs": {
         "habit": {
-          "summary": "This entry uses a trailing form of Cucurbita maxima. Vines can spread along the ground; some can climb using tendrils.",
+          "summary": "The selected reference follows SEEDWAY’s full-vine Burgess Buttercup line. A cultivar name alone is not enough to settle its growth habit.",
           "status": "source-informed",
           "sourceIds": [
-            "nc-squash"
+            "seedway-burgess-buttercup"
           ]
         },
         "lifeCycle": {
@@ -409,9 +406,11 @@
           ]
         },
         "reproduction": {
-          "summary": "Flower pollination and fruiting details remain to be documented for the selected cultivar.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Fruit develops after bees pollinate female flowers. Poor pollination can limit fruit set.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-winter-squash"
+          ]
         }
       },
       "relationships": [
@@ -458,417 +457,524 @@
           }
         }
       },
-      "nextDecision": "Choose a trailing cultivar before assigning real spread, fruit characteristics or maturity dates.",
-      "proposedIdentity": null
+      "nextDecision": "Next behavior: distinguish the selected full-vine Burgess line’s establishment, leaf cover and fruit set. Its identity does not calibrate the fixed root footprint, cover strength or water request. Artwork is stylized and may not show this cultivar’s fruit accurately."
     },
     "apple": {
       "id": "apple",
       "name": "Apple",
       "availability": "classic-prototype",
       "identity": {
-        "scientificName": null,
-        "resolution": "unresolved",
-        "cultivar": null,
-        "display": "Apple (identity unresolved)",
-        "sourceIds": []
+        "scientificName": "Malus domestica",
+        "resolution": "species",
+        "cultivar": "Liberty",
+        "display": "Apple (Malus domestica 'Liberty')",
+        "sourceIds": [
+          "nc-apple",
+          "uvm-liberty-apple"
+        ]
       },
-      "context": "A retained Classic prototype. Needs are deliberately unresolved until its intended biological identity and growing context are selected.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. This plant is documented here but is not yet plantable in the living garden.",
       "needs": {
         "habit": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "A deciduous fruit tree. Grafted rootstock can strongly affect its size.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-apple"
+          ]
         },
         "lifeCycle": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "A long-lived perennial tree, not a one-season crop.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-apple"
+          ]
         },
         "light": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Full sun to partial shade; site choice affects growing conditions.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-apple"
+          ]
         },
         "water": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Moist soil suits it; drainage is still important.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-apple"
+          ]
         },
         "soil": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Needs a root zone with good drainage.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-apple"
+          ]
         },
         "temperature": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Winter chilling needs vary by cultivar; choose a cultivar for the growing setting.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-apple"
+          ]
         },
         "reproduction": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Flowers develop apples after pollination. Many cultivars benefit from a compatible tree flowering at the same time.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-apple"
+          ]
         }
       },
-      "relationships": [],
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Many apples benefit from a compatible pollen donor flowering at the same time. Liberty still needs a chosen rootstock and suitable growing context; the cultivar name does not establish a specific partner.",
+          "sourceIds": [
+            "nc-apple"
+          ]
+        }
+      ],
       "game": {
-        "summary": "Available only in Classic with placeholder stage timing and resource use. Those numbers do not establish real growing needs.",
+        "summary": "Documented here as cultivated apple. In Classic it still follows a short placeholder stage sequence and harvest removes the whole tree. It is not yet plantable in the living garden.",
         "limits": [
-          "Not available to plant in the focused living garden.",
-          "Classic timing and resource consumption remain uncalibrated placeholders."
+          "Reference needs are documented; this plant is not yet plantable in the living garden.",
+          "Classic timing and resource use do not measure real needs or years of establishment.",
+          "Light, real seasonal life cycles, pollination and the relationships above are not implemented for this entry."
         ],
         "rules": null
       },
-      "nextDecision": "Choose an apple taxon, cultivar and rootstock before assigning size, pollination partners or winter needs.",
-      "proposedIdentity": {
-        "name": "Cultivated apple",
-        "scientificName": "Malus domestica",
-        "reason": "A deciduous fruit tree offers a longer-lived reference than annual crops. Cultivar, rootstock, pollen partners and climate must be chosen before assigning size or fruiting rules.",
-        "sourceIds": [
-          "nc-apple"
-        ]
-      }
+      "nextDecision": "Next behavior: establish a persistent Liberty apple tree before adding seasonal flowers, compatible pollen partners and fruit picking. Rootstock is still unchosen; the cultivar alone does not fix tree size, maturity or pollination compatibility."
     },
     "pumpkin": {
       "id": "pumpkin",
       "name": "Pumpkin",
       "availability": "classic-prototype",
       "identity": {
-        "scientificName": null,
-        "resolution": "unresolved",
-        "cultivar": null,
-        "display": "Pumpkin (identity unresolved)",
-        "sourceIds": []
+        "scientificName": "Cucurbita pepo",
+        "resolution": "species",
+        "cultivar": "Small Sugar",
+        "display": "Pumpkin (Cucurbita pepo 'Small Sugar')",
+        "sourceIds": [
+          "nc-pumpkin",
+          "rhs-small-sugar"
+        ]
       },
-      "context": "A retained Classic prototype. Needs are deliberately unresolved until its intended biological identity and growing context are selected.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. This plant is documented here but is not yet plantable in the living garden.",
       "needs": {
         "habit": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Small Sugar is a relatively compact pumpkin cultivar, with spreading stems rather than a single upright stem.",
+          "status": "source-informed",
+          "sourceIds": [
+            "rhs-small-sugar"
+          ]
         },
         "lifeCycle": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "A warm-season annual vine.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-pumpkin"
+          ]
         },
         "light": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Prefers full sun.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-pumpkin"
+          ]
         },
         "water": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Prefers moderately moist soil.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-pumpkin"
+          ]
         },
         "soil": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Small Sugar suits moist soil with good drainage.",
+          "status": "source-informed",
+          "sourceIds": [
+            "rhs-small-sugar"
+          ]
         },
         "temperature": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Starts in warm soil after frost risk has passed; regional calendars differ.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-pumpkin"
+          ]
         },
         "reproduction": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Male and female flowers have different roles; bees carry pollen to flowers that form fruit.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-winter-squash"
+          ]
         }
       },
-      "relationships": [],
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Bees visiting female pumpkin and squash flowers can help fruit develop. Neither visits nor fruit-set chances are currently simulated.",
+          "sourceIds": [
+            "umn-winter-squash"
+          ]
+        }
+      ],
       "game": {
-        "summary": "Available only in Classic with placeholder stage timing and resource use. Those numbers do not establish real growing needs.",
+        "summary": "Documented here as pumpkin. In Classic, growth timing and resource use remain placeholders; harvest removes the whole plant. It is not yet plantable in the living garden.",
         "limits": [
-          "Not available to plant in the focused living garden.",
-          "Classic timing and resource consumption remain uncalibrated placeholders."
+          "Reference needs are documented; this plant is not yet plantable in the living garden.",
+          "Classic timing and resource use do not measure real needs or years of establishment.",
+          "Light, real seasonal life cycles, pollination and the relationships above are not implemented for this entry."
         ],
         "rules": null
       },
-      "nextDecision": "Choose a Cucurbita species and growth form. Pumpkin is not automatically the focused Cucurbita maxima.",
-      "proposedIdentity": {
-        "name": "Vining pumpkin",
-        "scientificName": "Cucurbita pepo",
-        "reason": "Choose a pumpkin cultivar with a trailing habit, distinct from the existing Cucurbita maxima. Species alone does not select a cultivar or establish its spread or water use.",
-        "sourceIds": [
-          "nc-pumpkin"
-        ]
-      }
+      "nextDecision": "Next behavior: represent Small Sugar as a spreading annual with its own establishment, cover and fruit-set pattern. Catalogue size and maturity descriptions cannot be copied directly into grid cells or compressed weeks."
     },
     "beans": {
       "id": "beans",
-      "name": "Beans",
+      "name": "Bush common bean",
       "availability": "classic-prototype",
       "identity": {
-        "scientificName": null,
-        "resolution": "unresolved",
-        "cultivar": null,
-        "display": "Beans (identity unresolved)",
-        "sourceIds": []
+        "scientificName": "Phaseolus vulgaris",
+        "resolution": "species",
+        "cultivar": "Provider",
+        "display": "Bush common bean (Phaseolus vulgaris 'Provider')",
+        "sourceIds": [
+          "nc-common-bean",
+          "umn-beans",
+          "johnnys-provider"
+        ]
       },
-      "context": "A retained Classic prototype. Needs are deliberately unresolved until its intended biological identity and growing context are selected.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. This plant is documented here but is not yet plantable in the living garden.",
       "needs": {
         "habit": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Provider is a compact bush common bean, without the pole form’s support requirement.",
+          "status": "source-informed",
+          "sourceIds": [
+            "johnnys-provider",
+            "umn-beans"
+          ]
         },
         "lifeCycle": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Usually grown as an annual warm-season crop.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-beans"
+          ]
         },
         "light": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Prefers full sun.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-common-bean"
+          ]
         },
         "water": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Water needs depend on weather and how well the soil holds moisture.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-beans"
+          ]
         },
         "soil": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Good drainage matters; avoid treating dry sand and moisture-holding soil alike.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-beans"
+          ]
         },
         "temperature": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Warm soil supports starting plants; cold soil can delay growth or rot seeds.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-beans"
+          ]
         },
         "reproduction": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Provider is grown for green pods. Picking young pods differs from leaving seed to mature; actual timing depends on the growing setting.",
+          "status": "source-informed",
+          "sourceIds": [
+            "johnnys-provider",
+            "umn-beans"
+          ]
         }
       },
-      "relationships": [],
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Bush and climbing common beans are forms of one species. The bush entry needs no climbing support; it is not an extra biological species simply because it has its own game ID.",
+          "sourceIds": [
+            "umn-beans",
+            "nc-common-bean"
+          ]
+        }
+      ],
       "game": {
-        "summary": "Available only in Classic with placeholder stage timing and resource use. Those numbers do not establish real growing needs.",
+        "summary": "Documented here as bush common bean. In Classic, growth timing and resource use remain placeholders; harvest removes the whole plant. It is not yet plantable in the living garden.",
         "limits": [
-          "Not available to plant in the focused living garden.",
-          "Classic timing and resource consumption remain uncalibrated placeholders."
+          "Reference needs are documented; this plant is not yet plantable in the living garden.",
+          "Classic timing and resource use do not measure real needs or years of establishment.",
+          "Light, real seasonal life cycles, pollination and the relationships above are not implemented for this entry."
         ],
         "rules": null
       },
-      "nextDecision": "Choose a bean species and bush, climbing or other habit. This legacy entry is not automatically poleBean.",
-      "proposedIdentity": {
-        "name": "Bush common bean",
-        "scientificName": "Phaseolus vulgaris",
-        "reason": "Choose a bush form to give this legacy entry a clear contrast with the climbing common bean. The two would be growth forms of the same species, not two species for a diversity count.",
-        "sourceIds": [
-          "nc-common-bean",
-          "umn-beans"
-        ]
-      }
+      "nextDecision": "Next behavior: give Provider a compact annual growth form and a distinct pod-picking pattern, without a support requirement. It shares a species with the climbing bean; different game IDs are not extra species."
     },
     "walnut": {
       "id": "walnut",
-      "name": "Walnut",
+      "name": "Black walnut",
       "availability": "classic-prototype",
       "identity": {
-        "scientificName": null,
-        "resolution": "unresolved",
-        "cultivar": null,
-        "display": "Walnut (identity unresolved)",
-        "sourceIds": []
-      },
-      "context": "A retained Classic prototype. Needs are deliberately unresolved until its intended biological identity and growing context are selected.",
-      "needs": {
-        "habit": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        },
-        "lifeCycle": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        },
-        "light": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        },
-        "water": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        },
-        "soil": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        },
-        "temperature": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        },
-        "reproduction": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        }
-      },
-      "relationships": [],
-      "game": {
-        "summary": "Available only in Classic with placeholder stage timing and resource use. Those numbers do not establish real growing needs.",
-        "limits": [
-          "Not available to plant in the focused living garden.",
-          "Classic timing and resource consumption remain uncalibrated placeholders."
-        ],
-        "rules": null
-      },
-      "nextDecision": "Choose a Juglans species before assigning climate, size or neighboring-plant effects.",
-      "proposedIdentity": {
-        "name": "Black walnut",
         "scientificName": "Juglans nigra",
-        "reason": "An explicit deciduous nut-tree reference would replace the ambiguous walnut name. Its tree scale and establishment need separate design work; no universal neighboring-plant penalty is proposed.",
+        "resolution": "species",
+        "cultivar": null,
+        "display": "Black walnut (Juglans nigra; no cultivar selected)",
         "sourceIds": [
           "nc-black-walnut"
         ]
-      }
+      },
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. This plant is documented here but is not yet plantable in the living garden.",
+      "needs": {
+        "habit": {
+          "summary": "A large deciduous nut tree with a substantial root system.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-black-walnut"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "A long-lived tree; substantial nut production takes years.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-black-walnut"
+          ]
+        },
+        "light": {
+          "summary": "Prefers full sun; tolerates some partial shade, not full shade.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-black-walnut"
+          ]
+        },
+        "water": {
+          "summary": "Prefers moist soil. Its site affects growth.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-black-walnut"
+          ]
+        },
+        "soil": {
+          "summary": "Prefers organically rich soil with good drainage.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-black-walnut"
+          ]
+        },
+        "temperature": {
+          "summary": "Regional conditions matter; no winter-hardiness or heat threshold has been selected for Trellis.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-black-walnut"
+          ]
+        },
+        "reproduction": {
+          "summary": "Bears male and female flowers on the same tree; nuts contain seeds.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-black-walnut"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "A mature black walnut can provide shade. Specific effects on nearby plants need evidence for the plants and conditions involved; Trellis has no blanket neighboring-plant penalty.",
+          "sourceIds": [
+            "nc-black-walnut"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Documented here as black walnut. In Classic it follows placeholder growth and resource rules and cannot be harvested. That action setting does not describe its real reproduction or possible uses. It is not yet plantable in the living garden.",
+        "limits": [
+          "Reference needs are documented; this plant is not yet plantable in the living garden.",
+          "Classic timing and resource use do not measure real needs or years of establishment.",
+          "Light, real seasonal life cycles, pollination and the relationships above are not implemented for this entry."
+        ],
+        "rules": null
+      },
+      "nextDecision": "Next behavior: long-term establishment, a persistent tree and a separately defined crown. Research each neighboring-plant interaction before considering it; do not add a blanket exclusion zone."
     },
     "sugarMaple": {
       "id": "sugarMaple",
       "name": "Sugar Maple",
       "availability": "classic-prototype",
       "identity": {
-        "scientificName": null,
-        "resolution": "unresolved",
-        "cultivar": null,
-        "display": "Sugar Maple (identity unresolved)",
-        "sourceIds": []
-      },
-      "context": "A retained Classic prototype. Needs are deliberately unresolved until its intended biological identity and growing context are selected.",
-      "needs": {
-        "habit": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        },
-        "lifeCycle": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        },
-        "light": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        },
-        "water": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        },
-        "soil": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        },
-        "temperature": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        },
-        "reproduction": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
-        }
-      },
-      "relationships": [],
-      "game": {
-        "summary": "Available only in Classic with placeholder stage timing and resource use. Those numbers do not establish real growing needs.",
-        "limits": [
-          "Not available to plant in the focused living garden.",
-          "Classic timing and resource consumption remain uncalibrated placeholders."
-        ],
-        "rules": null
-      },
-      "nextDecision": "Confirm Acer saccharum as the intended identity and choose regional assumptions before assigning tolerances.",
-      "proposedIdentity": {
-        "name": "Sugar maple",
         "scientificName": "Acer saccharum",
-        "reason": "This is a direct named reference for the existing label: a deciduous tree. Shade, dormancy, growth across years and any sap use would need separate modeling.",
+        "resolution": "species",
+        "cultivar": null,
+        "display": "Sugar Maple (Acer saccharum; no cultivar selected)",
         "sourceIds": [
           "nc-sugar-maple"
         ]
-      }
-    },
-    "milkweed": {
-      "id": "milkweed",
-      "name": "Milkweed",
-      "availability": "classic-prototype",
-      "identity": {
-        "scientificName": null,
-        "resolution": "unresolved",
-        "cultivar": null,
-        "display": "Milkweed (identity unresolved)",
-        "sourceIds": []
       },
-      "context": "A retained Classic prototype. Needs are deliberately unresolved until its intended biological identity and growing context are selected.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. This plant is documented here but is not yet plantable in the living garden.",
       "needs": {
         "habit": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "A large deciduous tree with a spreading crown.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sugar-maple"
+          ]
         },
         "lifeCycle": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "A perennial tree that sheds its leaves seasonally.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sugar-maple"
+          ]
         },
         "light": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Full sun to partial shade.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sugar-maple"
+          ]
         },
         "water": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Prefers moist soil; drought can cause leaf scorch.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sugar-maple"
+          ]
         },
         "soil": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Prefers fertile, well-drained soil and is sensitive to compaction.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sugar-maple"
+          ]
         },
         "temperature": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "High heat and drought can stress it. No local seasonal calendar has been chosen.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sugar-maple"
+          ]
         },
         "reproduction": {
-          "summary": "Not assigned until the intended plant and growing context are chosen.",
-          "status": "unresolved",
-          "sourceIds": []
+          "summary": "Flowers are followed by winged seeds. Not being harvestable in Classic does not mean it cannot reproduce.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sugar-maple"
+          ]
         }
       },
-      "relationships": [],
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "A mature crown can cast substantial shade. Neither the real crown nor its effects on nearby plants are represented by the current small tree sprite.",
+          "sourceIds": [
+            "nc-sugar-maple"
+          ]
+        }
+      ],
       "game": {
-        "summary": "Available only in Classic with placeholder stage timing and resource use. Those numbers do not establish real growing needs.",
+        "summary": "Documented here as sugar maple. In Classic it follows placeholder growth and resource rules and cannot be harvested. That action setting does not describe its real reproduction or possible uses. It is not yet plantable in the living garden.",
         "limits": [
-          "Not available to plant in the focused living garden.",
-          "Classic timing and resource consumption remain uncalibrated placeholders."
+          "Reference needs are documented; this plant is not yet plantable in the living garden.",
+          "Classic timing and resource use do not measure real needs or years of establishment.",
+          "Light, real seasonal life cycles, pollination and the relationships above are not implemented for this entry."
         ],
         "rules": null
       },
-      "nextDecision": "Choose an Asclepias species and regional context before assigning moisture or habitat needs.",
-      "proposedIdentity": {
-        "name": "Swamp milkweed",
+      "nextDecision": "Next behavior: persistent growth, seasonal leaf cover and its effects on light. A multi-year calendar and tree scale must come before sap harvesting or model-week maturity claims."
+    },
+    "milkweed": {
+      "id": "milkweed",
+      "name": "Swamp milkweed",
+      "availability": "classic-prototype",
+      "identity": {
         "scientificName": "Asclepias incarnata",
-        "reason": "A perennial associated with wet sites would introduce a useful reference contrast with drained crop beds. This suggests a future moist-edge planting, not planting directly into current water tiles or claiming animal visits are simulated.",
+        "resolution": "species",
+        "cultivar": null,
+        "display": "Swamp milkweed (Asclepias incarnata; no cultivar selected)",
         "sourceIds": [
           "nc-swamp-milkweed"
         ]
-      }
+      },
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. This plant is documented here but is not yet plantable in the living garden.",
+      "needs": {
+        "habit": {
+          "summary": "An upright herbaceous plant.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-swamp-milkweed"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "A perennial; its life is not limited to a single flowering season.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-swamp-milkweed"
+          ]
+        },
+        "light": {
+          "summary": "Full sun to partial shade.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-swamp-milkweed"
+          ]
+        },
+        "water": {
+          "summary": "Associated with wet sites; also grows in moist clay or loam.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-swamp-milkweed"
+          ]
+        },
+        "soil": {
+          "summary": "Moist clay or loam is suitable reference soil. A current game water tile is not a planting site for it.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-swamp-milkweed"
+          ]
+        },
+        "temperature": {
+          "summary": "Flowering seasons depend on the region; the source calendar is not a universal timetable.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-swamp-milkweed"
+          ]
+        },
+        "reproduction": {
+          "summary": "Pods open to release seeds that travel on the wind.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-swamp-milkweed"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Milkweed can feed monarch caterpillars, while flowers receive insect visitors. A larval food plant and a source of floral food are different roles; these references do not establish that animals are present in Trellis.",
+          "sourceIds": [
+            "nc-swamp-milkweed"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Documented here as swamp milkweed. In Classic it follows placeholder growth and resource rules and cannot be harvested. That action setting does not describe its real reproduction or possible uses. It is not yet plantable in the living garden.",
+        "limits": [
+          "Reference needs are documented; this plant is not yet plantable in the living garden.",
+          "Classic timing and resource use do not measure real needs or years of establishment.",
+          "Light, real seasonal life cycles, pollination and the relationships above are not implemented for this entry."
+        ],
+        "rules": null
+      },
+      "nextDecision": "Next behavior: test a moist-edge perennial on an explicit soil site. Establishment, return in later seasons and animal use would be separate additions; existing water and wildflower tiles do not stand in for those systems."
     }
   }
 }

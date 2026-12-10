@@ -197,10 +197,10 @@ async function start() {
   const label = (id) => defs.presentation.plants.labels[id] ?? id;
   const plantGuide = document.createElement("details");
   plantGuide.id = "living-plant-guide";
-  plantGuide.innerHTML = '<summary>Plant guide · growing needs and behavior</summary><p>Reference needs describe real gardens. Only the behavior listed under “In this garden” affects play.</p><label>Plant<select id="living-plant-choice"></select></label><article aria-labelledby="living-plant-title"><h3 id="living-plant-title"></h3><p id="living-plant-identity"></p><p id="living-plant-context"></p><h4>Growing needs and habits</h4><div id="living-plant-needs"></div><h4>Relationships in context</h4><div id="living-plant-relations"></div><h4>In this garden</h4><p id="living-plant-behavior"></p><ul id="living-plant-limits"></ul><details><summary>Game numbers and open questions</summary><p id="living-plant-tuning"></p><p id="living-plant-next"></p><div id="living-plant-proposal"></div></details></article>';
+  plantGuide.innerHTML = '<summary>Plant guide · growing needs and behavior</summary><p>Reference needs describe real gardens. Only the behavior listed under “In this garden” affects play.</p><label>Plant<select id="living-plant-choice"></select></label><article aria-labelledby="living-plant-title"><h3 id="living-plant-title"></h3><div id="living-plant-identity"></div><p id="living-plant-context"></p><h4>Growing needs and habits</h4><div id="living-plant-needs"></div><h4>Relationships in context</h4><div id="living-plant-relations"></div><h4>In this garden</h4><p id="living-plant-behavior"></p><ul id="living-plant-limits"></ul><details><summary>Game rules and next behaviors</summary><p id="living-plant-tuning"></p><p id="living-plant-next"></p></details></article>';
   guide.before(plantGuide);
   const choice = $("living-plant-choice");
-  for (const [availability, title] of [["playable", "In this garden"], ["classic-prototype", "Classic prototypes · identity still open"]]) {
+  for (const [availability, title] of [["playable", "In this garden"], ["classic-prototype", "Reference plants · Classic rules only"]]) {
     const group = document.createElement("optgroup");
     group.label = title;
     for (const plant of Object.values(authored.plantCatalog.plants).filter(p => p.availability === availability)) {
@@ -230,7 +230,7 @@ async function start() {
     if (!plantGuide.open) return;
     const plant = authored.plantCatalog.plants[choice.value];
     $("living-plant-title").textContent = plant.name;
-    $("living-plant-identity").textContent = plant.identity.display;
+    $("living-plant-identity").replaceChildren(referenceParagraph(plant.identity.display, plant.identity.sourceIds));
     $("living-plant-context").textContent = plant.context;
     $("living-plant-needs").replaceChildren(...Object.entries(plant.needs).map(([key, fact]) =>
       referenceParagraph(NEED_LABELS[key] + ": " + fact.summary, fact.sourceIds)));
@@ -247,9 +247,7 @@ async function start() {
       ? `Authored tuning: ${rules.growthTime} supplied growth opportunities per stage; ${rules.moistureUse} relative water units requested per week. Stages: ${rules.growthStages.join(" → ")}. These numbers are not measured needs or calendar weeks to harvest.`
       : "Classic uses placeholder timing and resource use. This entry has no play rules in the focused garden.";
     $("living-plant-next").textContent = plant.nextDecision;
-    const proposal = plant.proposedIdentity;
-    $("living-plant-proposal").replaceChildren(...(proposal ? [referenceParagraph(
-      `Proposed reference · ${proposal.name} (${proposal.scientificName}). ${proposal.reason} This proposal has not changed the current plant or its game behavior.`, proposal.sourceIds)] : []));
+
   }
   plantGuide.addEventListener("toggle", showPlantGuide);
   choice.addEventListener("change", showPlantGuide);

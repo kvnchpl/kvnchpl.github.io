@@ -21,19 +21,13 @@ export function validatePlantCatalog(catalog, species, sources) {
   check(Object.keys(species).every(id => Object.hasOwn(catalog.plants, id)), "Classic coverage");
   let playable = 0;
   for (const [id, plant] of Object.entries(catalog.plants)) {
-    exact(plant, ["id", "name", "availability", "identity", "context", "needs", "relationships", "game", "nextDecision", "proposedIdentity"], id + " fields");
+    exact(plant, ["id", "name", "availability", "identity", "context", "needs", "relationships", "game", "nextDecision"], id + " fields");
     check(/^[a-z][a-zA-Z0-9]*$/.test(id) && plant.id === id &&
       [plant.name, plant.context, plant.nextDecision].every(text), id + " identity");
     check(["playable", "classic-prototype"].includes(plant.availability), id + " availability");
-    if (plant.proposedIdentity !== null) {
-      const proposal = plant.proposedIdentity;
-      exact(proposal, ["name", "scientificName", "reason", "sourceIds"], id + " proposal fields");
-      check([proposal.name, proposal.scientificName, proposal.reason].every(text), id + " proposed identity");
-      refs(proposal.sourceIds, id + " proposal sources", true);
-    }
     const identity = plant.identity;
     exact(identity, ["scientificName", "resolution", "cultivar", "display", "sourceIds"], id + " taxon fields");
-    check(["species", "genus", "unresolved"].includes(identity.resolution) &&
+    check(["species", "hybrid", "genus", "unresolved"].includes(identity.resolution) &&
       (identity.resolution === "unresolved" ? identity.scientificName === null : text(identity.scientificName)) &&
       (identity.cultivar === null || text(identity.cultivar)) && text(identity.display), id + " taxon");
     refs(identity.sourceIds, id + " identity sources", identity.resolution !== "unresolved");
