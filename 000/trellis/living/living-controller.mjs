@@ -124,7 +124,7 @@ async function start() {
   overview.id = "living-patch-overview";
   overview.setAttribute("aria-label", "About this patch");
   overview.innerHTML =
-    '<p id="living-patch-plant"></p><p id="living-patch-soil"></p><p id="living-patch-relationships"></p><p id="living-patch-recent"></p>';
+    '<p id="living-patch-plant"></p><p id="living-patch-soil"></p><p id="living-patch-relationships"></p><p id="living-patch-care"></p><p id="living-patch-recent"></p>';
   $("tile-actions").before(overview);
   $("info-panel").querySelector("h2").textContent = "This patch";
   const panel = document.createElement("section");
@@ -811,6 +811,8 @@ async function start() {
         text,
       );
     $("living-patch-relationships").hidden = !plain.relationship;
+    if (sim.week >= MAX_WEEKS)
+      setText("living-patch-care", "You can keep exploring this garden or save it to return later. This garden has reached its final week.");
     showWaterAccounts();
     $("tile-image").alt =
       `${defs.presentation.tiles.labels[tile.tile]}. ${plain.plant}`;

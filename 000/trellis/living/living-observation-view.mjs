@@ -28,35 +28,50 @@ export function describeLivingPatch(state, footprint, observed, key, label) {
       ? "No planted crop here."
       : "No plant is growing here.";
   const soil = !isSoil(tile)
-    ? terrainDescription(tile.tile)
-    : (tile.moisture > 0
-        ? "Some stored water is available here."
-        : "No stored water is available here.") +
+    ? ({
+        grass: "Grass covers this patch.",
+        wildflowers: "Wildflowers cover this patch.",
+        rock: "Rocks block the way here.",
+        water: "Water blocks the way here.",
+      }[tile.tile] ?? terrainDescription(tile.tile))
+    : (tile.moisture > 0 ? "There is water in the soil." : "The soil has no water left.") +
       (tile.mulch ? " Mulch covers the soil." : "") +
-      (!tile.plantType
-        ? tile.tile === "tilled"
-          ? " The soil is prepared for planting."
-          : " Prepare the soil if you want to plant here."
-        : "");
+      (tile.tile === "rockySoil" ? " Loose stones cover the surface." : "");
   const relationship =
-    (foot.cover > 0 ? "Squash offers shelter from water loss here. " : "") +
-    (foot.requests.length > 1
-      ? "Several plants request water from this patch."
-      : "");
+    (foot.cover > 0 ? "Squash shades this soil, slowing water loss. " : "") +
+    (foot.requests.length > 1 ? "Nearby roots share this soil’s water." : "");
+  let care;
+  if (!isSoil(tile)) {
+    care = {
+      grass: "You can leave the grass in place, or clear it if you want to plant here. Clearing leaves bare soil.",
+      wildflowers: "You can leave these flowers growing. Clearing them makes space for planting, but removes the flowering cover.",
+      rock: "You can leave these rocks, or clear them to expose soil for planting.",
+      water: "You can leave this water in place. Filling it makes space for planting, but removes the open water.",
+    }[tile.tile] ?? "You can leave this patch as it is.";
+  } else if (tile.plantType) {
+    care = tile.readyToHarvest
+      ? "You can harvest this plant, or leave it in the garden. Harvesting removes the whole plant."
+      : tile.moisture === 0
+        ? "Watering would give this plant water for growth."
+        : "You can leave this planting in place and check back next week.";
+    if (!tile.mulch && !tile.readyToHarvest)
+      care += tile.moisture === 0
+        ? " Mulch can help hold water after watering or rain."
+        : " Mulch can help the soil hold water between visits.";
+  } else if (tile.tile === "rockySoil") {
+    care = "Clear the loose stones before preparing this patch for planting. You can also leave it as it is.";
+  } else if (tile.tile === "tilled") {
+    care = tile.moisture === 0
+      ? "You can plant here; watering would give new plants water for growth."
+      : "You can plant here, or leave the patch open.";
+  } else {
+    care = "Prepare this soil if you want to plant here. You can also leave it as it is.";
+  }
   let recent = "Observe a week to see what changes here.";
   if (observed?.rows[key]?.modeled === false)
     recent =
-      "No soil-water account was recorded for this surface. If it has since been cleared or filled, observe another week to begin the bare-soil record.";
+      "Last week this patch was covered by a natural feature. After clearing or filling it, watch another week to see how the exposed soil changes.";
   else if (observed) {
-    if (observed.rows[key].modeled === false) {
-      container.append(
-        el(
-          "p",
-          "No soil-water account was recorded for this surface. Water in ponds and beneath natural cover is not measured here.",
-        ),
-      );
-      return;
-    }
     const row = observed.rows[key],
       owner = observed.plants[key],
       change =
@@ -71,10 +86,10 @@ export function describeLivingPatch(state, footprint, observed, key, label) {
     if (owner) {
       const received =
         owner.uptake === 0 ? "none" : owner.unmet > 1e-8 ? "part" : "all";
-      recent += ` The ${label(owner.species)} growing here then received ${received} of its requested water.`;
+      recent += ` The ${label(owner.species)} growing here then ${received === "none" ? "had no water for new growth" : received === "part" ? "had less water than it could use" : "received the water it could use"}.`;
     }
   }
-  return { plant, soil, relationship, recent };
+  return { plant, soil, relationship, recent, care };
 }
 export function renderWaterAccounts(container, observed, key, label) {
   const doc = container.ownerDocument,

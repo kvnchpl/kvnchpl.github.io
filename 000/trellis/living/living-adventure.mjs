@@ -5,7 +5,7 @@ import {
   matchingSpecies,
 } from "./living-commands.mjs";
 import { evaluateCondition, actionMinutes, workTime } from "../script/actions.js";
-import { blocksTravel, landscapeComposition, isSoil } from "../script/terrain.js";
+import { blocksTravel, landscapeComposition } from "../script/terrain.js";
 import { describeLivingPatch } from "./living-observation-view.mjs";
 export function createGardenAdventure({
   defs,
@@ -39,7 +39,7 @@ export function createGardenAdventure({
   menu.append($("debug-toggle"));
   $("move-label").textContent="Move orb";
   const tileHeading = $("info-panel").querySelector("h2");
-  tileHeading.textContent = "Tile info";
+  tileHeading.textContent = "This patch";
   tileHeading.id = "tile-stat-heading";
   const stats = el("section");
   stats.id = "tile-stat-panel";
@@ -360,28 +360,12 @@ export function createGardenAdventure({
       k,
       label,
     );
-    const soil = isSoil(t)
-      ? (t.moisture > 0
-          ? "There is water in the soil."
-          : "The soil has no water left. Watering will give plants here water for growth.") +
-        (t.mulch ? " Mulch covers the soil and helps it hold water." : "") +
-        (!t.plantType
-          ? t.tile === "tilled"
-            ? " You can plant here."
-            : t.tile === "rockySoil"
-              ? " Clear the loose stones before preparing this patch for planting."
-              : " Prepare this patch if you want to plant here."
-          : "")
-      : description.soil;
-    const relationship = description.relationship.replace(
-      "Several plants request water from this patch.",
-      "Plants nearby share the water in this soil.",
-    );
     $("adventure-description").textContent = [
       t.plantType ? description.plant : `${label(t.tile)}.`,
       where(k) === "here" ? "This is the patch beneath you." : `It is ${where(k)} of you.`,
-      soil,
-      relationship,
+      description.soil,
+      description.relationship,
+      g.week < 52 ? description.care : "You can keep exploring or save this garden.",
       !nearby(k) ? "Move closer to tend this patch." : "",
     ].filter(Boolean).join(" ");
     const root = $("adventure-actions");

@@ -54,7 +54,7 @@
 @media (max-width: 700px) { #garden-adventure { grid-area: actions; } }
 
 /* Extra study and learning windows live in a single optional menu. */
-.command-mode #living-patch-recent,.command-mode #living-patch-relationships { display:none; }
+.command-mode #living-patch-recent { display:none; }
 #garden-menu { width:90dvw;max-width:1100px;margin:16px 0;font:13px/1.6 monospace;border-top:1px solid #556052;overflow-wrap:anywhere; }
 #garden-menu>summary { min-height:44px;padding:10px 0;cursor:pointer; }
 #garden-menu #living-banner,#garden-menu #living-learning,#garden-menu #living-tools,#garden-menu #living-landscape,#garden-menu #living-observations { width:100%;max-width:none;margin:12px 0;padding:12px 0;border-left:0;border-right:0; }
