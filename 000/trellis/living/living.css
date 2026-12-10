@@ -151,3 +151,29 @@
   .command-mode #game-container { height: clamp(680px, calc(100dvh - 330px), 900px); }
   .command-mode #garden-adventure { height: auto; }
 }
+
+#adventure-form { position: relative; }
+#adventure-form #adventure-completions {
+  display: block;
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  background: #000;
+  border: 1px solid #7de4e0;
+  z-index: 2;
+}
+#adventure-form #adventure-completions button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  text-align: left;
+  border: 0;
+  color: #a5e5df;
+  white-space: normal;
+}
+#adventure-completions button[aria-selected="true"],
+#adventure-completions button:hover { background: #183738; }

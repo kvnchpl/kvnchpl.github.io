@@ -114,3 +114,34 @@ export function matchingSpecies(name, species, label) {
       id.toLowerCase() === clean(name),
   );
 }
+
+// Read-only completions from the literal vocabulary and revealed garden.
+export function suggestGardenCommands(raw, state, species, label, selectedKey) {
+  if (typeof raw !== "string" || raw.length > 120 || !raw.trim()) return [];
+  const prefix = raw.toLowerCase().trimStart().replace(/\s+/g, " ");
+  const candidates = new Map();
+  const reachable = key => {
+    const [x, y] = key.split(",").map(Number);
+    return Math.abs(x - state.player.x) + Math.abs(y - state.player.y) <= 1;
+  };
+  const add = (text, outOfReach = false) => candidates.set(text, { text, outOfReach });
+  for (const text of ["water", "mulch", "prepare soil", "plant", "harvest", "clear", "fill water",
+    "look around", "look here", "go north", "go south", "go east", "go west", "observe next week", "read notes", "save", "help"])
+    add(text, ["water", "mulch", "prepare soil", "plant", "harvest", "clear"].includes(text) && selectedKey ? !reachable(selectedKey) : false);
+  for (const id of Object.keys(species)) add(`plant ${label(id).toLowerCase()}`);
+  const names = new Map();
+  for (const [key, tile] of Object.entries(state.map)) {
+    if (!state.revealed[key]) continue;
+    const name = label(tile.plantType ?? tile.tile).toLowerCase();
+    const item = names.get(name) ?? { keys: [], plant: Boolean(tile.plantType), tile: tile.tile };
+    item.keys.push(key);
+    names.set(name, item);
+  }
+  for (const [name, item] of names) {
+    add(`look at ${name}`);
+    if (item.plant)
+      for (const action of ["water", "mulch", "harvest", "remove"])
+        add(`${action} ${name}`, !item.keys.some(reachable));
+  }
+  return [...candidates.values()].filter(c => c.text.startsWith(prefix) && c.text !== prefix).slice(0, 4);
+}

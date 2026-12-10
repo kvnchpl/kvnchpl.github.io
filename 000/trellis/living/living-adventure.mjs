@@ -1,5 +1,6 @@
 import {
   parseGardenCommand,
+  suggestGardenCommands,
   matchingPatches,
   matchingSpecies,
 } from "./living-commands.mjs";
@@ -253,12 +254,81 @@ export function createGardenAdventure({
   $("adventure-here").onclick = () => {
     if (!blocked()) run("here");
   };
+  const commandInput = $("adventure-command");
+  const completions = el("div");
+  completions.id = "adventure-completions";
+  completions.setAttribute("role", "listbox");
+  completions.setAttribute("aria-label", "Command suggestions");
+  completions.hidden = true;
+  $("adventure-form").append(completions);
+  commandInput.setAttribute("role", "combobox");
+  commandInput.setAttribute("aria-autocomplete", "list");
+  commandInput.setAttribute("aria-controls", completions.id);
+  commandInput.setAttribute("aria-expanded", "false");
+  let suggestions = [], activeSuggestion = -1;
+  function dismissCompletions() {
+    suggestions = [];
+    activeSuggestion = -1;
+    completions.hidden = true;
+    completions.replaceChildren();
+    commandInput.setAttribute("aria-expanded", "false");
+    commandInput.removeAttribute("aria-activedescendant");
+  }
+  function acceptCompletion(index) {
+    if (blocked() || !suggestions[index]) return;
+    commandInput.value = suggestions[index].text;
+    dismissCompletions();
+    commandInput.focus({ preventScroll: true });
+  }
+  commandInput.addEventListener("input", () => {
+    dismissCompletions();
+    if (blocked() || commandInput.matches(":not(:focus)")) return;
+    suggestions = suggestGardenCommands(commandInput.value, current(), defs.rules.species, label, key());
+    for (const [index, suggestion] of suggestions.entries()) {
+      const option = el("button", suggestion.text + (suggestion.outOfReach ? " — move closer" : ""));
+      option.type = "button";
+      option.id = `adventure-completion-${index}`;
+      option.tabIndex = -1;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", "false");
+      option.addEventListener("mousedown", event => event.preventDefault());
+      option.onclick = () => acceptCompletion(index);
+      completions.append(option);
+    }
+    completions.hidden = !suggestions.length;
+    commandInput.setAttribute("aria-expanded", String(Boolean(suggestions.length)));
+  });
+  commandInput.addEventListener("keydown", event => {
+    if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey || completions.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      dismissCompletions();
+    } else if (["ArrowUp", "ArrowDown"].includes(event.key)) {
+      event.preventDefault();
+      activeSuggestion = activeSuggestion < 0
+        ? (event.key === "ArrowDown" ? 0 : suggestions.length - 1)
+        : (activeSuggestion + (event.key === "ArrowDown" ? 1 : -1) + suggestions.length) % suggestions.length;
+      for (const [index, option] of [...completions.children].entries())
+        option.setAttribute("aria-selected", String(index === activeSuggestion));
+      const option = completions.children[activeSuggestion];
+      commandInput.setAttribute("aria-activedescendant", option.id);
+      option.scrollIntoView({ block: "nearest" });
+    } else if ((event.key === "Tab" && !event.shiftKey) || (event.key === "Enter" && activeSuggestion >= 0)) {
+      event.preventDefault();
+      acceptCompletion(activeSuggestion < 0 ? 0 : activeSuggestion);
+    }
+  });
+  commandInput.addEventListener("blur", event => {
+    if (!completions.contains(event.relatedTarget)) dismissCompletions();
+  });
   $("adventure-form").onsubmit = (event) => {
     event.preventDefault();
     if (blocked()) return;
     const input = $("adventure-command"),
       raw = input.value;
     input.value = "";
+    dismissCompletions();
     run(raw);
   };
   for (const [text, cmd] of [
