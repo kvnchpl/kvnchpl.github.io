@@ -233,8 +233,8 @@ export function createRenderer(
   function render() {
     const state = getState(),
       count = display.viewport.tiles;
-    const startX = state.player.x - Math.floor(count / 2),
-      startY = state.player.y - Math.floor(count / 2);
+    const startX = fitToFarm ? 0 : state.player.x - Math.floor(count / 2),
+      startY = fitToFarm ? 0 : state.player.y - Math.floor(count / 2);
     const known = (x, y) =>
       x >= 0 &&
       y >= 0 &&
@@ -364,8 +364,8 @@ export function createRenderer(
       state = getState();
     const column = Math.floor(((clientX - rect.left) / rect.width) * count);
     const row = Math.floor(((clientY - rect.top) / rect.height) * count);
-    const x = state.player.x - Math.floor(count / 2) + column;
-    const y = state.player.y - Math.floor(count / 2) + row;
+    const x = (fitToFarm ? 0 : state.player.x - Math.floor(count / 2)) + column;
+    const y = (fitToFarm ? 0 : state.player.y - Math.floor(count / 2)) + row;
     if (
       x < 0 ||
       y < 0 ||

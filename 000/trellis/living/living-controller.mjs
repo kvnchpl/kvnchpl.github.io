@@ -104,8 +104,8 @@ async function start() {
       ctx.save();
       for (const [key, f] of Object.entries(foot)) {
         const [x, y] = key.split(",").map(Number),
-          sx = (x - s.player.x + 2) * size,
-          sy = (y - s.player.y + 2) * size;
+          sx = (terminalMode ? x : x - s.player.x + 2) * size,
+          sy = (terminalMode ? y : y - s.player.y + 2) * size;
         if (f.cover > 0) {
           ctx.strokeStyle = `rgba(182,223,138,${0.25 + 0.75 * f.cover})`;
           ctx.lineWidth = Math.max(2, internalTileSize ? size / internalTileSize : 2);

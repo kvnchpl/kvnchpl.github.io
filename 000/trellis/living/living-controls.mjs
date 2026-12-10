@@ -4,18 +4,19 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   const $ = id => document.getElementById(id);
   const canvas = $("game-canvas"), farm = $("farm-view");
   canvas.setAttribute("aria-label", "Garden. Arrow keys walk; W A S D turn in place. Space, Z or Enter opens menus; X or Escape goes back; C checks ahead. Click a patch to choose it.");
-  let facing = [0,1], level = "root", resume = null;
+  let facing = [0,1], level = "root", resume = null, menuTarget = null;
+  const cursors = new Map();
   const directions = { ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0] };
   const names = { "0,-1":"north", "0,1":"south", "-1,0":"west", "1,0":"east" };
   const controls = document.createElement("div");
   controls.id="field-controls"; controls.setAttribute("aria-label","Field controls");
-  controls.innerHTML='<button type="button" id="field-menu-button">Menu <small>Space / Z / Enter</small></button><button type="button" id="field-back-button">Back <small>X / Esc</small></button><button type="button" id="field-check-button">Check ahead <small>C</small></button>';
+  controls.innerHTML='<button type="button" id="field-menu-button">Interact <small>Space / Z / Enter</small></button><button type="button" id="field-back-button">Back <small>X / Esc</small></button><button type="button" id="field-check-button">Check ahead <small>C</small></button>';
   farm.append(controls);
   $("adventure-command").setAttribute("aria-label","Type a garden command (optional)");
   $("adventure-command").title="Typing is optional. Use the field controls or type a command.";
   const dialog = document.createElement("dialog");
-  dialog.id="field-menu"; dialog.setAttribute("aria-labelledby","field-menu-title");
-  dialog.innerHTML='<h2 id="field-menu-title"></h2><p id="field-menu-context"></p><div id="field-menu-options"></div><button type="button" id="field-menu-back">Back</button>';
+  dialog.id="field-menu"; dialog.className="modal"; dialog.setAttribute("aria-labelledby","field-menu-title");
+  dialog.innerHTML='<h3 id="field-menu-title"></h3><p id="field-menu-context"></p><div id="field-menu-options"></div><button type="button" id="field-menu-back">Back</button>';
   document.body.append(dialog);
   const label = tile => tile.plantType
     ? adventure.targetLabel
@@ -33,7 +34,11 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     const dir=names[facing.join(",")];
     canvas.setAttribute("aria-label", `Garden. Facing ${dir}. Arrow keys walk; W A S D turn in place. Space, Z or Enter opens menus; X or Escape goes back; C checks ahead.${adventure.pinned ? " A chosen patch stays selected until you walk." : ""}`);
   }
-  function close() { resume=null; if(dialog.open) dialog.close(); canvas.focus({preventScroll:true}); }
+  function rememberCursor() {
+    const active = document.activeElement;
+    if (dialog.contains(active) && active.dataset.choice) cursors.set(level, active.dataset.choice);
+  }
+  function close() { rememberCursor(); resume=null; if(dialog.open) dialog.close(); canvas.focus({preventScroll:true}); }
   function perform(command,parent="root") {
     close(); resume=parent; adventure.run(command);
     if(!ui.modalOpen()) resume=null;
@@ -58,29 +63,32 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
       return [`${name} · ${workTime(actionMinutes(t,g.rules.actions[a]))}`,()=>perform(a==="till"?"prepare soil":a==="clear"&&t.tile==="water"?"fill":a,"tend")];
     });
   }
-  function positionMenu() {
-    if(!dialog.open)return;
-    const box=canvas.getBoundingClientRect();
-    dialog.style.left=`${Math.max(12,Math.min(innerWidth-dialog.offsetWidth-12,box.left+12))}px`;
-    dialog.style.top=`${Math.max(12,Math.min(innerHeight-dialog.offsetHeight-12,box.top+12))}px`;
-  }
-  window.addEventListener("resize",positionMenu);
   function open(which="root") {
     if(blocked()) return;
+    rememberCursor();
     if(!dialog.open) chooseFacing(false);
     level=which;
     const s=getGarden().state,p=adventure.target??s.selector,t=s.map[`${p.x},${p.y}`];
+    const key = `${p.x},${p.y}`;
+    if (key !== menuTarget) { cursors.clear(); menuTarget = key; }
     $("field-menu-title").textContent=which==="root"?label(t):`Tend ${label(t)}`;
-    $("field-menu-context").textContent=nearby()?"Space / Z / Enter choose · X / Esc back":"Out of reach. Walk closer to tend this patch.";
+    const dx = p.x-s.player.x, dy = p.y-s.player.y;
+    const location = [dx ? `${Math.abs(dx)} ${dx<0 ? "west" : "east"}` : "", dy ? `${Math.abs(dy)} ${dy<0 ? "north" : "south"}` : ""].filter(Boolean).join(", ") || "beneath you";
+    $("field-menu-context").textContent = `${adventure.pinned ? "Chosen patch" : "Facing " + names[facing.join(",")]} · ${location}. ` +
+      (nearby() ? `Tending time left: ${workTime(gardenMinutesLeft())}.` : "Walk closer to tend this patch.");
     const options=which==="root"?rootOptions():tendOptions();
     $("field-menu-options").replaceChildren(...options.map(([text,fn,disabled])=>{
-      const button=document.createElement("button");button.type="button";button.textContent=text;button.disabled=Boolean(disabled);button.onclick=fn;return button;
+      const button=document.createElement("button");button.type="button";button.className="ui-button";button.dataset.choice=text;button.textContent=text;button.disabled=Boolean(disabled);button.onclick=()=>{button.focus({preventScroll:true});fn();};return button;
     }));
     $("field-menu-back").textContent=which==="root"?"Close":"Back";
     if(!dialog.open) dialog.showModal();
-    positionMenu();
-    dialog.querySelector("button:not(:disabled)")?.focus({preventScroll:true});
+    const buttons = [...dialog.querySelectorAll("button:not(:disabled)")];
+    (buttons.find(button => button.dataset.choice && button.dataset.choice === cursors.get(which)) ?? buttons[0])?.focus({preventScroll:true});
     refresh(null,{map:false});
+  }
+  function gardenMinutesLeft() {
+    const g = getGarden();
+    return g.rules.dayEndHour*60-g.state.time.hour*60-g.state.time.minute;
   }
   function back() {
     if(ui.modalOpen()) {
@@ -107,10 +115,21 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     refresh();
   }
   function focusDirection(key,container) {
-    const buttons=[...container.querySelectorAll("button:not(:disabled)")].filter(b=>b.getClientRects().length);
-    const delta={ArrowUp:-2,w:-2,ArrowDown:2,s:2,ArrowLeft:-1,a:-1,ArrowRight:1,d:1}[key];
-    const index=buttons.indexOf(document.activeElement);
-    buttons[(Math.max(0,index)+delta+buttons.length)%buttons.length]?.focus({preventScroll:true});
+    if (!container) return;
+    const buttons=[...container.querySelectorAll("button:not(:disabled)")].filter(button=>button.getClientRects().length);
+    const current = document.activeElement;
+    if (!buttons.includes(current)) { buttons[0]?.focus(); return; }
+    const [dx,dy] = directions[key], box=current.getBoundingClientRect();
+    const cx=box.x+box.width/2, cy=box.y+box.height/2;
+    const choices=buttons.filter(button=>button!==current).map(button=>{
+      const r=button.getBoundingClientRect(), x=r.x+r.width/2-cx, y=r.y+r.height/2-cy;
+      return {button,forward:x*dx+y*dy,across:Math.abs(x*dy-y*dx)};
+    });
+    const row = dx ? choices.filter(choice=>choice.across<1) : choices;
+    const ahead=row.filter(choice=>choice.forward>1);
+    const candidates=ahead.length?ahead:row;
+    candidates.sort((a,b)=>(a.across-b.across)*10000+a.forward-b.forward);
+    candidates[0]?.button.focus({preventScroll:true});
   }
   window.addEventListener("keydown",event=>{
     if(event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
@@ -145,14 +164,18 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     } else if(confirm)open();else if(key==="c")check();
   },true);
   dialog.addEventListener("cancel",event=>{event.preventDefault();back();});
+  dialog.addEventListener("click",event=>{
+    if(event.target!==dialog)return;
+    const box=dialog.getBoundingClientRect();
+    if(event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom)back();
+  });
   $("field-menu-back").onclick=back;
   $("field-menu-button").onclick=()=>open();$("field-back-button").onclick=back;$("field-check-button").onclick=check;
   for(const [name,offset] of Object.entries({up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}))
     document.querySelector(`[data-control="${name}"]`).addEventListener("click",()=>walk(...offset));
-  canvas.addEventListener("click",event=>{if(blocked()||dialog.open)return;const hit=ui.tileAtPoint?.(event.clientX,event.clientY);if(hit)adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});ui.identifyAt(event.clientX,event.clientY);});
+  canvas.addEventListener("click",event=>{if(blocked()||dialog.open)return;const hit=ui.tileAtPoint?.(event.clientX,event.clientY);if(hit){adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});if(nearby()){ui.hideIdentification();open();}else ui.identifyAt(event.clientX,event.clientY);}});
   ui.onCancel(()=>{if(resume){const previous=resume;resume=null;open(previous);}});
   document.addEventListener("click",event=>{if(["game-message-confirm","plant-modal-buttons"].includes(event.target.id)||event.target.closest?.("#plant-modal-buttons"))resume=null;},true);
   chooseFacing(false);update();
-  adventure.say("Walk with arrows; turn in place with WASD. Space, Z or Enter opens the menu; X or Esc goes back; C checks ahead. You can also type a command.");
-  return {get facing(){return names[facing.join(",")];},isOpen:()=>dialog.open,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];chooseFacing(false);}},reset(){close();facing=[0,1];chooseFacing(false);update();}};
+  return {get facing(){return names[facing.join(",")];},isOpen:()=>dialog.open,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];chooseFacing(false);}},reset(){close();cursors.clear();menuTarget=null;facing=[0,1];chooseFacing(false);update();}};
 }

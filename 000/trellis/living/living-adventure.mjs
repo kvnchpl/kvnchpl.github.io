@@ -367,9 +367,6 @@ export function createGardenAdventure({
         target = null;
         pinned = false;
         mapFocused = false;
-        say(
-          `You move ${command.dx > 0 ? "east" : command.dx < 0 ? "west" : command.dy > 0 ? "south" : "north"}.`,
-        );
       }
       return;
     }
