@@ -49,6 +49,15 @@ export function createGardenAdventure({
   commandHeading.id = "command-panel-heading";
   section.prepend(commandHeading);
   section.setAttribute("aria-labelledby", commandHeading.id);
+  // Keep a bounded terminal transcript above the bottom input line.
+  const transcript = el("div");
+  transcript.id = "adventure-more";
+  transcript.append($("adventure-journal"));
+  section.querySelector("details#adventure-more").replaceWith(transcript);
+  $("adventure-command-list").querySelector("summary").after($("adventure-help"), $("adventure-actions"), $("adventure-progress"));
+  section.append(transcript, $("adventure-form"));
+  $("adventure-form").querySelector("label").textContent = ">";
+  $("adventure-command").setAttribute("aria-label", "Garden command");
   if(!document.querySelector(".portfolio-heading")){const title=el("div");title.className="portfolio-heading";title.append(el("h1","Trellis"));$("top-button-bar").before(title);}
 
   let target = null,

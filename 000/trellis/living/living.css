@@ -120,3 +120,34 @@
 #tile-stat-panel h2 { grid-area: heading; }
 #tile-stat-panel #tile-image { grid-area: preview; width: 64px; margin: 0; }
 #tile-stat-panel #living-patch-overview { grid-area: overview; }
+
+/* Terminal transcript grows above a bottom-anchored input line. */
+.command-mode #garden-adventure {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 460px;
+  min-height: 380px;
+}
+#garden-adventure > h2, #adventure-target, #adventure-actions,
+#adventure-command-list, #adventure-help, #adventure-choices, #adventure-form { flex: 0 0 auto; }
+#adventure-response {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#adventure-more { display: flex; flex: 1 1 auto; min-height: 0; border: 0; margin: 0; }
+#adventure-journal { flex: 1; min-height: 0; max-height: none; margin: 0 0 10px; padding: 0; }
+#adventure-journal li { white-space: pre-wrap; }
+#adventure-form { border-top: 1px solid #556052; padding-top: 10px; display: flex; align-items: center; gap: 8px; }
+#adventure-form label { margin: 0; color: #a5e5df; }
+#adventure-form > div { flex: 1; min-width: 0; }
+#adventure-command-list[open] { max-height: 160px; overflow-y: auto; }
+@media (min-width: 701px) {
+  .command-mode #game-container { height: clamp(680px, calc(100dvh - 330px), 900px); }
+  .command-mode #garden-adventure { height: auto; }
+}
