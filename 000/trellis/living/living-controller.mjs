@@ -642,7 +642,7 @@ async function start() {
           ? `${stages} planting${stages === 1 ? " reached a new stage" : "s reached new stages"}.`
           : progress
             ? `${progress} plant${progress === 1 ? " grew" : "s grew"} a little.`
-            : "No new growth was recorded this week.";
+            : "No new growth this week.";
     recap = {
       week: sim.week,
       before: before.snapshot.garden.map,
@@ -655,8 +655,10 @@ async function start() {
         " " +
         growth +
         (changedSupport.length
-          ? " Neighboring corn support became available."
-          : ""),
+          ? " Corn beside a climbing bean can now offer support."
+          : "") +
+        (short ? " Some plants had less water than they could use. Check their soil; watering or mulch may help next week." : "") +
+        (Object.values(now.garden.map).some((t) => t.readyToHarvest) ? " There are plants ready to harvest. Harvesting removes the whole plant, so you can also leave them growing." : ""),
       details,
     };
     careNotice = "You can tend the garden now, or watch another week.";
@@ -1259,13 +1261,13 @@ async function start() {
       else if (command.type === "action") {
         const ending = sim.state.map[key];
         if (command.action === "water")
-          careNotice = `You watered ${opening.plantType ? "the soil around " + label(opening.plantType) : "this soil"}. The water is already in the soil.`;
+          careNotice = `You watered ${opening.plantType ? "the soil around " + label(opening.plantType) : "this soil"}. Water is now available for plants here.`;
         else if (command.action === "mulch")
           careNotice =
             "Mulch is in place. It can help the soil hold on to water.";
         else if (["clear", "harvest"].includes(command.action))
           careNotice = landscapeRemoval(opening)
-            ? `${landscapeRemoval(opening).message[0]} Bare soil is now exposed.${isSoil(opening) ? " Its stored water remains." : " The new soil starts without stored water in this game."}`
+            ? `${landscapeRemoval(opening).message[0]} Bare soil is now exposed.${isSoil(opening) ? " Its water remains in the soil." : " The new soil is dry; water it before growing plants here."}`
             : `${opening.plantType ? label(opening.plantType) + " removed" : "Patch cleared"}. The soil keeps its water.${opening.mulch && !ending.mulch ? " The mulch was cleared too." : ""}`;
         else if (command.action === "till")
           careNotice = "The soil is prepared for planting.";

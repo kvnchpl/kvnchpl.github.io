@@ -5,7 +5,7 @@ import {
   matchingSpecies,
 } from "./living-commands.mjs";
 import { evaluateCondition, actionMinutes, workTime } from "../script/actions.js";
-import { blocksTravel, landscapeComposition } from "../script/terrain.js";
+import { blocksTravel, landscapeComposition, isSoil } from "../script/terrain.js";
 import { describeLivingPatch } from "./living-observation-view.mjs";
 export function createGardenAdventure({
   defs,
@@ -208,7 +208,7 @@ export function createGardenAdventure({
       }
       const ids = matchingSpecies(intent.species, defs.rules.species, label);
       if (ids.length !== 1) {
-        say("Try plant strawberry, plant corn, plant bean or plant squash.");
+        say("Choose Plant from the Tend menu to see every plant, or type its full name, such as plant strawberry or plant bush common bean.");
         return;
       }
       routeAction({ type: "plant", speciesId: ids[0] });
@@ -233,7 +233,7 @@ export function createGardenAdventure({
     if (intent.kind === "save") {
       save();
       say(
-        "A garden file is ready to save. This temporary conversation is not included.",
+        "Your garden file is ready to download. Open it from Garden menu when you want to return.",
       );
       return;
     }
@@ -360,8 +360,30 @@ export function createGardenAdventure({
       k,
       label,
     );
-    $("adventure-description").textContent =
-      `${label(t.plantType ?? t.tile)} · ${where(k)}. ${description.plant} ${description.soil}${description.relationship ? " " + description.relationship : ""}`;
+    const soil = isSoil(t)
+      ? (t.moisture > 0
+          ? "There is water in the soil."
+          : "The soil has no water left. Watering will give plants here water for growth.") +
+        (t.mulch ? " Mulch covers the soil and helps it hold water." : "") +
+        (!t.plantType
+          ? t.tile === "tilled"
+            ? " You can plant here."
+            : t.tile === "rockySoil"
+              ? " Clear the loose stones before preparing this patch for planting."
+              : " Prepare this patch if you want to plant here."
+          : "")
+      : description.soil;
+    const relationship = description.relationship.replace(
+      "Several plants request water from this patch.",
+      "Plants nearby share the water in this soil.",
+    );
+    $("adventure-description").textContent = [
+      t.plantType ? description.plant : `${label(t.tile)}.`,
+      where(k) === "here" ? "This is the patch beneath you." : `It is ${where(k)} of you.`,
+      soil,
+      relationship,
+      !nearby(k) ? "Move closer to tend this patch." : "",
+    ].filter(Boolean).join(" ");
     const root = $("adventure-actions");
     root.replaceChildren();
     if (!nearby(k)) {
@@ -433,7 +455,7 @@ export function createGardenAdventure({
       if (command.type === "select") target = `${s.selector.x},${s.selector.y}`;
       if (command.type === "move")
         say(
-          `You move ${command.dx > 0 ? "east" : command.dx < 0 ? "west" : command.dy > 0 ? "south" : "north"}.${elapsed ? ` ${workTime(elapsed)} passes.` : ""}${target ? ` ${label(s.map[target].plantType ?? s.map[target].tile)} stays chosen${nearby(target) ? " and is within reach" : "; move closer to tend it"}.` : ""}`,
+          `You move ${command.dx > 0 ? "east" : command.dx < 0 ? "west" : command.dy > 0 ? "south" : "north"}.${pinned && target && !nearby(target) ? ` Your chosen ${label(s.map[target].plantType ?? s.map[target].tile)} patch is now out of reach.` : ""}`,
         );
       return;
     }
@@ -452,8 +474,8 @@ export function createGardenAdventure({
     $("adventure-journal").replaceChildren();
     say(
       origin === "resume" || origin === "handoff"
-        ? "A saved garden is open. This conversation begins here; earlier observations were not saved."
-        : "You arrive in the garden. Look around, choose a patch, or type help. Nothing advances while you pause.",
+        ? "Welcome back to the garden. Check a plant to see how it is doing, or open Tend to care for it."
+        : "Welcome to your garden. Walk with the arrows or W A S D; open the menu with Z or Enter, then choose Check or Tend. You can also click a patch or type a command below. Take your time—the garden waits while you do.",
     );
   }
   reset("start");
