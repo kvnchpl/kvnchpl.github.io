@@ -11,7 +11,7 @@ export function createRenderer(
 ) {
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
-  const cache = { tiles: {}, plants: {}, player: null };
+  const cache = { tiles: {}, plants: {}, player: null, playerDirections: {} };
   const profile = artworkProfile(artwork, profileId);
   const layered = profile.plantRendering?.mode === "layered";
   const scales = profile.plantRendering?.scales ?? {};
@@ -35,6 +35,8 @@ export function createRenderer(
     );
     const fallback = loaded.get(profile.fallback);
     cache.player = profile.player ? loaded.get(profile.player) : null;
+    cache.playerDirections = Object.fromEntries(Object.entries(profile.playerDirections ?? {})
+      .map(([direction,path]) => [direction, loaded.get(path) ?? cache.player]));
     const variants = (paths) =>
       paths.map((path) => ({ image: loaded.get(path) ?? fallback }));
     for (const [id, paths] of Object.entries(profile.tiles))
@@ -319,12 +321,13 @@ export function createRenderer(
       offset = (tileSize - size) / 2;
     const playerX = Math.round((state.player.x - startX) * tileSize + offset),
       playerY = Math.round((state.player.y - startY) * tileSize + offset);
-    if (cache.player) {
+    const playerImage = cache.playerDirections[state.playerFacing] ?? cache.player;
+    if (playerImage) {
       // Static hovering pose: no animation loop or additional ecological state.
       ctx.save();
       ctx.globalAlpha = 0.8;
       ctx.drawImage(
-        cache.player,
+        playerImage,
         playerX,
         Math.round(playerY - 0.12 * tileSize),
         Math.round(size),

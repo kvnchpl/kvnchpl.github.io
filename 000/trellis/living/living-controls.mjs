@@ -7,9 +7,6 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   let facing = [0,1], level = "root", resume = null;
   const directions = { ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0] };
   const names = { "0,-1":"north", "0,1":"south", "-1,0":"west", "1,0":"east" };
-  const arrows = { "0,-1":"↑", "0,1":"↓", "-1,0":"←", "1,0":"→" };
-  const marker = document.createElement("span");
-  marker.id = "field-facing"; marker.setAttribute("aria-hidden","true"); farm.append(marker);
   const controls = document.createElement("div");
   controls.id="field-controls"; controls.setAttribute("aria-label","Field controls");
   controls.innerHTML='<button type="button" id="field-menu-button">Menu <small>Z / Enter</small></button><button type="button" id="field-back-button">Back <small>X / Esc</small></button><button type="button" id="field-check-button">Check ahead <small>C</small></button>';
@@ -38,10 +35,6 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   function update() {
     const dir=names[facing.join(",")];
     status.textContent=`Facing ${dir} · Arrows / WASD walk${adventure.pinned ? " · Chosen patch stays selected" : ""}`;
-    const box=canvas.getBoundingClientRect(),parent=farm.getBoundingClientRect(),step=box.width/5;
-    marker.textContent=arrows[facing.join(",")];
-    marker.style.left=`${box.left-parent.left+box.width/2+facing[0]*step*.35}px`;
-    marker.style.top=`${box.top-parent.top+box.height/2+facing[1]*step*.35-step*.08}px`;
   }
   function close() { resume=null; if(dialog.open) dialog.close(); canvas.focus({preventScroll:true}); }
   function perform(command,parent="root") {
@@ -108,7 +101,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     const before=getGarden().state.player;
     send({type:"move",dx,dy});
     const after=getGarden().state.player;
-    if(before.x===after.x && before.y===after.y) {chooseFacing();update();}
+    if(before.x===after.x && before.y===after.y) {chooseFacing(false);refresh();}
   }
   function focusDirection(key,container) {
     const buttons=[...container.querySelectorAll("button:not(:disabled)")].filter(b=>b.getClientRects().length);
@@ -151,9 +144,9 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   for(const [name,offset] of Object.entries({up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}))
     document.querySelector(`[data-control="${name}"]`).addEventListener("click",()=>walk(...offset));
   canvas.addEventListener("click",event=>{if(blocked()||dialog.open)return;const hit=ui.tileAtPoint?.(event.clientX,event.clientY);if(hit)adventure.inspect(`${hit.x},${hit.y}`);ui.identifyAt(event.clientX,event.clientY);});
-  for(const id of ["game-message-cancel","plant-modal-cancel"])$(id).addEventListener("click",()=>{if(resume){const previous=resume;resume=null;queueMicrotask(()=>{if(!ui.modalOpen())open(previous);});}});
+  ui.onCancel(()=>{if(resume){const previous=resume;resume=null;open(previous);}});
   document.addEventListener("click",event=>{if(["game-message-confirm","plant-modal-buttons"].includes(event.target.id)||event.target.closest?.("#plant-modal-buttons"))resume=null;},true);
   chooseFacing(false);update();
   adventure.say("Walk with Arrows / WASD. Z or Enter opens the menu; X or Esc goes back; C checks ahead. You can also type a command.");
-  return {isOpen:()=>dialog.open,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];chooseFacing(false);}},reset(){close();facing=[0,1];chooseFacing(false);update();}};
+  return {get facing(){return names[facing.join(",")];},isOpen:()=>dialog.open,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];chooseFacing(false);}},reset(){close();facing=[0,1];chooseFacing(false);update();}};
 }

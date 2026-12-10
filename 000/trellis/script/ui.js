@@ -108,6 +108,8 @@ export function createUI(
     returnFocus = null,
     returnAction = null;
   let plantButtons = [];
+  let cancelHandler = null;
+  function cancelDialog() { close(); cancelHandler?.(); }
   const modalOpen = () => activeModal !== null;
   function close() {
     $("plant-modal-overlay").style.display = "none";
@@ -171,9 +173,9 @@ export function createUI(
     };
     cancel.style.display = cancelText ? "inline-block" : "none";
     cancel.textContent = cancelText || "Cancel";
-    cancel.onclick = close;
+    cancel.onclick = cancelDialog;
     $("game-message-overlay").onclick = (event) => {
-      if (event.target === $("game-message-overlay") && cancelText) close();
+      if (event.target === $("game-message-overlay") && cancelText) cancelDialog();
     };
     open("game-message-modal");
     confirm.focus();
@@ -406,9 +408,9 @@ export function createUI(
         `(${(status.bytes / 1024).toFixed(2)} KB${warning})`;
     }
   }
-  $("plant-modal-cancel").onclick = close;
+  $("plant-modal-cancel").onclick = cancelDialog;
   $("plant-modal-overlay").onclick = (event) => {
-    if (event.target === $("plant-modal-overlay")) close();
+    if (event.target === $("plant-modal-overlay")) cancelDialog();
   };
   $("new-game").onclick = () => send({ type: "requestNewGame" });
   $("end-day").onclick = () => send({ type: "requestEndDay" });
@@ -432,8 +434,8 @@ export function createUI(
     }
     if (event.key === "Escape") {
       event.preventDefault();
-      if (activeModal.id === "plant-modal") close();
-      else if ($("game-message-cancel").getClientRects().length) close();
+      if (activeModal.id === "plant-modal") cancelDialog();
+      else if ($("game-message-cancel").getClientRects().length) cancelDialog();
       return;
     }
     if (event.key === "Enter" || event.key === " ") {
@@ -471,6 +473,7 @@ export function createUI(
     }
   });
   return {
+    onCancel(handler) { cancelHandler = handler; },
     update,
     identifyAt,
     identifySelected,

@@ -41,6 +41,10 @@ export function validateArtwork(artwork, rules) {
     );
     if (profile.player !== undefined)
       check(safeURL(profile.player), "player sprite");
+    if (profile.playerDirections !== undefined)
+      check(profile.playerDirections &&
+        Object.keys(profile.playerDirections).sort().join(",") === "east,north,south,west" &&
+        Object.values(profile.playerDirections).every(safeURL), "directional player sprites");
     check(
       Object.keys(profile.tiles ?? {}).every((id) =>
         rules.tileTypes.includes(id),
@@ -118,6 +122,7 @@ export function artworkPaths(profile) {
     ...new Set([
       profile.fallback,
       ...(profile.player ? [profile.player] : []),
+      ...Object.values(profile.playerDirections ?? {}),
       ...Object.values(profile.tiles).flat(),
       ...Object.values(profile.plants).flatMap((stages) =>
         Object.values(stages).flat(),

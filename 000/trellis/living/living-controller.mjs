@@ -84,7 +84,10 @@ async function start() {
     speciesAliases: {},
   }, defs.rules);
   let learningCatalog = { notes: [], sources: {} }, learningLoad = null;
-  const viewState = () => adventure?.viewState() ?? sim.state;
+  const viewState = () => {
+    const state = adventure?.viewState() ?? sim.state;
+    return fieldControls ? { ...state, playerFacing: fieldControls.facing } : state;
+  };
   const internalTileSize = query.get("pixels") === "display" ? null : query.get("pixels") === "32" ? 32 : 64;
   const base = createRenderer(defs, viewState, undefined, { internalTileSize, fitToFarm: terminalMode });
   await base.load();

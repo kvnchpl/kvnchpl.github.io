@@ -64,7 +64,7 @@
       ]
     }
   },
-  "player": "assets/exports/png-contrast-16-47cc1d3543f51e33/characters/orb.png",
+  "player": "assets/exports/png-orb-facing-16-fd12e8e4d1791586/characters/orb-south.png",
   "tiles": {
     "grass": [
       "assets/exports/png-contrast-16-47cc1d3543f51e33/tiles/grass.png"
@@ -78,5 +78,11 @@
     "tilled": [
       "assets/exports/png-contrast-16-47cc1d3543f51e33/tiles/tilled.png"
     ]
+  },
+  "playerDirections": {
+    "east": "assets/exports/png-orb-facing-16-fd12e8e4d1791586/characters/orb-east.png",
+    "north": "assets/exports/png-orb-facing-16-fd12e8e4d1791586/characters/orb-north.png",
+    "south": "assets/exports/png-orb-facing-16-fd12e8e4d1791586/characters/orb-south.png",
+    "west": "assets/exports/png-orb-facing-16-fd12e8e4d1791586/characters/orb-west.png"
   }
 }
