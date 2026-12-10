@@ -492,6 +492,7 @@ async function start() {
   $("living-learning-return").onclick = () => {
     if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy) return;
     $("living-learning-details").open = false;
+    if (adventure) learningSection.hidden = true;
     $("game-canvas").focus({ preventScroll: true });
     $("game-container").scrollIntoView({ block: "start", behavior: "auto" });
   };
@@ -890,7 +891,7 @@ async function start() {
       : "No climbing common bean is currently planted. Nearby corn can provide an attributed support-availability relationship.";
   }
   const refresh = (action, { map = true } = {}) => {
-    const details = !adventure || $("garden-menu").open;
+    const details = !adventure;
     if (map) renderer.render();
     ui.update(action, { details });
     decorate({ details });
@@ -921,7 +922,7 @@ async function start() {
       if (recoveryRaw !== null) {
         try { recoveryCandidate = readRecovery(recoveryRaw, authored); }
         catch { recoveryMessage = "Recovery data could not be read. It is preserved; download it before removing it."; }
-        if (recoveryCandidate) recoveryMessage = "A recovery copy is available in Garden menu → Save recovery.";
+        if (recoveryCandidate) recoveryMessage = "A recovery copy is available below in Save recovery.";
       }
       $("living-recovery-enable").disabled = recoveryRaw !== null && !recoveryCandidate;
       $("living-recovery-restore").hidden = !recoveryCandidate;
@@ -1423,7 +1424,6 @@ async function start() {
     },
   );
   }
-  $("garden-menu")?.addEventListener("toggle", () => refresh(null, { map: false }));
   renderer.resize();
   refresh();
   const resizeGarden = () => { if (renderer.resize()) { renderer.render(); fieldControls?.update(); } };

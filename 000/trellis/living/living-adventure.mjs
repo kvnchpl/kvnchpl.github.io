@@ -4,8 +4,8 @@ import {
   matchingPatches,
   matchingSpecies,
 } from "./living-commands.mjs";
-import { evaluateCondition, actionMinutes, workTime } from "../script/actions.js";
-import { blocksTravel, landscapeComposition } from "../script/terrain.js";
+import { workTime } from "../script/actions.js";
+import { landscapeComposition } from "../script/terrain.js";
 import { describeLivingPatch } from "./living-observation-view.mjs";
 export function createGardenAdventure({
   defs,
@@ -25,18 +25,18 @@ export function createGardenAdventure({
   const section = el("section");
   section.id = "garden-adventure";
   section.setAttribute("aria-label", "Garden commands");
-  section.innerHTML = '<p id="adventure-description" hidden></p><form id="adventure-form"><label for="adventure-command">Command</label><div><input id="adventure-command" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="water strawberry" aria-describedby="adventure-help"><button type="submit">Do</button></div></form><p id="adventure-help">Click a patch to choose it. Moving keeps your choice.</p><p id="adventure-response" role="status" aria-live="polite" aria-atomic="true"></p><div id="adventure-actions" aria-label="Available commands"></div><div id="adventure-progress"></div><details id="adventure-command-list"><summary>More commands</summary><div id="adventure-quick" aria-label="Garden commands"></div><div id="adventure-suggestions" aria-label="Directions and help"></div></details><div id="adventure-choices" aria-label="Choose a patch"></div><details id="adventure-more"><summary>Recent responses</summary><ol id="adventure-journal" role="log" aria-live="off" tabindex="0" aria-label="Recent garden conversation"></ol></details>';
+  section.innerHTML = '<p id="adventure-description" hidden></p><form id="adventure-form"><label for="adventure-command">Command</label><div><input id="adventure-command" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="water strawberry" aria-describedby="adventure-help"><button type="submit">Do</button></div></form><p id="adventure-help" hidden>Click a patch to choose it. Moving keeps your choice.</p><p id="adventure-response" role="status" aria-live="polite" aria-atomic="true"></p><div id="adventure-choices" aria-label="Choose a patch"></div><details id="adventure-more"><summary>Recent responses</summary><ol id="adventure-journal" role="log" aria-live="off" tabindex="0" aria-label="Recent garden conversation"></ol></details>';
   $("tile-actions").before(section);
   $("tile-actions").hidden = true;
   document.body.classList.add("command-mode");
-  const menu=el("details");menu.id="garden-menu";menu.append(el("summary","Garden menu"));
-  $("game-container").after(menu);
-  // Keep the original information available without adding extra main-view cards.
-  for(const id of ["living-open-learning","living-banner","living-guide","living-observations","living-landscape","living-learning","living-tools"]) if($(id))menu.append($(id));
+  const background=el("div");background.id="living-background";background.hidden=true;
+  $("game-container").after(background);
+  // Keep controller-owned nodes detached from ordinary play, without menu sections.
+  for(const id of ["living-open-learning","living-banner","living-guide","living-observations","living-landscape","living-learning","living-tools","living-recovery-status"]) if($(id))background.append($(id));
   $("living-export").textContent="Save garden";$("game-controls").append($("living-export"));
   $("living-observe-nearby").hidden=true;
-  $("adventure-progress").append($("living-time-left"), $("end-day"));$("day-controls").hidden=true;
-  menu.append($("debug-toggle"));
+  background.append($("living-time-left"), $("end-day"));$("day-controls").hidden=true;
+  background.append($("debug-toggle"));
   $("move-label").textContent="Move orb";
   const tileHeading = $("info-panel").querySelector("h2");
   tileHeading.textContent = "This patch";
@@ -51,9 +51,13 @@ export function createGardenAdventure({
   transcript.id = "adventure-more";
   transcript.append($("adventure-journal"));
   section.querySelector("details#adventure-more").replaceWith(transcript);
-  $("adventure-command-list").querySelector("summary").after($("adventure-help"), $("adventure-actions"), $("adventure-progress"));
   section.append(transcript, $("adventure-form"));
-  menu.before($("adventure-command-list"));
+  const openGarden = el("button", "Open garden");
+  openGarden.id = "living-open-garden";
+  openGarden.className = "ui-button";
+  openGarden.type = "button";
+  openGarden.onclick = () => { if (!blocked()) $("living-file").click(); };
+  $("game-controls").append(openGarden);
   $("adventure-form").querySelector("label").textContent = ">";
   $("adventure-command").setAttribute("aria-label", "Garden command");
   if(!document.querySelector(".portfolio-heading")){const title=el("div");title.className="portfolio-heading";title.append(el("h1","Trellis"));$("top-button-bar").before(title);}
@@ -225,7 +229,9 @@ export function createGardenAdventure({
       return;
     }
     if (intent.kind === "read") {
-      menu.open=true;
+      const notes = $("living-learning");
+      $("game-container").after(notes);
+      notes.hidden = false;
       read();
       say("The field notes are open.");
       return;
@@ -233,7 +239,7 @@ export function createGardenAdventure({
     if (intent.kind === "save") {
       save();
       say(
-        "Your garden file is ready to download. Open it from Garden menu when you want to return.",
+        "Your garden file is ready to download. Use Open garden when you want to return.",
       );
       return;
     }
@@ -327,24 +333,6 @@ export function createGardenAdventure({
     dismissCompletions();
     run(raw);
   };
-  for (const [text, cmd] of [
-    ["Look around", "look around"],
-    ["North", "go north"],
-    ["South", "go south"],
-    ["East", "go east"],
-    ["West", "go west"],
-    ["Observe next week", "observe next week"],
-    ["Read notes", "read notes"],
-    ["Save garden", "save"],
-    ["Help", "help"],
-  ])
-    button(
-      text,
-      () => run(cmd),
-      ["look around", "observe next week", "save"].includes(cmd)
-        ? $("adventure-quick")
-        : $("adventure-suggestions"),
-    );
   function update() {
     const g = getGarden(),
       s = current(),
@@ -368,69 +356,6 @@ export function createGardenAdventure({
       g.week < 52 ? description.care : "You can keep exploring or save this garden.",
       !nearby(k) ? "Move closer to tend this patch." : "",
     ].filter(Boolean).join(" ");
-    const root = $("adventure-actions");
-    root.replaceChildren();
-    if (!nearby(k)) {
-      root.append(
-        el(
-          "p",
-          "You can look at this patch from here. Move the orb closer to tend it.",
-        ),
-      );
-      return;
-    }
-    const [x, y] = k.split(",").map(Number);
-    if (
-      (x !== s.player.x || y !== s.player.y) &&
-      !blocksTravel(t) &&
-      !t.plantType
-    )
-      button(
-        "Move here",
-        () => send({ type: "move", dx: x - s.player.x, dy: y - s.player.y }),
-        root,
-      );
-    if (g.week >= 52) return;
-    for (const action of [
-      "water",
-      "till",
-      "plant",
-      "mulch",
-      "harvest",
-      "clear",
-    ])
-      if (evaluateCondition(t, defs.rules.actions[action].condition)) {
-        const name = {
-          water: "Water",
-          till: "Prepare",
-          plant: "Plant",
-          mulch: "Mulch",
-          harvest: "Harvest & remove",
-          clear: t.plantType
-            ? "Remove"
-            : t.tile === "water"
-              ? "Fill"
-              : "Clear",
-        }[action];
-        const minutes = actionMinutes(t, defs.rules.actions[action]);
-        const shortTime = minutes >= 60
-          ? `${Math.floor(minutes / 60)}h${minutes % 60 ? minutes % 60 + "m" : ""}`
-          : `${minutes}m`;
-        const hint = button(
-          `${name} (${shortTime})`,
-          () =>
-            run(
-              action === "till"
-                ? "prepare soil"
-                : action === "clear" && t.tile === "water"
-                  ? "fill"
-                  : action,
-            ),
-          root,
-        );
-        hint.title = `${name} · ${workTime(minutes)}`;
-        hint.setAttribute("aria-label",`${name} · ${workTime(minutes)}`);
-      }
   }
   function record(command, { notice, elapsed = 0, headline } = {}) {
     clearChoices();

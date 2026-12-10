@@ -45,26 +45,18 @@
 #adventure-form button { min-height: 44px; padding: 8px; border: 1px solid #777; background: #000; color: #fff2cf; font: inherit; cursor: pointer; }
 #adventure-help { margin: 7px 0; font-size: 11px; color: #d9d0b4; }
 #adventure-response { margin: 10px 0; color: #c5e775; overflow-wrap: anywhere; }
-#adventure-command-list, #adventure-more { border-top: 1px solid #556052; }
-#adventure-command-list > summary, #adventure-more > summary { min-height: 44px; padding: 10px 0; cursor: pointer; box-sizing: border-box; }
-#adventure-actions, #adventure-quick, #adventure-suggestions, #adventure-choices { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0; }
-#adventure-actions button, #adventure-quick button, #adventure-suggestions button, #adventure-choices button { max-width: 100%; min-height: 44px; padding: 4px 0; border: 0; background: transparent; color: #a5e5df; text-align: left; text-decoration: underline; white-space: normal; font: inherit; cursor: pointer; }
+#adventure-more { border-top: 1px solid #556052; }
+#adventure-more > summary { min-height: 44px; padding: 10px 0; cursor: pointer; box-sizing: border-box; }
+#adventure-choices { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0; }
+#adventure-choices button { max-width: 100%; min-height: 44px; padding: 4px 0; border: 0; background: transparent; color: #a5e5df; text-align: left; text-decoration: underline; white-space: normal; font: inherit; cursor: pointer; }
 #adventure-journal { list-style: none; max-height: 190px; overflow-y: auto; margin: 6px 0; padding: 0; }
 #adventure-journal li { margin: 8px 0; overflow-wrap: anywhere; }
 @media (max-width: 700px) { #garden-adventure { grid-area: actions; } }
 
 /* Extra study and learning windows live in a single optional menu. */
 .command-mode #living-patch-recent { display:none; }
-#garden-menu { width:90dvw;max-width:1100px;margin:16px 0;font:13px/1.6 monospace;border-top:1px solid #556052;overflow-wrap:anywhere; }
-#garden-menu>summary { min-height:44px;padding:10px 0;cursor:pointer; }
-#garden-menu #living-banner,#garden-menu #living-learning,#garden-menu #living-tools,#garden-menu #living-landscape,#garden-menu #living-observations { width:100%;max-width:none;margin:12px 0;padding:12px 0;border-left:0;border-right:0; }
-#garden-menu #living-banner h2 { font-size:16px; }
-#garden-menu * { text-transform:none; }
-@media(max-width:700px){#garden-menu{width:94dvw}}
 
 /* One chosen patch, one compact movement control, one tending area. */
-#adventure-actions{margin:4px 0}#adventure-actions p{font-size:11px;color:#d9d0b4}
-#adventure-progress{margin:8px 0}#adventure-progress #end-day{min-height:44px;width:100%;min-width:0}
 .command-mode #game-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .command-mode #game-controls #save-size{order:2;flex-basis:100%;margin:0}
 .command-mode #day-controls{display:none}
@@ -124,8 +116,7 @@
   height: 460px;
   min-height: 380px;
 }
-#garden-adventure > h2, #adventure-actions,
-#adventure-command-list, #adventure-help, #adventure-choices, #adventure-form { flex: 0 0 auto; }
+#garden-adventure > h2, #adventure-help, #adventure-choices, #adventure-form { flex: 0 0 auto; }
 #adventure-response {
   position: absolute;
   width: 1px;
@@ -141,9 +132,6 @@
 #adventure-form { border-top: 1px solid #556052; padding-top: 10px; display: flex; align-items: center; gap: 8px; }
 #adventure-form label { margin: 0; color: #a5e5df; }
 #adventure-form > div { flex: 1; min-width: 0; }
-#adventure-command-list { width:90dvw; max-width:1100px; margin:16px 0 0; font:13px/1.6 monospace; overflow-wrap:anywhere; }
-#adventure-command-list * { text-transform:none; }
-@media(max-width:700px) { #adventure-command-list { width:94dvw; } }
 @media (min-width: 701px) {
   .command-mode #game-container { height: clamp(680px, calc(100dvh - 330px), 900px); }
   .command-mode #garden-adventure { height: auto; }
