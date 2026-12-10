@@ -25,6 +25,7 @@ export function parseGardenCommand(raw) {
       dx: directions[direction][0],
       dy: directions[direction][1],
     };
+  if (["here","look here","look at here","select here"].includes(text)) return {kind:"here"};
   if (["help", "commands", "?"].includes(text)) return { kind: "help" };
   if (["look around", "around"].includes(text)) return { kind: "around" };
   if (
@@ -59,7 +60,7 @@ export function parseGardenCommand(raw) {
       target:
         action[2]
           ?.replace(/^the /, "")
-          .replace(/^(?:this |selected )?(?:tile|patch)$/, "here") ?? null,
+          .replace(/^(?:this |selected )?(?:tile|patch)$/, "selected") ?? null,
       ...(action[1] === "fill" ? { requiresTerrain: "water" } : {}),
     };
   return { kind: "unknown" };

@@ -24,7 +24,7 @@ export function createGardenAdventure({
   const section = el("section");
   section.id = "garden-adventure";
   section.setAttribute("aria-label", "Garden commands");
-  section.innerHTML = '<p id="adventure-description" hidden></p><form id="adventure-form"><label for="adventure-command">Command</label><div><input id="adventure-command" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="water, plant strawberry, look around…" aria-describedby="adventure-help"><button type="submit">Do</button></div></form><p id="adventure-help">Click a map tile to choose a patch. Type help for commands.</p><p id="adventure-response" role="status" aria-live="polite" aria-atomic="true"></p><details id="adventure-command-list"><summary>Commands and directions</summary><div id="adventure-actions" aria-label="Commands for this patch"></div><div id="adventure-quick" aria-label="Garden commands"></div><div id="adventure-suggestions" aria-label="Directions and help"></div></details><div id="adventure-choices" aria-label="Choose a patch"></div><details id="adventure-more"><summary>Recent responses</summary><ol id="adventure-journal" role="log" aria-live="off" tabindex="0" aria-label="Recent garden conversation"></ol></details>';
+  section.innerHTML = '<p id="adventure-description" hidden></p><p id="adventure-target"><strong id="adventure-target-name"></strong><span id="adventure-reach"></span><button id="adventure-here" type="button">Choose here</button></p><form id="adventure-form"><label for="adventure-command">Command</label><div><input id="adventure-command" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="water strawberry" aria-describedby="adventure-target adventure-help"><button type="submit">Do</button></div></form><p id="adventure-help">Click a patch to choose it. Moving keeps your choice.</p><p id="adventure-response" role="status" aria-live="polite" aria-atomic="true"></p><div id="adventure-actions" aria-label="Available commands"></div><div id="adventure-progress"></div><details id="adventure-command-list"><summary>More commands</summary><div id="adventure-quick" aria-label="Garden commands"></div><div id="adventure-suggestions" aria-label="Directions and help"></div></details><div id="adventure-choices" aria-label="Choose a patch"></div><details id="adventure-more"><summary>Recent responses</summary><ol id="adventure-journal" role="log" aria-live="off" tabindex="0" aria-label="Recent garden conversation"></ol></details>';
   $("tile-actions").before(section);
   $("tile-actions").hidden = true;
   document.body.classList.add("command-mode");
@@ -34,6 +34,9 @@ export function createGardenAdventure({
   for(const id of ["living-open-learning","living-banner","living-guide","living-observations","living-landscape","living-learning","living-tools"]) if($(id))menu.append($(id));
   $("living-export").textContent="Save garden";$("game-controls").append($("living-export"));
   $("living-observe-nearby").hidden=true;
+  $("adventure-progress").append($("end-day"));$("day-controls").hidden=true;
+  menu.append($("debug-toggle"));
+  $("move-label").textContent="Move orb";
   $("info-panel").querySelector("h2").textContent="Tile info";
   if(!document.querySelector(".portfolio-heading")){const title=el("div");title.className="portfolio-heading";title.append(el("h1","Trellis"));$("top-button-bar").before(title);}
 
@@ -85,7 +88,7 @@ export function createGardenAdventure({
     $("adventure-choices").replaceChildren();
     choicesContext = null;
   }
-  function inspect(k, { scroll = false } = {}) {
+  function inspect(k) {
     if (blocked() || !current().revealed[k] || !current().map[k]) return;
     clearChoices();
     target = k;
@@ -119,7 +122,12 @@ export function createGardenAdventure({
     routeAction({ type: "action", action: intent.action });
   }
   function resolve(intent) {
-    if (!intent.target || intent.target === "here") {
+    if (intent.target === "here") {
+      const p = current().player;
+      perform(intent, `${p.x},${p.y}`);
+      return;
+    }
+    if (!intent.target || intent.target === "selected") {
       perform(intent);
       return;
     }
@@ -159,6 +167,12 @@ export function createGardenAdventure({
     if (!text) return;
     say(`› ${text.slice(0, 120)}`);
     const intent = parseGardenCommand(raw);
+    if (intent.kind === "here") {
+      const p = current().player;
+      inspect(`${p.x},${p.y}`);
+      say("You choose the patch under the orb.");
+      return;
+    }
     if (intent.kind === "move") {
       send({ type: "move", dx: intent.dx, dy: intent.dy });
       return;
@@ -216,6 +230,9 @@ export function createGardenAdventure({
         : "I do not know that command. Try help, or choose one of the suggested actions.",
     );
   }
+  $("adventure-here").onclick = () => {
+    if (!blocked()) run("here");
+  };
   $("adventure-form").onsubmit = (event) => {
     event.preventDefault();
     if (blocked()) return;
@@ -257,6 +274,9 @@ export function createGardenAdventure({
       k,
       label,
     );
+    $("adventure-target-name").textContent = `Chosen: ${label(t.plantType ?? t.tile)}`;
+    $("adventure-reach").textContent = nearby(k) ? "Within reach" : "Out of reach — move closer";
+    $("adventure-target").dataset.reachable=String(nearby(k));
     $("adventure-description").textContent =
       `${label(t.plantType ?? t.tile)} · ${where(k)}. ${description.plant} ${description.soil}${description.relationship ? " " + description.relationship : ""}`;
     const root = $("adventure-actions");
@@ -265,7 +285,7 @@ export function createGardenAdventure({
       root.append(
         el(
           "p",
-          "Move closer to tend this patch. You can still look at it from here.",
+          "You can look at this patch from here. Move the orb closer to tend it.",
         ),
       );
       return;
@@ -293,18 +313,22 @@ export function createGardenAdventure({
       if (evaluateCondition(t, defs.rules.actions[action].condition)) {
         const name = {
           water: "Water",
-          till: "Prepare soil",
+          till: "Prepare",
           plant: "Plant",
-          mulch: "Add mulch",
-          harvest: "Harvest & remove plant",
+          mulch: "Mulch",
+          harvest: "Harvest & remove",
           clear: t.plantType
-            ? "Remove plant"
+            ? "Remove"
             : t.tile === "water"
-              ? "Fill with soil"
-              : "Clear this patch",
+              ? "Fill"
+              : "Clear",
         }[action];
-        button(
-          `${name} · ${workTime(actionMinutes(t, defs.rules.actions[action]))}`,
+        const minutes = actionMinutes(t, defs.rules.actions[action]);
+        const shortTime = minutes >= 60
+          ? `${Math.floor(minutes / 60)}h${minutes % 60 ? minutes % 60 + "m" : ""}`
+          : `${minutes}m`;
+        const hint = button(
+          `${name} (${shortTime})`,
           () =>
             run(
               action === "till"
@@ -315,16 +339,18 @@ export function createGardenAdventure({
             ),
           root,
         );
+        hint.title = `${name} · ${workTime(minutes)}`;
+        hint.setAttribute("aria-label",`${name} · ${workTime(minutes)}`);
       }
   }
   function record(command, { notice, elapsed = 0, headline } = {}) {
     clearChoices();
     if (["move", "select"].includes(command.type)) {
       const s = current();
-      target = `${s.selector.x},${s.selector.y}`;
+      if (command.type === "select") target = `${s.selector.x},${s.selector.y}`;
       if (command.type === "move")
         say(
-          `You move ${command.dx > 0 ? "east" : command.dx < 0 ? "west" : command.dy > 0 ? "south" : "north"}.${elapsed ? ` ${workTime(elapsed)} passes.` : ""}`,
+          `You move ${command.dx > 0 ? "east" : command.dx < 0 ? "west" : command.dy > 0 ? "south" : "north"}.${elapsed ? ` ${workTime(elapsed)} passes.` : ""}${target ? ` ${label(s.map[target].plantType ?? s.map[target].tile)} stays chosen${nearby(target) ? " and is within reach" : "; move closer to tend it"}.` : ""}`,
         );
       return;
     }
