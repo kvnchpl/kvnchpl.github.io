@@ -27,7 +27,7 @@ export function validatePlantCatalog(catalog, species, sources) {
     check(["playable", "classic-prototype"].includes(plant.availability), id + " availability");
     const identity = plant.identity;
     exact(identity, ["scientificName", "resolution", "cultivar", "display", "sourceIds"], id + " taxon fields");
-    check(["species", "hybrid", "genus", "unresolved"].includes(identity.resolution) &&
+    check(["species", "subspecies", "hybrid", "genus", "unresolved"].includes(identity.resolution) &&
       (identity.resolution === "unresolved" ? identity.scientificName === null : text(identity.scientificName)) &&
       (identity.cultivar === null || text(identity.cultivar)) && text(identity.display), id + " taxon");
     refs(identity.sourceIds, id + " identity sources", identity.resolution !== "unresolved");

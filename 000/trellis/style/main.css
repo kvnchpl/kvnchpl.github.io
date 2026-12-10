@@ -253,6 +253,9 @@ canvas {
     margin-top: var(--spacing-medium);
 }
 
+#plant-modal { max-height: 90dvh; max-width: min(94dvw, 640px); overflow-y: auto; box-sizing: border-box; }
+#plant-modal-buttons button { min-width: 0; overflow-wrap: anywhere; }
+
 #plant-modal-buttons {
     display: grid;
     grid-template-columns: 1fr 1fr;

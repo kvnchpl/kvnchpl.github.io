@@ -3,6 +3,14 @@ import { isSoil, terrainDescription } from "../script/terrain.js";
 const fmt = (n) => Number(n.toFixed(2)).toString();
 const stages = {
   sprout: "Young plant",
+  sapling: "Young tree or shrub",
+  leafy: "Growing leaves",
+  rosette: "Leaf rosette",
+  mature: "Mature leaves",
+  root: "Storage root",
+  bud: "Flower buds",
+  tree: "Tree",
+  pod: "Pods showing",
   shoot: "Young shoots",
   stalk: "Growing stalk",
   flower: "Flowering",

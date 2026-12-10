@@ -46,10 +46,15 @@ export function createUI(
       : (display.tiles.labels[tile.tile] ?? "Ground");
     const stages = {
       sprout: "Young plant",
+      leafy: "Growing leaves",
+      rosette: "Leaf rosette",
+      mature: "Mature leaves",
+      root: "Storage root",
+      bud: "Flower buds",
       shoot: "Young plant",
       pod: "Growing pods",
       seedling: "Young plant",
-      sapling: "Young tree",
+      sapling: "Young tree or shrub",
       flower: "Flowering",
       fruiting: "Fruiting",
       stalk: "Growing stalk",

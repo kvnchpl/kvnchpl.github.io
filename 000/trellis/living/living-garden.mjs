@@ -13,7 +13,7 @@ import {
   allocateWater,
   growWithWater as supportedGrowth,
 } from "../script/environment.js";
-export const REVISION = "living-garden-2",
+export const REVISION = "living-garden-3",
   SIZE = 5,
   MAX_WEEKS = 52;
 export const KEYS = Object.freeze(
@@ -61,11 +61,11 @@ export function livingRules(authored) {
     species,
   };
 }
-const signature = (rules, legacy = false) =>
+const signature = (rules, revision = REVISION) =>
   stable({
-    revision: legacy ? "living-garden-1" : REVISION,
+    revision,
     species: Object.fromEntries(
-      Object.entries(rules.species).map(([id, d]) => [
+      Object.entries(rules.species).filter(([id]) => revision === REVISION || ["strawberry", "corn", "poleBean", "winterSquash"].includes(id)).map(([id, d]) => [
         id,
         Object.fromEntries(
           [
@@ -90,7 +90,7 @@ const signature = (rules, legacy = false) =>
         ].map((k) => [k, r[k]]),
       ),
     ),
-    actions: legacy
+    actions: revision === "living-garden-1"
       ? {
           ...rules.actions,
           clear: {
@@ -175,13 +175,8 @@ export function decodeLiving(raw, authored) {
     "plants",
   ]) &&
     s.kind === "trellis-living-garden" &&
-    ((s.revision === REVISION && s.signature === signature(rules)) ||
-      (s.revision === "living-garden-1" &&
-        s.signature ===
-          signature(
-            rules,
-            true,
-          ))), "Unsupported or incompatible living garden.");
+    ([REVISION, "living-garden-2", "living-garden-1"].includes(s.revision) &&
+      s.signature === signature(rules, s.revision)), "Unsupported or incompatible living garden.");
   require(exact(s.garden, [
     "version",
     "seed",
@@ -247,6 +242,7 @@ export function decodeLiving(raw, authored) {
         t.growthProgress === 0 &&
         !t.readyToHarvest, "Empty soil has plant progress.");
     if (d) {
+      require(s.revision === REVISION || ["strawberry", "corn", "poleBean", "winterSquash"].includes(t.plantType), "Older checkpoint cannot contain new plant kinds.");
       const p = s.plants[k];
       require(t.tile === "tilled" &&
         exact(p, ["credit", "cover"]) &&
@@ -554,6 +550,7 @@ export function createLivingGarden(
     get observation() {
       return structuredClone(observed);
     },
+    creditAt(x, y) { return plants[`${x},${y}`]?.credit ?? 0; },
     get responses() {
       return structuredClone(plants);
     },
@@ -566,7 +563,7 @@ export function createLivingGarden(
       );
       for (const p of Object.values(inner.state.map))
         if (p.plantType) counts[p.plantType]++;
-      return counts;
+      return Object.fromEntries(Object.entries(counts).filter(([, count]) => count > 0));
     },
     get relationships() {
       return KEYS.flatMap((k) => {

@@ -2,8 +2,162 @@
   "fallback": "assets/exports/png-contrast-16-47cc1d3543f51e33/debug/missing.png",
   "label": "PNG · 32px · 16 colors · high contrast",
   "plantRendering": {
+    "growthFrames": {
+      "apple": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/apple/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/apple/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/apple/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/apple/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/apple/growth-5.png"
+      ],
+      "beans": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/beans/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/beans/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/beans/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/beans/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/beans/growth-5.png"
+      ],
+      "blueberry": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/blueberry/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/blueberry/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/blueberry/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/blueberry/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/blueberry/growth-5.png"
+      ],
+      "carrot": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/carrot/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/carrot/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/carrot/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/carrot/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/carrot/growth-5.png"
+      ],
+      "corn": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/corn/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/corn/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/corn/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/corn/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/corn/growth-5.png"
+      ],
+      "lettuce": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/lettuce/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/lettuce/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/lettuce/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/lettuce/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/lettuce/growth-5.png"
+      ],
+      "marigold": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/marigold/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/marigold/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/marigold/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/marigold/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/marigold/growth-5.png"
+      ],
+      "milkweed": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/milkweed/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/milkweed/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/milkweed/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/milkweed/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/milkweed/growth-5.png"
+      ],
+      "pea": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pea/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pea/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pea/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pea/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pea/growth-5.png"
+      ],
+      "poleBean": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/poleBean/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/poleBean/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/poleBean/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/poleBean/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/poleBean/growth-5.png"
+      ],
+      "pumpkin": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pumpkin/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pumpkin/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pumpkin/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pumpkin/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pumpkin/growth-5.png"
+      ],
+      "radish": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/radish/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/radish/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/radish/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/radish/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/radish/growth-5.png"
+      ],
+      "redClover": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/redClover/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/redClover/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/redClover/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/redClover/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/redClover/growth-5.png"
+      ],
+      "strawberry": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/strawberry/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/strawberry/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/strawberry/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/strawberry/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/strawberry/growth-5.png"
+      ],
+      "sugarMaple": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sugarMaple/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sugarMaple/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sugarMaple/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sugarMaple/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sugarMaple/growth-5.png"
+      ],
+      "sunflower": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sunflower/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sunflower/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sunflower/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sunflower/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sunflower/growth-5.png"
+      ],
+      "tomato": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/tomato/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/tomato/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/tomato/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/tomato/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/tomato/growth-5.png"
+      ],
+      "walnut": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/walnut/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/walnut/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/walnut/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/walnut/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/walnut/growth-5.png"
+      ],
+      "winterSquash": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/winterSquash/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/winterSquash/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/winterSquash/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/winterSquash/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/winterSquash/growth-5.png"
+      ],
+      "yarrow": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/yarrow/growth-1.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/yarrow/growth-2.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/yarrow/growth-3.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/yarrow/growth-4.png",
+        "assets/exports/png-roster-five-136709ec112668e3/plants/yarrow/growth-5.png"
+      ]
+    },
     "mode": "layered",
     "scales": {
+      "apple": {
+        "fruiting": 1.7,
+        "tree": 1.7
+      },
+      "beans": {
+        "flower": 1,
+        "pod": 1
+      },
+      "blueberry": {
+        "flower": 1.2,
+        "fruiting": 1.3
+      },
       "corn": {
         "cob": 1.4,
         "stalk": 1.2
@@ -12,6 +166,20 @@
         "flower": 1.15,
         "pod": 1.25
       },
+      "pumpkin": {
+        "fruiting": 1.25,
+        "vine": 1.15
+      },
+      "sugarMaple": {
+        "tree": 1.8
+      },
+      "sunflower": {
+        "bud": 1.15,
+        "flower": 1.4
+      },
+      "walnut": {
+        "tree": 1.8
+      },
       "winterSquash": {
         "fruiting": 1.25,
         "vine": 1.15
@@ -19,48 +187,215 @@
     }
   },
   "plants": {
-    "strawberry": {
-      "flower": [
-        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/strawberry/flower.png"
-      ],
+    "apple": {
       "fruiting": [
-        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/strawberry/fruiting.png"
+        "assets/exports/png-roster-five-136709ec112668e3/plants/apple/growth-5.png"
+      ],
+      "sapling": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/apple/growth-2.png"
+      ],
+      "tree": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/apple/growth-4.png"
+      ]
+    },
+    "beans": {
+      "flower": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/beans/growth-4.png"
+      ],
+      "pod": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/beans/growth-5.png"
       ],
       "sprout": [
-        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/strawberry/sprout.png"
+        "assets/exports/png-roster-five-136709ec112668e3/plants/beans/growth-2.png"
+      ]
+    },
+    "blueberry": {
+      "flower": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/blueberry/growth-4.png"
+      ],
+      "fruiting": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/blueberry/growth-5.png"
+      ],
+      "sapling": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/blueberry/growth-2.png"
+      ]
+    },
+    "carrot": {
+      "leafy": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/carrot/growth-4.png"
+      ],
+      "root": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/carrot/growth-5.png"
+      ],
+      "sprout": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/carrot/growth-2.png"
       ]
     },
     "corn": {
       "cob": [
-        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/corn/cob.png"
+        "assets/exports/png-roster-five-136709ec112668e3/plants/corn/growth-5.png"
       ],
       "shoot": [
-        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/corn/shoot.png"
+        "assets/exports/png-roster-five-136709ec112668e3/plants/corn/growth-2.png"
       ],
       "stalk": [
-        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/corn/stalk.png"
+        "assets/exports/png-roster-five-136709ec112668e3/plants/corn/growth-4.png"
+      ]
+    },
+    "lettuce": {
+      "mature": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/lettuce/growth-5.png"
+      ],
+      "rosette": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/lettuce/growth-4.png"
+      ],
+      "sprout": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/lettuce/growth-2.png"
+      ]
+    },
+    "marigold": {
+      "bud": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/marigold/growth-4.png"
+      ],
+      "flower": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/marigold/growth-5.png"
+      ],
+      "sprout": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/marigold/growth-2.png"
+      ]
+    },
+    "milkweed": {
+      "flower": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/milkweed/growth-5.png"
+      ],
+      "sprout": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/milkweed/growth-3.png"
+      ]
+    },
+    "pea": {
+      "flower": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pea/growth-4.png"
+      ],
+      "pod": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pea/growth-5.png"
+      ],
+      "sprout": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pea/growth-2.png"
       ]
     },
     "poleBean": {
       "flower": [
-        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/beans/flower.png"
+        "assets/exports/png-roster-five-136709ec112668e3/plants/poleBean/growth-4.png"
       ],
       "pod": [
-        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/beans/pod.png"
+        "assets/exports/png-roster-five-136709ec112668e3/plants/poleBean/growth-5.png"
       ],
       "sprout": [
-        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/beans/sprout.png"
+        "assets/exports/png-roster-five-136709ec112668e3/plants/poleBean/growth-2.png"
+      ]
+    },
+    "pumpkin": {
+      "fruiting": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pumpkin/growth-5.png"
+      ],
+      "sprout": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pumpkin/growth-2.png"
+      ],
+      "vine": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/pumpkin/growth-4.png"
+      ]
+    },
+    "radish": {
+      "leafy": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/radish/growth-4.png"
+      ],
+      "root": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/radish/growth-5.png"
+      ],
+      "sprout": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/radish/growth-2.png"
+      ]
+    },
+    "redClover": {
+      "flower": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/redClover/growth-5.png"
+      ],
+      "leafy": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/redClover/growth-4.png"
+      ],
+      "sprout": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/redClover/growth-2.png"
+      ]
+    },
+    "strawberry": {
+      "flower": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/strawberry/growth-4.png"
+      ],
+      "fruiting": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/strawberry/growth-5.png"
+      ],
+      "sprout": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/strawberry/growth-2.png"
+      ]
+    },
+    "sugarMaple": {
+      "sapling": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sugarMaple/growth-3.png"
+      ],
+      "tree": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sugarMaple/growth-5.png"
+      ]
+    },
+    "sunflower": {
+      "bud": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sunflower/growth-4.png"
+      ],
+      "flower": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sunflower/growth-5.png"
+      ],
+      "sprout": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/sunflower/growth-2.png"
+      ]
+    },
+    "tomato": {
+      "flower": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/tomato/growth-4.png"
+      ],
+      "fruiting": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/tomato/growth-5.png"
+      ],
+      "sprout": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/tomato/growth-2.png"
+      ]
+    },
+    "walnut": {
+      "sapling": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/walnut/growth-3.png"
+      ],
+      "tree": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/walnut/growth-5.png"
       ]
     },
     "winterSquash": {
       "fruiting": [
-        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/pumpkin/fruiting.png"
+        "assets/exports/png-roster-five-136709ec112668e3/plants/winterSquash/growth-5.png"
       ],
       "sprout": [
-        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/pumpkin/sprout.png"
+        "assets/exports/png-roster-five-136709ec112668e3/plants/winterSquash/growth-2.png"
       ],
       "vine": [
-        "assets/exports/png-contrast-16-47cc1d3543f51e33/plants/pumpkin/vine.png"
+        "assets/exports/png-roster-five-136709ec112668e3/plants/winterSquash/growth-4.png"
+      ]
+    },
+    "yarrow": {
+      "flower": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/yarrow/growth-5.png"
+      ],
+      "leafy": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/yarrow/growth-4.png"
+      ],
+      "sprout": [
+        "assets/exports/png-roster-five-136709ec112668e3/plants/yarrow/growth-2.png"
       ]
     }
   },

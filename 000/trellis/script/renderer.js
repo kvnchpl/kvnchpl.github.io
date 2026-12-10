@@ -7,11 +7,11 @@ export function createRenderer(
   { rules, presentation: display, artwork },
   getState,
   profileId,
-  { internalTileSize = null, fitToFarm = false } = {},
+  { internalTileSize = null, fitToFarm = false, lazyPlantImages = false, onImagesReady = () => {}, growthCredit = () => 0 } = {},
 ) {
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
-  const cache = { tiles: {}, plants: {}, player: null, playerDirections: {} };
+  const cache = { player: null, playerDirections: {} };
   const profile = artworkProfile(artwork, profileId);
   const layered = profile.plantRendering?.mode === "layered";
   const scales = profile.plantRendering?.scales ?? {};
@@ -20,56 +20,46 @@ export function createRenderer(
     : 0;
   let tileSize = 1,
     previewCache, lastSize = null;
-  const loadImage = (src) =>
-    new Promise((resolve) => {
+  const imageLoads = new Map(), loaded = new Map();
+  let fallback = null;
+  const loadImage = (src) => {
+    if (!imageLoads.has(src)) imageLoads.set(src, new Promise((resolve) => {
       const image = new Image();
-      image.onload = () => resolve(image);
-      image.onerror = () => resolve(null);
+      image.onload = () => { loaded.set(src, image); resolve(image); };
+      image.onerror = () => { loaded.set(src, null); resolve(null); };
       image.src = src;
-    });
+    }));
+    return imageLoads.get(src);
+  };
+  function plantPaths(tile, x, y, creditOverride) {
+    const id = artwork.speciesAliases?.[tile.plantType] ?? tile.plantType;
+    const frames = profile.plantRendering?.growthFrames?.[id], def = rules.species[tile.plantType];
+    if (frames && def) {
+      const index = Math.max(0, def.growthStages.indexOf(tile.growthStage));
+      const fraction = Math.min(1, (index + (tile.growthProgress + (creditOverride ?? growthCredit(tile, x, y))) / def.growthTime) / Math.max(1, def.growthStages.length - 1));
+      return [frames[Math.min(frames.length - 1, Math.floor(fraction * (frames.length - 1) + 1e-9))]];
+    }
+    return profile.plants[id]?.[tile.growthStage] ?? [];
+  }
   async function load() {
-    const loaded = new Map(
-      await Promise.all(
-        artworkPaths(profile).map(async (src) => [src, await loadImage(src)]),
-      ),
-    );
-    const fallback = loaded.get(profile.fallback);
+    const paths = lazyPlantImages ? [profile.fallback, profile.player, ...Object.values(profile.playerDirections ?? {}), ...Object.values(profile.tiles).flat(), ...Object.entries(getState().map).filter(([,t]) => t.plantType).flatMap(([key,t]) => plantPaths(t, ...key.split(",").map(Number)))].filter(Boolean) : artworkPaths(profile);
+    await Promise.all(paths.map(loadImage));
+    fallback = loaded.get(profile.fallback);
     cache.player = profile.player ? loaded.get(profile.player) : null;
     cache.playerDirections = Object.fromEntries(Object.entries(profile.playerDirections ?? {})
       .map(([direction,path]) => [direction, loaded.get(path) ?? cache.player]));
-    const variants = (paths) =>
-      paths.map((path) => ({ image: loaded.get(path) ?? fallback }));
-    for (const [id, paths] of Object.entries(profile.tiles))
-      cache.tiles[id] = variants(paths);
-    for (const [id, stages] of Object.entries(profile.plants)) {
-      cache.plants[id] = Object.fromEntries(
-        Object.entries(stages).map(([stage, paths]) => [
-          stage,
-          variants(paths),
-        ]),
-      );
-    }
     const key = document.getElementById("graphics-key");
     if (key) key.hidden = !layered;
   }
-  function imageFor(tile, x, y, terrainOnly = false) {
+  function imageFor(tile, x, y, terrainOnly = false, creditOverride) {
     const plant = !terrainOnly && Boolean(tile.plantType);
-    const variants = plant
-      ? cache.plants[
-          artwork.speciesAliases?.[tile.plantType] ?? tile.plantType
-        ]?.[tile.growthStage]
-      : cache.tiles[terrainBase(tile.tile)];
-    if (!variants?.length) return null;
+    const paths = plant ? plantPaths(tile, x, y, creditOverride) : profile.tiles[terrainBase(tile.tile)];
+    if (!paths?.length) return null;
     const legacy = plant ? tile.plantVariant : tile.tileVariant;
-    const index =
-      legacy == null
-        ? visualVariant(
-            getState().seed,
-            `${x},${y}:${plant ? tile.plantType + ":" + tile.growthStage : tile.tile}`,
-            variants.length,
-          )
-        : legacy % variants.length;
-    return variants[index]?.image ?? null;
+    const index = legacy == null ? visualVariant(getState().seed, `${x},${y}:${plant ? tile.plantType + ":" + tile.growthStage : tile.tile}`, paths.length) : legacy % paths.length;
+    const src = paths[index];
+    if (!imageLoads.has(src)) loadImage(src).then(() => { previewCache = null; onImagesReady(); });
+    return loaded.get(src) ?? fallback;
   }
   const bounded = (n) => Math.max(0, Math.min(1, n));
   function progressScale(tile) {
@@ -156,8 +146,8 @@ export function createRenderer(
       }
     }
   }
-  function plant(target, tile, x, y, px, py, size, spotlight = false) {
-    const image = imageFor(tile, x, y);
+  function plant(target, tile, x, y, px, py, size, spotlight = false, creditOverride) {
+    const image = imageFor(tile, x, y, false, creditOverride);
     if (!image) return;
     const id = artwork.speciesAliases?.[tile.plantType] ?? tile.plantType;
     const scale =
@@ -182,17 +172,17 @@ export function createRenderer(
     target.fillStyle = "#ffe4a3";
     target.fillRect(x, y, 3 * pixel, 3 * pixel);
   }
-  function previewFor(tile, x, y) {
+  function previewFor(tile, x, y, creditOverride) {
     if (!layered && !["water", "wildflowers", "rockySoil"].includes(tile.tile))
-      return imageFor(tile, x, y)?.src;
-    const signature = JSON.stringify([getState().seed, x, y, tile]);
+      return imageFor(tile, x, y, false, creditOverride)?.src;
+    const signature = JSON.stringify([getState().seed, x, y, tile, tile.plantType ? plantPaths(tile, x, y, creditOverride) : null]);
     if (previewCache?.signature === signature) return previewCache.url;
     const image = document.createElement("canvas");
     image.width = image.height = 32;
     const target = image.getContext("2d");
     target.imageSmoothingEnabled = false;
     ground(target, tile, x, y, 0, 0, 32);
-    if (tile.plantType) plant(target, tile, x, y, 0, 0, 32, true);
+    if (tile.plantType) plant(target, tile, x, y, 0, 0, 32, true, creditOverride);
     readiness(target, tile, 0, 0, 32);
     const url = image.toDataURL("image/png");
     previewCache = { signature, url };

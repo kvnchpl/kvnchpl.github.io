@@ -89,7 +89,7 @@ async function start() {
     return fieldControls ? { ...state, playerFacing: fieldControls.facing } : state;
   };
   const internalTileSize = query.get("pixels") === "display" ? null : query.get("pixels") === "32" ? 32 : 64;
-  const base = createRenderer(defs, viewState, undefined, { internalTileSize, fitToFarm: terminalMode });
+  const base = createRenderer(defs, viewState, undefined, { internalTileSize, fitToFarm: terminalMode, lazyPlantImages: true, growthCredit: (tile, x, y) => tile === sim.state.map[`${x},${y}`] ? sim.creditAt(x, y) : 0, onImagesReady: () => { if (ui) refresh(); } });
   await base.load();
   const renderer = {
     ...base,
@@ -200,7 +200,7 @@ async function start() {
   plantGuide.innerHTML = '<summary>Plant guide · growing needs and behavior</summary><p>Reference needs describe real gardens. Only the behavior listed under “In this garden” affects play.</p><label>Plant<select id="living-plant-choice"></select></label><article aria-labelledby="living-plant-title"><h3 id="living-plant-title"></h3><div id="living-plant-identity"></div><p id="living-plant-context"></p><h4>Growing needs and habits</h4><div id="living-plant-needs"></div><h4>Relationships in context</h4><div id="living-plant-relations"></div><h4>In this garden</h4><p id="living-plant-behavior"></p><ul id="living-plant-limits"></ul><details><summary>Game rules and next behaviors</summary><p id="living-plant-tuning"></p><p id="living-plant-next"></p></details></article>';
   guide.before(plantGuide);
   const choice = $("living-plant-choice");
-  for (const [availability, title] of [["playable", "In this garden"], ["classic-prototype", "Reference plants · Classic rules only"]]) {
+  for (const [availability, title] of [["playable", "Available to plant"]]) {
     const group = document.createElement("optgroup");
     group.label = title;
     for (const plant of Object.values(authored.plantCatalog.plants).filter(p => p.availability === availability)) {
@@ -209,7 +209,7 @@ async function start() {
       option.textContent = plant.name;
       group.append(option);
     }
-    choice.append(group);
+    if (group.children.length) choice.append(group);
   }
   function referenceParagraph(summary, ids) {
     const paragraph = document.createElement("p");
@@ -531,7 +531,7 @@ async function start() {
       ["after", ending, `at the end of week ${recap.week}`],
     ]) {
       const image = $(`living-compare-${side}`);
-      image.src = base.previewFor(tile, x, y);
+      image.src = base.previewFor(tile, x, y, recap[side === "before" ? "carryBefore" : "carryAfter"]?.[key]?.credit ?? 0);
       image.alt = `Patch (${key}), ${tile.plantType ? label(tile.plantType) + " in " + tile.growthStage + " stage" : defs.presentation.tiles.labels[tile.tile]}, ${when}`;
       setText(
         `living-compare-${side}-state`,

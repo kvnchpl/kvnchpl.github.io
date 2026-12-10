@@ -74,10 +74,9 @@
       "game": {
         "summary": "Water supplied during a week contributes to growth. No supplied water means no new growth; existing progress remains. Harvest removes the whole plant, rather than picking berries repeatedly.",
         "limits": [
-          "Light, temperature, frost, dormancy and real seasonal life cycles do not affect growth yet.",
-          "Fertility, weeds, pollination, injury, death and repeated picking are not simulated in this garden.",
-          "The 0–100 soil-water reserve and compressed weeks are game units, not irrigation advice.",
-          "Stage timing, water requests and linear growth response are authored tuning; source references do not validate the numbers."
+          "All twenty plants can be placed on prepared game soil. Their real site, acidity, temperature and seasonal needs are reference information until modeled.",
+          "Stage times, water requests and fixed root geometry are prototype tuning, not real maturity, survival, plant health or years of tree establishment.",
+          "Pollination, nutrient transfer, plant injury and recurring fruit/seed/leaf harvests are not simulated."
         ],
         "rules": {
           "growthStages": [
@@ -194,10 +193,9 @@
       "game": {
         "summary": "Water supplied during a week contributes to growth. Later corn stages can offer neighboring climbing beans support. This is an observation, not a growth bonus. Harvest removes the whole plant.",
         "limits": [
-          "Light, temperature, frost, dormancy and real seasonal life cycles do not affect growth yet.",
-          "Fertility, weeds, pollination, injury, death and repeated picking are not simulated in this garden.",
-          "The 0–100 soil-water reserve and compressed weeks are game units, not irrigation advice.",
-          "Stage timing, water requests and linear growth response are authored tuning; source references do not validate the numbers."
+          "All twenty plants can be placed on prepared game soil. Their real site, acidity, temperature and seasonal needs are reference information until modeled.",
+          "Stage times, water requests and fixed root geometry are prototype tuning, not real maturity, survival, plant health or years of tree establishment.",
+          "Pollination, nutrient transfer, plant injury and recurring fruit/seed/leaf harvests are not simulated."
         ],
         "rules": {
           "growthStages": [
@@ -307,10 +305,9 @@
       "game": {
         "summary": "Water supplied during a week contributes to growth. Nearby eligible corn is shown as available support. A bean still grows without it under the current rule. Harvest removes the whole plant.",
         "limits": [
-          "Light, temperature, frost, dormancy and real seasonal life cycles do not affect growth yet.",
-          "Fertility, weeds, pollination, injury, death and repeated picking are not simulated in this garden.",
-          "The 0–100 soil-water reserve and compressed weeks are game units, not irrigation advice.",
-          "Stage timing, water requests and linear growth response are authored tuning; source references do not validate the numbers."
+          "All twenty plants can be placed on prepared game soil. Their real site, acidity, temperature and seasonal needs are reference information until modeled.",
+          "Stage times, water requests and fixed root geometry are prototype tuning, not real maturity, survival, plant health or years of tree establishment.",
+          "Pollination, nutrient transfer, plant injury and recurring fruit/seed/leaf harvests are not simulated."
         ],
         "rules": {
           "growthStages": [
@@ -425,10 +422,9 @@
       "game": {
         "summary": "Water supplied during a week contributes to growth and new cover. Cover can reduce soil evaporation, while the squash itself draws water from soil in its fixed footprint. Existing cover remains during dry weeks. Harvest removes the whole plant and its cover.",
         "limits": [
-          "Light, temperature, frost, dormancy and real seasonal life cycles do not affect growth yet.",
-          "Fertility, weeds, pollination, injury, death and repeated picking are not simulated in this garden.",
-          "The 0–100 soil-water reserve and compressed weeks are game units, not irrigation advice.",
-          "Stage timing, water requests and linear growth response are authored tuning; source references do not validate the numbers."
+          "All twenty plants can be placed on prepared game soil. Their real site, acidity, temperature and seasonal needs are reference information until modeled.",
+          "Stage times, water requests and fixed root geometry are prototype tuning, not real maturity, survival, plant health or years of tree establishment.",
+          "Pollination, nutrient transfer, plant injury and recurring fruit/seed/leaf harvests are not simulated."
         ],
         "rules": {
           "growthStages": [
@@ -462,7 +458,7 @@
     "apple": {
       "id": "apple",
       "name": "Apple",
-      "availability": "classic-prototype",
+      "availability": "playable",
       "identity": {
         "scientificName": "Malus domestica",
         "resolution": "species",
@@ -473,7 +469,7 @@
           "uvm-liberty-apple"
         ]
       },
-      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. This plant is documented here but is not yet plantable in the living garden.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically.",
       "needs": {
         "habit": {
           "summary": "A deciduous fruit tree. Grafted rootstock can strongly affect its size.",
@@ -537,20 +533,44 @@
         }
       ],
       "game": {
-        "summary": "Documented here as cultivated apple. In Classic it still follows a short placeholder stage sequence and harvest removes the whole tree. It is not yet plantable in the living garden.",
+        "summary": "Plant it on prepared soil. Delivered water supports its prototype stages; no delivered water means no new progress. Harvest removes the whole plant, including trees and perennial crops.",
         "limits": [
-          "Reference needs are documented; this plant is not yet plantable in the living garden.",
-          "Classic timing and resource use do not measure real needs or years of establishment.",
-          "Light, real seasonal life cycles, pollination and the relationships above are not implemented for this entry."
+          "All twenty plants can be placed on prepared game soil. Their real site, acidity, temperature and seasonal needs are reference information until modeled.",
+          "Stage times, water requests and fixed root geometry are prototype tuning, not real maturity, survival, plant health or years of tree establishment.",
+          "Pollination, nutrient transfer, plant injury and recurring fruit/seed/leaf harvests are not simulated."
         ],
-        "rules": null
+        "rules": {
+          "id": "apple",
+          "growthStages": [
+            "sapling",
+            "tree",
+            "fruiting"
+          ],
+          "growthTime": 6,
+          "harvestable": true,
+          "moistureUse": 8,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-apple"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-apple"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
       },
-      "nextDecision": "Next behavior: establish a persistent Liberty apple tree before adding seasonal flowers, compatible pollen partners and fruit picking. Rootstock is still unchosen; the cultivar alone does not fix tree size, maturity or pollination compatibility."
+      "nextDecision": "Next refinement: establish a persistent Liberty apple tree before adding seasonal flowers, compatible pollen partners and fruit picking. Rootstock is still unchosen; the cultivar alone does not fix tree size, maturity or pollination compatibility."
     },
     "pumpkin": {
       "id": "pumpkin",
       "name": "Pumpkin",
-      "availability": "classic-prototype",
+      "availability": "playable",
       "identity": {
         "scientificName": "Cucurbita pepo",
         "resolution": "species",
@@ -561,7 +581,7 @@
           "rhs-small-sugar"
         ]
       },
-      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. This plant is documented here but is not yet plantable in the living garden.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically.",
       "needs": {
         "habit": {
           "summary": "Small Sugar is a relatively compact pumpkin cultivar, with spreading stems rather than a single upright stem.",
@@ -623,20 +643,44 @@
         }
       ],
       "game": {
-        "summary": "Documented here as pumpkin. In Classic, growth timing and resource use remain placeholders; harvest removes the whole plant. It is not yet plantable in the living garden.",
+        "summary": "Plant it on prepared soil. Delivered water supports its prototype stages; no delivered water means no new progress. Harvest removes the whole plant, including trees and perennial crops.",
         "limits": [
-          "Reference needs are documented; this plant is not yet plantable in the living garden.",
-          "Classic timing and resource use do not measure real needs or years of establishment.",
-          "Light, real seasonal life cycles, pollination and the relationships above are not implemented for this entry."
+          "All twenty plants can be placed on prepared game soil. Their real site, acidity, temperature and seasonal needs are reference information until modeled.",
+          "Stage times, water requests and fixed root geometry are prototype tuning, not real maturity, survival, plant health or years of tree establishment.",
+          "Pollination, nutrient transfer, plant injury and recurring fruit/seed/leaf harvests are not simulated."
         ],
-        "rules": null
+        "rules": {
+          "id": "pumpkin",
+          "growthStages": [
+            "sprout",
+            "vine",
+            "fruiting"
+          ],
+          "growthTime": 4,
+          "harvestable": true,
+          "moistureUse": 6,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-pumpkin"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-pumpkin"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
       },
-      "nextDecision": "Next behavior: represent Small Sugar as a spreading annual with its own establishment, cover and fruit-set pattern. Catalogue size and maturity descriptions cannot be copied directly into grid cells or compressed weeks."
+      "nextDecision": "Next refinement: represent Small Sugar as a spreading annual with its own establishment, cover and fruit-set pattern. Catalogue size and maturity descriptions cannot be copied directly into grid cells or compressed weeks."
     },
     "beans": {
       "id": "beans",
       "name": "Bush common bean",
-      "availability": "classic-prototype",
+      "availability": "playable",
       "identity": {
         "scientificName": "Phaseolus vulgaris",
         "resolution": "species",
@@ -648,7 +692,7 @@
           "johnnys-provider"
         ]
       },
-      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. This plant is documented here but is not yet plantable in the living garden.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically.",
       "needs": {
         "habit": {
           "summary": "Provider is a compact bush common bean, without the pole form’s support requirement.",
@@ -713,20 +757,44 @@
         }
       ],
       "game": {
-        "summary": "Documented here as bush common bean. In Classic, growth timing and resource use remain placeholders; harvest removes the whole plant. It is not yet plantable in the living garden.",
+        "summary": "Plant it on prepared soil. Delivered water supports its prototype stages; no delivered water means no new progress. Harvest removes the whole plant, including trees and perennial crops.",
         "limits": [
-          "Reference needs are documented; this plant is not yet plantable in the living garden.",
-          "Classic timing and resource use do not measure real needs or years of establishment.",
-          "Light, real seasonal life cycles, pollination and the relationships above are not implemented for this entry."
+          "All twenty plants can be placed on prepared game soil. Their real site, acidity, temperature and seasonal needs are reference information until modeled.",
+          "Stage times, water requests and fixed root geometry are prototype tuning, not real maturity, survival, plant health or years of tree establishment.",
+          "Pollination, nutrient transfer, plant injury and recurring fruit/seed/leaf harvests are not simulated."
         ],
-        "rules": null
+        "rules": {
+          "id": "beans",
+          "growthStages": [
+            "sprout",
+            "flower",
+            "pod"
+          ],
+          "growthTime": 2,
+          "harvestable": true,
+          "moistureUse": 4,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "umn-beans"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "umn-beans"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
       },
-      "nextDecision": "Next behavior: give Provider a compact annual growth form and a distinct pod-picking pattern, without a support requirement. It shares a species with the climbing bean; different game IDs are not extra species."
+      "nextDecision": "Next refinement: give Provider a compact annual growth form and a distinct pod-picking pattern, without a support requirement. It shares a species with the climbing bean; different game IDs are not extra species."
     },
     "walnut": {
       "id": "walnut",
       "name": "Black walnut",
-      "availability": "classic-prototype",
+      "availability": "playable",
       "identity": {
         "scientificName": "Juglans nigra",
         "resolution": "species",
@@ -736,7 +804,7 @@
           "nc-black-walnut"
         ]
       },
-      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. This plant is documented here but is not yet plantable in the living garden.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically.",
       "needs": {
         "habit": {
           "summary": "A large deciduous nut tree with a substantial root system.",
@@ -798,20 +866,43 @@
         }
       ],
       "game": {
-        "summary": "Documented here as black walnut. In Classic it follows placeholder growth and resource rules and cannot be harvested. That action setting does not describe its real reproduction or possible uses. It is not yet plantable in the living garden.",
+        "summary": "Plant it on prepared soil. Delivered water supports its prototype stages; no delivered water means no new progress. It stays at its final visual stage and can be kept or removed; this version has no harvest action for it.",
         "limits": [
-          "Reference needs are documented; this plant is not yet plantable in the living garden.",
-          "Classic timing and resource use do not measure real needs or years of establishment.",
-          "Light, real seasonal life cycles, pollination and the relationships above are not implemented for this entry."
+          "All twenty plants can be placed on prepared game soil. Their real site, acidity, temperature and seasonal needs are reference information until modeled.",
+          "Stage times, water requests and fixed root geometry are prototype tuning, not real maturity, survival, plant health or years of tree establishment.",
+          "Pollination, nutrient transfer, plant injury and recurring fruit/seed/leaf harvests are not simulated."
         ],
-        "rules": null
+        "rules": {
+          "id": "walnut",
+          "growthStages": [
+            "sapling",
+            "tree"
+          ],
+          "growthTime": 10,
+          "harvestable": false,
+          "moistureUse": 5,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-black-walnut"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-black-walnut"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
       },
-      "nextDecision": "Next behavior: long-term establishment, a persistent tree and a separately defined crown. Research each neighboring-plant interaction before considering it; do not add a blanket exclusion zone."
+      "nextDecision": "Next refinement: long-term establishment, a persistent tree and a separately defined crown. Research each neighboring-plant interaction before considering it; do not add a blanket exclusion zone."
     },
     "sugarMaple": {
       "id": "sugarMaple",
       "name": "Sugar Maple",
-      "availability": "classic-prototype",
+      "availability": "playable",
       "identity": {
         "scientificName": "Acer saccharum",
         "resolution": "species",
@@ -821,7 +912,7 @@
           "nc-sugar-maple"
         ]
       },
-      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. This plant is documented here but is not yet plantable in the living garden.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically.",
       "needs": {
         "habit": {
           "summary": "A large deciduous tree with a spreading crown.",
@@ -883,20 +974,43 @@
         }
       ],
       "game": {
-        "summary": "Documented here as sugar maple. In Classic it follows placeholder growth and resource rules and cannot be harvested. That action setting does not describe its real reproduction or possible uses. It is not yet plantable in the living garden.",
+        "summary": "Plant it on prepared soil. Delivered water supports its prototype stages; no delivered water means no new progress. It stays at its final visual stage and can be kept or removed; this version has no harvest action for it.",
         "limits": [
-          "Reference needs are documented; this plant is not yet plantable in the living garden.",
-          "Classic timing and resource use do not measure real needs or years of establishment.",
-          "Light, real seasonal life cycles, pollination and the relationships above are not implemented for this entry."
+          "All twenty plants can be placed on prepared game soil. Their real site, acidity, temperature and seasonal needs are reference information until modeled.",
+          "Stage times, water requests and fixed root geometry are prototype tuning, not real maturity, survival, plant health or years of tree establishment.",
+          "Pollination, nutrient transfer, plant injury and recurring fruit/seed/leaf harvests are not simulated."
         ],
-        "rules": null
+        "rules": {
+          "id": "sugarMaple",
+          "growthStages": [
+            "sapling",
+            "tree"
+          ],
+          "growthTime": 12,
+          "harvestable": false,
+          "moistureUse": 4,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-sugar-maple"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-sugar-maple"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
       },
-      "nextDecision": "Next behavior: persistent growth, seasonal leaf cover and its effects on light. A multi-year calendar and tree scale must come before sap harvesting or model-week maturity claims."
+      "nextDecision": "Next refinement: persistent growth, seasonal leaf cover and its effects on light. A multi-year calendar and tree scale must come before sap harvesting or model-week maturity claims."
     },
     "milkweed": {
       "id": "milkweed",
       "name": "Swamp milkweed",
-      "availability": "classic-prototype",
+      "availability": "playable",
       "identity": {
         "scientificName": "Asclepias incarnata",
         "resolution": "species",
@@ -906,7 +1020,7 @@
           "nc-swamp-milkweed"
         ]
       },
-      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically. This plant is documented here but is not yet plantable in the living garden.",
+      "context": "A chosen botanical reference for Trellis. The sources describe real plants in particular settings; cultivar, soil and climate matter. Reference needs do not become game thresholds automatically.",
       "needs": {
         "habit": {
           "summary": "An upright herbaceous plant.",
@@ -968,15 +1082,1154 @@
         }
       ],
       "game": {
-        "summary": "Documented here as swamp milkweed. In Classic it follows placeholder growth and resource rules and cannot be harvested. That action setting does not describe its real reproduction or possible uses. It is not yet plantable in the living garden.",
+        "summary": "Plant it on prepared soil. Delivered water supports its prototype stages; no delivered water means no new progress. It stays at its final visual stage and can be kept or removed; this version has no harvest action for it.",
         "limits": [
-          "Reference needs are documented; this plant is not yet plantable in the living garden.",
-          "Classic timing and resource use do not measure real needs or years of establishment.",
-          "Light, real seasonal life cycles, pollination and the relationships above are not implemented for this entry."
+          "All twenty plants can be placed on prepared game soil. Their real site, acidity, temperature and seasonal needs are reference information until modeled.",
+          "Stage times, water requests and fixed root geometry are prototype tuning, not real maturity, survival, plant health or years of tree establishment.",
+          "Pollination, nutrient transfer, plant injury and recurring fruit/seed/leaf harvests are not simulated."
         ],
-        "rules": null
+        "rules": {
+          "id": "milkweed",
+          "growthStages": [
+            "sprout",
+            "flower"
+          ],
+          "growthTime": 3,
+          "harvestable": false,
+          "moistureUse": 2,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-swamp-milkweed"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-swamp-milkweed"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
       },
-      "nextDecision": "Next behavior: test a moist-edge perennial on an explicit soil site. Establishment, return in later seasons and animal use would be separate additions; existing water and wildflower tiles do not stand in for those systems."
+      "nextDecision": "Next refinement: test a moist-edge perennial on an explicit soil site. Establishment, return in later seasons and animal use would be separate additions; existing water and wildflower tiles do not stand in for those systems."
+    },
+    "tomato": {
+      "id": "tomato",
+      "name": "Tomato",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Solanum lycopersicum",
+        "resolution": "species",
+        "cultivar": "Roma VF",
+        "display": "Tomato (Solanum lycopersicum 'Roma VF')",
+        "sourceIds": [
+          "nc-tomato",
+          "cultivar-roma-vf"
+        ]
+      },
+      "context": "A source-informed botanical reference in a shared, nonfreezing prototype garden. Real site, climate and cultivar needs are documented below; numeric game rates are authored.",
+      "needs": {
+        "habit": {
+          "summary": "A compact determinate paste-tomato reference; support is different from twining.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-tomato",
+            "cultivar-roma-vf"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "Often grown as an annual, although the species can be a tender perennial without frost.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-tomato"
+          ]
+        },
+        "light": {
+          "summary": "Full sun supports growth and fruiting.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-tomato"
+          ]
+        },
+        "water": {
+          "summary": "An even moisture supply in a drained root zone is useful.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-tomato"
+          ]
+        },
+        "soil": {
+          "summary": "Fertile soil with good drainage; saturated soil is not the same as adequate water.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-tomato"
+          ]
+        },
+        "temperature": {
+          "summary": "A warm-season plant with frost-sensitive establishment.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-tomato"
+          ]
+        },
+        "reproduction": {
+          "summary": "Flowers precede fruit. Determinate does not mean every fruit ripens at once.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-tomato"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Its documented ecological relationships are reference information. This version grants no automatic pest-control, pollination, nutrient or companion bonus.",
+          "sourceIds": [
+            "nc-tomato"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Plant a young plant on prepared game soil. Delivered water supports prototype growth; shortages slow progress without injury. Harvest removes the whole plant; repeated picking is not implemented.",
+        "limits": [
+          "Real light, soil acidity, drainage injuries, temperature, seasons and pollination are not active rules for this plant.",
+          "Timing, water requests and single-cell roots are authored game parameters, not measured physiology or real plant age.",
+          "There is no automatic ecological-health, pollinator, pest-control or nutrient bonus."
+        ],
+        "rules": {
+          "id": "tomato",
+          "growthStages": [
+            "sprout",
+            "flower",
+            "fruiting"
+          ],
+          "growthTime": 3,
+          "harvestable": true,
+          "moistureUse": 6,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-tomato",
+            "cultivar-roma-vf"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-tomato"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
+      },
+      "nextDecision": "Next refinement: investigate the documented site and life-cycle needs before adding species-specific thresholds, propagation or recurring harvests."
+    },
+    "carrot": {
+      "id": "carrot",
+      "name": "Carrot",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Daucus carota subsp. sativus",
+        "resolution": "subspecies",
+        "cultivar": "Danvers 126",
+        "display": "Carrot (Daucus carota subsp. sativus 'Danvers 126')",
+        "sourceIds": [
+          "nc-carrot",
+          "cultivar-danvers-126"
+        ]
+      },
+      "context": "A source-informed botanical reference in a shared, nonfreezing prototype garden. Real site, climate and cultivar needs are documented below; numeric game rates are authored.",
+      "needs": {
+        "habit": {
+          "summary": "A leaf rosette above a thick storage taproot.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-carrot",
+            "cultivar-danvers-126"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "Biologically biennial; the root crop is usually harvested in the first growing season.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-carrot"
+          ]
+        },
+        "light": {
+          "summary": "Full sun, with some shade tolerated.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-carrot"
+          ]
+        },
+        "water": {
+          "summary": "Moisture matters while the storage root develops.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-carrot"
+          ]
+        },
+        "soil": {
+          "summary": "Loose, drained soil supports root development; cultivar claims do not erase compaction limits.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-carrot"
+          ]
+        },
+        "temperature": {
+          "summary": "A cool-season crop; regional planting dates differ.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-carrot"
+          ]
+        },
+        "reproduction": {
+          "summary": "Direct sowing avoids disturbing young roots. Flowering and seed production belong to a later reproductive phase.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-carrot"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Its documented ecological relationships are reference information. This version grants no automatic pest-control, pollination, nutrient or companion bonus.",
+          "sourceIds": [
+            "nc-carrot"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Plant a young plant on prepared game soil. Delivered water supports prototype growth; shortages slow progress without injury. Harvest removes the whole plant; repeated picking is not implemented.",
+        "limits": [
+          "Real light, soil acidity, drainage injuries, temperature, seasons and pollination are not active rules for this plant.",
+          "Timing, water requests and single-cell roots are authored game parameters, not measured physiology or real plant age.",
+          "There is no automatic ecological-health, pollinator, pest-control or nutrient bonus."
+        ],
+        "rules": {
+          "id": "carrot",
+          "growthStages": [
+            "sprout",
+            "leafy",
+            "root"
+          ],
+          "growthTime": 2,
+          "harvestable": true,
+          "moistureUse": 4,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-carrot",
+            "cultivar-danvers-126"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-carrot"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
+      },
+      "nextDecision": "Next refinement: investigate the documented site and life-cycle needs before adding species-specific thresholds, propagation or recurring harvests."
+    },
+    "lettuce": {
+      "id": "lettuce",
+      "name": "Lettuce",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Lactuca sativa",
+        "resolution": "species",
+        "cultivar": "Black Seeded Simpson",
+        "display": "Lettuce (Lactuca sativa 'Black Seeded Simpson')",
+        "sourceIds": [
+          "nc-lettuce",
+          "cultivar-black-seeded-simpson"
+        ]
+      },
+      "context": "A source-informed botanical reference in a shared, nonfreezing prototype garden. Real site, climate and cultivar needs are documented below; numeric game rates are authored.",
+      "needs": {
+        "habit": {
+          "summary": "An open loose-leaf rosette, not a heading lettuce.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-lettuce",
+            "cultivar-black-seeded-simpson"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "An annual crop.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-lettuce",
+            "cultivar-black-seeded-simpson"
+          ]
+        },
+        "light": {
+          "summary": "Sun to partial shade; local heat conditions matter.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-lettuce"
+          ]
+        },
+        "water": {
+          "summary": "Shallow roots make a steady moisture supply useful.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-lettuce"
+          ]
+        },
+        "soil": {
+          "summary": "Organically rich, drained soil.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-lettuce"
+          ]
+        },
+        "temperature": {
+          "summary": "Cool-season growth; heat and dryness can promote bolting.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-lettuce"
+          ]
+        },
+        "reproduction": {
+          "summary": "Leaves are harvested before the plant bolts to flower and seed. Leaf picking differs from removing the plant.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-lettuce"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Its documented ecological relationships are reference information. This version grants no automatic pest-control, pollination, nutrient or companion bonus.",
+          "sourceIds": [
+            "nc-lettuce"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Plant a young plant on prepared game soil. Delivered water supports prototype growth; shortages slow progress without injury. Harvest removes the whole plant; repeated picking is not implemented.",
+        "limits": [
+          "Real light, soil acidity, drainage injuries, temperature, seasons and pollination are not active rules for this plant.",
+          "Timing, water requests and single-cell roots are authored game parameters, not measured physiology or real plant age.",
+          "There is no automatic ecological-health, pollinator, pest-control or nutrient bonus."
+        ],
+        "rules": {
+          "id": "lettuce",
+          "growthStages": [
+            "sprout",
+            "rosette",
+            "mature"
+          ],
+          "growthTime": 2,
+          "harvestable": true,
+          "moistureUse": 4,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-lettuce",
+            "cultivar-black-seeded-simpson"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-lettuce"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
+      },
+      "nextDecision": "Next refinement: investigate the documented site and life-cycle needs before adding species-specific thresholds, propagation or recurring harvests."
+    },
+    "radish": {
+      "id": "radish",
+      "name": "Radish",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Raphanus sativus",
+        "resolution": "species",
+        "cultivar": "Cherry Belle",
+        "display": "Radish (Raphanus sativus 'Cherry Belle')",
+        "sourceIds": [
+          "nc-radish",
+          "cultivar-cherry-belle"
+        ]
+      },
+      "context": "A source-informed botanical reference in a shared, nonfreezing prototype garden. Real site, climate and cultivar needs are documented below; numeric game rates are authored. NC State uses Raphanus raphanistrum subsp. sativus; Trellis retains the horticultural synonym Raphanus sativus for this one entry.",
+      "needs": {
+        "habit": {
+          "summary": "A small red globe-root crop; not a large daikon or forage radish.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-radish",
+            "cultivar-cherry-belle"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "This supplier describes the crop as annual.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-radish",
+            "cultivar-cherry-belle"
+          ]
+        },
+        "light": {
+          "summary": "Sun, with some partial shade tolerated.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-radish"
+          ]
+        },
+        "water": {
+          "summary": "A consistent moisture supply supports root quality.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-radish"
+          ]
+        },
+        "soil": {
+          "summary": "Loose soil with good drainage.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-radish"
+          ]
+        },
+        "temperature": {
+          "summary": "A cool-season reference; hot, dry conditions can affect quality and bolting.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-radish"
+          ]
+        },
+        "reproduction": {
+          "summary": "Pulling the storage organ removes the plant; leaving it to flower and seed is a different choice.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-radish"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Its documented ecological relationships are reference information. This version grants no automatic pest-control, pollination, nutrient or companion bonus.",
+          "sourceIds": [
+            "nc-radish"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Plant a young plant on prepared game soil. Delivered water supports prototype growth; shortages slow progress without injury. Harvest removes the whole plant; repeated picking is not implemented.",
+        "limits": [
+          "Real light, soil acidity, drainage injuries, temperature, seasons and pollination are not active rules for this plant.",
+          "Timing, water requests and single-cell roots are authored game parameters, not measured physiology or real plant age.",
+          "There is no automatic ecological-health, pollinator, pest-control or nutrient bonus."
+        ],
+        "rules": {
+          "id": "radish",
+          "growthStages": [
+            "sprout",
+            "leafy",
+            "root"
+          ],
+          "growthTime": 2,
+          "harvestable": true,
+          "moistureUse": 3,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-radish",
+            "cultivar-cherry-belle"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-radish"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
+      },
+      "nextDecision": "Next refinement: investigate the documented site and life-cycle needs before adding species-specific thresholds, propagation or recurring harvests."
+    },
+    "pea": {
+      "id": "pea",
+      "name": "Snap pea",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Pisum sativum",
+        "resolution": "species",
+        "cultivar": "Sugar Ann",
+        "display": "Snap pea (Pisum sativum 'Sugar Ann')",
+        "sourceIds": [
+          "nc-pea",
+          "cultivar-sugar-ann"
+        ]
+      },
+      "context": "A source-informed botanical reference in a shared, nonfreezing prototype garden. Real site, climate and cultivar needs are documented below; numeric game rates are authored. NC State uses Lathyrus oleraceus; the cultivar maintainer uses Pisum sativum. These names refer to this same game entry, not two plant kinds.",
+      "needs": {
+        "habit": {
+          "summary": "Compact dwarf snap-pea vines, rather than a tall pole-bean analogue.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-pea",
+            "cultivar-sugar-ann"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "An annual crop.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-pea",
+            "cultivar-sugar-ann"
+          ]
+        },
+        "light": {
+          "summary": "Full sun supports flowers and pods.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-pea"
+          ]
+        },
+        "water": {
+          "summary": "Moist soil with good drainage; cold saturated ground can hinder establishment.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-pea"
+          ]
+        },
+        "soil": {
+          "summary": "A drained root zone; soil acidity and fertility are real considerations.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-pea"
+          ]
+        },
+        "temperature": {
+          "summary": "A cool-season crop.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-pea"
+          ]
+        },
+        "reproduction": {
+          "summary": "Pods can be picked young. Snap peas differ from snow peas, shelling peas and ornamental sweet peas.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-pea"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Its documented ecological relationships are reference information. This version grants no automatic pest-control, pollination, nutrient or companion bonus.",
+          "sourceIds": [
+            "nc-pea"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Plant a young plant on prepared game soil. Delivered water supports prototype growth; shortages slow progress without injury. Harvest removes the whole plant; repeated picking is not implemented.",
+        "limits": [
+          "Real light, soil acidity, drainage injuries, temperature, seasons and pollination are not active rules for this plant.",
+          "Timing, water requests and single-cell roots are authored game parameters, not measured physiology or real plant age.",
+          "There is no automatic ecological-health, pollinator, pest-control or nutrient bonus."
+        ],
+        "rules": {
+          "id": "pea",
+          "growthStages": [
+            "sprout",
+            "flower",
+            "pod"
+          ],
+          "growthTime": 2,
+          "harvestable": true,
+          "moistureUse": 4,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-pea",
+            "cultivar-sugar-ann"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-pea"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
+      },
+      "nextDecision": "Next refinement: investigate the documented site and life-cycle needs before adding species-specific thresholds, propagation or recurring harvests."
+    },
+    "sunflower": {
+      "id": "sunflower",
+      "name": "Sunflower",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Helianthus annuus",
+        "resolution": "species",
+        "cultivar": "Lemon Queen",
+        "display": "Sunflower (Helianthus annuus 'Lemon Queen')",
+        "sourceIds": [
+          "nc-sunflower",
+          "cultivar-annual-lemon-queen"
+        ]
+      },
+      "context": "A source-informed botanical reference in a shared, nonfreezing prototype garden. Real site, climate and cultivar needs are documented below; numeric game rates are authored.",
+      "needs": {
+        "habit": {
+          "summary": "A branching annual sunflower with pale yellow heads and dark centers.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sunflower",
+            "cultivar-annual-lemon-queen"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "The selected Lemon Queen is the annual seed line, not a perennial same-name sunflower.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sunflower",
+            "cultivar-annual-lemon-queen"
+          ]
+        },
+        "light": {
+          "summary": "Full sun.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sunflower"
+          ]
+        },
+        "water": {
+          "summary": "Moisture supports establishment; tolerance of dry sites does not mean zero water need.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sunflower"
+          ]
+        },
+        "soil": {
+          "summary": "Drained soil suits the reference.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sunflower"
+          ]
+        },
+        "temperature": {
+          "summary": "Warm-season growth; frost-sensitive establishment.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sunflower"
+          ]
+        },
+        "reproduction": {
+          "summary": "Flower heads and later seed heads are different resources. The game stops at a flowering marker.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-sunflower"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Its documented ecological relationships are reference information. This version grants no automatic pest-control, pollination, nutrient or companion bonus.",
+          "sourceIds": [
+            "nc-sunflower"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Plant a young plant on prepared game soil. Delivered water supports prototype growth; shortages slow progress without injury. The final flowering marker remains; you can keep or remove the plant. Harvesting this entry is not implemented.",
+        "limits": [
+          "Real light, soil acidity, drainage injuries, temperature, seasons and pollination are not active rules for this plant.",
+          "Timing, water requests and single-cell roots are authored game parameters, not measured physiology or real plant age.",
+          "There is no automatic ecological-health, pollinator, pest-control or nutrient bonus."
+        ],
+        "rules": {
+          "id": "sunflower",
+          "growthStages": [
+            "sprout",
+            "bud",
+            "flower"
+          ],
+          "growthTime": 3,
+          "harvestable": false,
+          "moistureUse": 5,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-sunflower",
+            "cultivar-annual-lemon-queen"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-sunflower"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
+      },
+      "nextDecision": "Next refinement: investigate the documented site and life-cycle needs before adding species-specific thresholds, propagation or recurring harvests."
+    },
+    "marigold": {
+      "id": "marigold",
+      "name": "French marigold",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Tagetes patula",
+        "resolution": "species",
+        "cultivar": null,
+        "display": "French marigold (Tagetes patula; no cultivar selected)",
+        "sourceIds": [
+          "nc-marigold"
+        ]
+      },
+      "context": "A source-informed botanical reference in a shared, nonfreezing prototype garden. Real site, climate and cultivar needs are documented below; numeric game rates are authored.",
+      "needs": {
+        "habit": {
+          "summary": "A compact bushy flowering plant; flower forms vary between cultivars.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-marigold"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "An annual.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-marigold"
+          ]
+        },
+        "light": {
+          "summary": "Prefers full sun; some shade is tolerated.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-marigold"
+          ]
+        },
+        "water": {
+          "summary": "Even moisture is useful; tolerance after establishment is not immunity to shortage.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-marigold"
+          ]
+        },
+        "soil": {
+          "summary": "Average soil with good drainage.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-marigold"
+          ]
+        },
+        "temperature": {
+          "summary": "Frost ends growth in the cited horticultural setting.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-marigold"
+          ]
+        },
+        "reproduction": {
+          "summary": "Grows from seed and produces seasonal flower heads. Deadheading differs from whole-plant removal.",
+          "status": "source-informed",
+          "sourceIds": [
+            "rhs-french-marigold"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Plant and pest identity, cultivar and growing conditions matter. French marigold grants no generic pest-repellent bonus in this garden.",
+          "sourceIds": [
+            "nc-marigold"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Plant a young plant on prepared game soil. Delivered water supports prototype growth; shortages slow progress without injury. The final flowering marker remains; you can keep or remove the plant. Harvesting this entry is not implemented.",
+        "limits": [
+          "Real light, soil acidity, drainage injuries, temperature, seasons and pollination are not active rules for this plant.",
+          "Timing, water requests and single-cell roots are authored game parameters, not measured physiology or real plant age.",
+          "There is no automatic ecological-health, pollinator, pest-control or nutrient bonus."
+        ],
+        "rules": {
+          "id": "marigold",
+          "growthStages": [
+            "sprout",
+            "bud",
+            "flower"
+          ],
+          "growthTime": 2,
+          "harvestable": false,
+          "moistureUse": 3,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-marigold"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-marigold"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
+      },
+      "nextDecision": "Next refinement: investigate the documented site and life-cycle needs before adding species-specific thresholds, propagation or recurring harvests."
+    },
+    "redClover": {
+      "id": "redClover",
+      "name": "Red clover",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Trifolium pratense",
+        "resolution": "species",
+        "cultivar": null,
+        "display": "Red clover (Trifolium pratense; no cultivar selected)",
+        "sourceIds": [
+          "nc-redClover"
+        ]
+      },
+      "context": "A source-informed botanical reference in a shared, nonfreezing prototype garden. Real site, climate and cultivar needs are documented below; numeric game rates are authored.",
+      "needs": {
+        "habit": {
+          "summary": "A crown-forming clover with pink-purple flower heads, distinct from white or crimson clover.",
+          "status": "source-informed",
+          "sourceIds": [
+            "maine-red-clover"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "Generally a short-lived perennial, sometimes managed as a biennial.",
+          "status": "source-informed",
+          "sourceIds": [
+            "maine-red-clover"
+          ]
+        },
+        "light": {
+          "summary": "Sun suits its growing reference.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-redClover"
+          ]
+        },
+        "water": {
+          "summary": "Water supply and drainage matter; forage descriptions do not establish pond habitat.",
+          "status": "source-informed",
+          "sourceIds": [
+            "maine-red-clover"
+          ]
+        },
+        "soil": {
+          "summary": "Its real soil relationships depend on conditions and suitable microbes.",
+          "status": "source-informed",
+          "sourceIds": [
+            "maine-red-clover"
+          ]
+        },
+        "temperature": {
+          "summary": "Cool-season growth and persistence vary with climate and management.",
+          "status": "source-informed",
+          "sourceIds": [
+            "maine-red-clover"
+          ]
+        },
+        "reproduction": {
+          "summary": "Seed establishment, flowering, seed production and cutting are distinct processes.",
+          "status": "source-informed",
+          "sourceIds": [
+            "maine-red-clover"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Nitrogen fixation involves suitable rhizobia and growing conditions. This prototype gives no instant soil nitrogen, neighboring nutrient gift or free water-saving cover.",
+          "sourceIds": [
+            "maine-red-clover"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Plant a young plant on prepared game soil. Delivered water supports prototype growth; shortages slow progress without injury. The final flowering marker remains; you can keep or remove the plant. Harvesting this entry is not implemented.",
+        "limits": [
+          "Real light, soil acidity, drainage injuries, temperature, seasons and pollination are not active rules for this plant.",
+          "Timing, water requests and single-cell roots are authored game parameters, not measured physiology or real plant age.",
+          "There is no automatic ecological-health, pollinator, pest-control or nutrient bonus."
+        ],
+        "rules": {
+          "id": "redClover",
+          "growthStages": [
+            "sprout",
+            "leafy",
+            "flower"
+          ],
+          "growthTime": 3,
+          "harvestable": false,
+          "moistureUse": 3,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "maine-red-clover"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "maine-red-clover"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
+      },
+      "nextDecision": "Next refinement: investigate the documented site and life-cycle needs before adding species-specific thresholds, propagation or recurring harvests."
+    },
+    "yarrow": {
+      "id": "yarrow",
+      "name": "Yarrow",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Achillea millefolium",
+        "resolution": "species",
+        "cultivar": null,
+        "display": "Yarrow (Achillea millefolium; no cultivar selected)",
+        "sourceIds": [
+          "nc-yarrow",
+          "fna-yarrow"
+        ]
+      },
+      "context": "A source-informed botanical reference in a shared, nonfreezing prototype garden. Real site, climate and cultivar needs are documented below; numeric game rates are authored. Achillea millefolium is a broad complex here; provenance and cytotype are unresolved. No local-native or medicinal claim is implied.",
+      "needs": {
+        "habit": {
+          "summary": "A fine-leaved perennial with flat-topped flower clusters.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-yarrow"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "A rhizomatous herbaceous perennial; source population remains unselected.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-yarrow"
+          ]
+        },
+        "light": {
+          "summary": "Full sun.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-yarrow"
+          ]
+        },
+        "water": {
+          "summary": "Established plants tolerate dry sites; prolonged wetness can cause root problems.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-yarrow"
+          ]
+        },
+        "soil": {
+          "summary": "Drained soil; dry-site tolerance is not universal immunity to shortage.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-yarrow"
+          ]
+        },
+        "temperature": {
+          "summary": "Seasonal flowering in temperate settings; there is no universal bloom calendar.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-yarrow"
+          ]
+        },
+        "reproduction": {
+          "summary": "Seed, division and rhizome spread are different ways plants establish or spread.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-yarrow"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Its documented ecological relationships are reference information. This version grants no automatic pest-control, pollination, nutrient or companion bonus.",
+          "sourceIds": [
+            "nc-yarrow"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Plant a young plant on prepared game soil. Delivered water supports prototype growth; shortages slow progress without injury. The final flowering marker remains; you can keep or remove the plant. Harvesting this entry is not implemented.",
+        "limits": [
+          "Real light, soil acidity, drainage injuries, temperature, seasons and pollination are not active rules for this plant.",
+          "Timing, water requests and single-cell roots are authored game parameters, not measured physiology or real plant age.",
+          "There is no automatic ecological-health, pollinator, pest-control or nutrient bonus."
+        ],
+        "rules": {
+          "id": "yarrow",
+          "growthStages": [
+            "sprout",
+            "leafy",
+            "flower"
+          ],
+          "growthTime": 3,
+          "harvestable": false,
+          "moistureUse": 2,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "nc-yarrow"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "nc-yarrow"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
+      },
+      "nextDecision": "Next refinement: investigate the documented site and life-cycle needs before adding species-specific thresholds, propagation or recurring harvests."
+    },
+    "blueberry": {
+      "id": "blueberry",
+      "name": "Highbush blueberry",
+      "availability": "playable",
+      "identity": {
+        "scientificName": "Vaccinium corymbosum",
+        "resolution": "species",
+        "cultivar": "Bluecrop",
+        "display": "Highbush blueberry (Vaccinium corymbosum 'Bluecrop')",
+        "sourceIds": [
+          "nc-blueberry",
+          "cultivar-bluecrop"
+        ]
+      },
+      "context": "A source-informed botanical reference in a shared, nonfreezing prototype garden. Real site, climate and cultivar needs are documented below; numeric game rates are authored.",
+      "needs": {
+        "habit": {
+          "summary": "A deciduous woody shrub.",
+          "status": "source-informed",
+          "sourceIds": [
+            "nc-blueberry",
+            "cultivar-bluecrop"
+          ]
+        },
+        "lifeCycle": {
+          "summary": "A perennial shrub; real establishment and fruiting develop over multiple years.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-home-blueberries"
+          ]
+        },
+        "light": {
+          "summary": "Sun supports fruit production.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-home-blueberries"
+          ]
+        },
+        "water": {
+          "summary": "Moist but unsaturated soil; both roots and drainage matter.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-home-blueberries"
+          ]
+        },
+        "soil": {
+          "summary": "Acidic soil is a real need; ordinary game soil does not establish that need is met.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-home-blueberries"
+          ]
+        },
+        "temperature": {
+          "summary": "Seasonal development and winter conditions depend on cultivar and site.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-home-blueberries"
+          ]
+        },
+        "reproduction": {
+          "summary": "Named-cultivar propagation, flower pollination and compatible overlapping bloom are distinct from a ripe-berry sprite.",
+          "status": "source-informed",
+          "sourceIds": [
+            "umn-home-blueberries"
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "kind": "horticulture",
+          "summary": "Compatible flowering and pollination need their own rules. Another Bluecrop clone is not automatically a distinct pollen donor; no animal visits or soil-acidity effects are simulated.",
+          "sourceIds": [
+            "umn-home-blueberries"
+          ]
+        }
+      ],
+      "game": {
+        "summary": "Plant a young plant on prepared game soil. Delivered water supports prototype growth; shortages slow progress without injury. Harvest removes the whole plant; repeated picking is not implemented.",
+        "limits": [
+          "Real light, soil acidity, drainage injuries, temperature, seasons and pollination are not active rules for this plant.",
+          "Timing, water requests and single-cell roots are authored game parameters, not measured physiology or real plant age.",
+          "There is no automatic ecological-health, pollinator, pest-control or nutrient bonus."
+        ],
+        "rules": {
+          "id": "blueberry",
+          "growthStages": [
+            "sapling",
+            "flower",
+            "fruiting"
+          ],
+          "growthTime": 5,
+          "harvestable": true,
+          "moistureUse": 5,
+          "fertilityUse": 0,
+          "sourceIds": [
+            "umn-home-blueberries",
+            "cultivar-bluecrop"
+          ],
+          "evidenceStatus": "prototype-placeholder",
+          "moistureResponse": {
+            "pauseAtOrBelow": 0,
+            "evidenceStatus": "source-informed-simplification",
+            "sourceIds": [
+              "umn-home-blueberries"
+            ],
+            "explanation": "Growing plants rely on water. Trellis uses delivered water to support authored growth progress.",
+            "modelNote": "Water requests, stage timing and linear supplied-water progress are experimental game tuning, not measured needs, plant age or calibrated physiology."
+          }
+        }
+      },
+      "nextDecision": "Next refinement: investigate the documented site and life-cycle needs before adding species-specific thresholds, propagation or recurring harvests."
     }
   }
 }

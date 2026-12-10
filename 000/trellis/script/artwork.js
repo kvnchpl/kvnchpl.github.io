@@ -69,7 +69,7 @@ export function validateArtwork(artwork, rules) {
         rendering &&
           rendering.mode === "layered" &&
           Object.keys(rendering).every((key) =>
-            ["mode", "scales"].includes(key),
+            ["mode", "scales", "growthFrames"].includes(key),
           ),
         "plant rendering mode",
       );
@@ -79,6 +79,11 @@ export function validateArtwork(artwork, rules) {
           !Array.isArray(rendering.scales),
         "plant scales",
       );
+      if (rendering.growthFrames !== undefined) {
+        check(rendering.growthFrames && typeof rendering.growthFrames === "object" && !Array.isArray(rendering.growthFrames), "growth frames");
+        for (const [species, frames] of Object.entries(rendering.growthFrames))
+          check(Object.hasOwn(profile.plants, species) && Array.isArray(frames) && frames.length >= 5 && new Set(frames).size === frames.length && frames.every(safeURL), "growth frame sequence");
+      }
       for (const [species, stages] of Object.entries(rendering.scales)) {
         check(
           Object.hasOwn(profile.plants, species) &&
@@ -124,6 +129,7 @@ export function artworkPaths(profile) {
       ...(profile.player ? [profile.player] : []),
       ...Object.values(profile.playerDirections ?? {}),
       ...Object.values(profile.tiles).flat(),
+      ...Object.values(profile.plantRendering?.growthFrames ?? {}).flat(),
       ...Object.values(profile.plants).flatMap((stages) =>
         Object.values(stages).flat(),
       ),

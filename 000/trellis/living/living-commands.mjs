@@ -68,10 +68,18 @@ export function parseGardenCommand(raw) {
 export function matchingPatches(state, query, labels) {
   const aliases = {
     strawberries: "strawberry",
+    peas: "pea",
+    blueberries: "blueberry",
+    clover: "redClover",
+    tomatoes: "tomato",
+    carrots: "carrot",
+    radishes: "radish",
+    sunflowers: "sunflower",
+    maple: "sugarMaple",
     strawberry: "strawberry",
-    beans: "poleBean",
-    bean: "poleBean",
-    "common bean": "poleBean",
+    beans: ["poleBean", "beans"],
+    bean: ["poleBean", "beans"],
+    "common bean": ["poleBean", "beans"],
     "climbing common bean": "poleBean",
     corn: "corn",
     squash: "winterSquash",
@@ -93,23 +101,31 @@ export function matchingPatches(state, query, labels) {
       ([key, t]) =>
         state.revealed[key] &&
         (id
-          ? (t.plantType ?? t.tile) === id
-          : clean(labels(t.plantType ?? t.tile)) === name),
+          ? [].concat(id).includes(t.plantType ?? t.tile)
+          : clean(labels(t.plantType ?? t.tile)) === name || (t.plantType ?? t.tile).toLowerCase() === name),
     )
     .map(([key]) => key);
 }
 export function matchingSpecies(name, species, label) {
   const aliases = {
     strawberries: "strawberry",
-    bean: "poleBean",
-    beans: "poleBean",
-    "common bean": "poleBean",
+    peas: "pea",
+    blueberries: "blueberry",
+    clover: "redClover",
+    tomatoes: "tomato",
+    carrots: "carrot",
+    radishes: "radish",
+    sunflowers: "sunflower",
+    maple: "sugarMaple",
+    bean: ["poleBean", "beans"],
+    beans: ["poleBean", "beans"],
+    "common bean": ["poleBean", "beans"],
     squash: "winterSquash",
     "winter squash": "winterSquash",
   };
   return Object.keys(species).filter(
     (id) =>
-      id === (aliases[clean(name)] ?? name) ||
+      [].concat(aliases[clean(name)] ?? name).includes(id) ||
       clean(label(id)) === clean(name) ||
       id.toLowerCase() === clean(name),
   );

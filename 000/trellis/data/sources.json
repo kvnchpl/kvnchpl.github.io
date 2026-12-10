@@ -128,5 +128,110 @@
     "title": "Growing apples in the home garden",
     "attribution": "University of Minnesota Extension; Minnesota home-garden guidance",
     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-apples"
+  },
+  "maine-red-clover": {
+    "title": "Red Clover, Bulletin #2259",
+    "attribution": "Jaime Garzon, University of Maine Cooperative Extension",
+    "url": "https://extension.umaine.edu/publications/2259e/"
+  },
+  "umn-home-blueberries": {
+    "title": "Growing blueberries in the home garden",
+    "attribution": "Emily S. Tepe, Emily E. Hoover, James Luby, Annie Klodd and Marissa Schuh, University of Minnesota Extension; reviewed2026",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-blueberries-in-the-home-garden"
+  },
+  "nc-tomato": {
+    "title": "Solanum lycopersicum",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/"
+  },
+  "cultivar-roma-vf": {
+    "title": "Roma VF tomato",
+    "attribution": "Burpee Seeds & Plants; cultivar description",
+    "url": "https://www.burpee.com/products/tomato-roma-vf-prod001008"
+  },
+  "nc-carrot": {
+    "title": "Daucus carota subsp. sativus",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/"
+  },
+  "cultivar-danvers-126": {
+    "title": "Danvers #126 carrot",
+    "attribution": "William Dam Seeds; cultivar description",
+    "url": "https://www.damseeds.com/products/danvers-126"
+  },
+  "nc-lettuce": {
+    "title": "Lactuca sativa",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/lactuca-sativa/"
+  },
+  "cultivar-black-seeded-simpson": {
+    "title": "Black Seeded Simpson lettuce",
+    "attribution": "Johnny’s Selected Seeds; cultivar description",
+    "url": "https://www.johnnyseeds.com/vegetables/lettuce/leaf-lettuce/black-seeded-simpson-lettuce-seed-425N.11.html"
+  },
+  "nc-radish": {
+    "title": "Raphanus sativus",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/"
+  },
+  "cultivar-cherry-belle": {
+    "title": "Cherry Belle radish",
+    "attribution": "Holmes Seed Company; cultivar description",
+    "url": "https://www.holmesseed.com/cherry-belle/"
+  },
+  "nc-pea": {
+    "title": "Pisum sativum",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/"
+  },
+  "cultivar-sugar-ann": {
+    "title": "Sugar Ann snap pea",
+    "attribution": "Johnny’s Selected Seeds; cultivar description",
+    "url": "https://www.johnnyseeds.com/vegetables/peas/snap-peas/sugar-ann-pea-seed-559.38.html"
+  },
+  "nc-sunflower": {
+    "title": "Helianthus annuus",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/helianthus-annuus/"
+  },
+  "cultivar-annual-lemon-queen": {
+    "title": "Lemon Queen annual sunflower",
+    "attribution": "Pinetree Garden Seeds; annual seed-line description",
+    "url": "https://www.superseeds.com/products/sunflower-lemon-queen"
+  },
+  "nc-marigold": {
+    "title": "Tagetes patula",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/tagetes-patula/"
+  },
+  "nc-redClover": {
+    "title": "Trifolium pratense",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/trifolium-pratense/"
+  },
+  "nc-yarrow": {
+    "title": "Achillea millefolium",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/achillea-millefolium/"
+  },
+  "nc-blueberry": {
+    "title": "Vaccinium corymbosum",
+    "attribution": "NC State Extension Gardener Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/plants/vaccinium-corymbosum/"
+  },
+  "cultivar-bluecrop": {
+    "title": "Bluecrop highbush blueberry; PI 554885",
+    "attribution": "USDA ARS National Plant Germplasm System, GRIN-Global",
+    "url": "https://npgsweb.ars-grin.gov/gringlobal/accessiondetail?id=1449857"
+  },
+  "rhs-french-marigold": {
+    "title": "Tagetes patula",
+    "attribution": "Royal Horticultural Society; UK horticultural reference",
+    "url": "https://www.rhs.org.uk/plants/105531/tagetes-patula/details"
+  },
+  "fna-yarrow": {
+    "title": "Achillea millefolium",
+    "attribution": "Debra K. Trock, Flora of North America, volume19, page493",
+    "url": "https://floranorthamerica.org/Achillea_millefolium"
   }
 }
