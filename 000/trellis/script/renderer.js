@@ -7,6 +7,7 @@ export function createRenderer(
   { rules, presentation: display, artwork },
   getState,
   profileId,
+  { internalTileSize = null } = {},
 ) {
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
@@ -217,11 +218,15 @@ export function createRenderer(
     );
     const dpr = window.devicePixelRatio || 1;
     const size = tileSize * display.viewport.tiles;
-    canvas.width = size * dpr;
-    canvas.height = size * dpr;
+    const displaySize = Math.floor(size * dpr);
+    const backingSize = internalTileSize
+      ? Math.min(displaySize, internalTileSize * display.viewport.tiles)
+      : displaySize;
+    if (canvas.width !== backingSize) canvas.width = backingSize;
+    if (canvas.height !== backingSize) canvas.height = backingSize;
     canvas.style.width = `${size}px`;
     canvas.style.height = `${size}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(backingSize / size, 0, 0, backingSize / size, 0, 0);
     ctx.imageSmoothingEnabled = false;
   }
   function render() {
@@ -236,7 +241,7 @@ export function createRenderer(
       y < rules.mapHeight &&
       state.revealed[`${x},${y}`] &&
       state.map[`${x},${y}`];
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, tileSize * count, tileSize * count);
     for (let sy = 0; sy < count; sy++)
       for (let sx = 0; sx < count; sx++) {
         const x = startX + sx,
@@ -281,7 +286,7 @@ export function createRenderer(
     }
     // Selection reveals available support, not an animated vine or resource bonus.
     ctx.strokeStyle = "#c5e775";
-    ctx.lineWidth = 2;
+    ctx.lineWidth = Math.max(2, internalTileSize ? tileSize / internalTileSize : 2);
     for (const relation of supportRelations(
       state,
       rules,
@@ -323,7 +328,7 @@ export function createRenderer(
     }
     if (layered) {
       ctx.strokeStyle = "#102c26";
-      ctx.lineWidth = 4;
+      ctx.lineWidth = Math.max(4, internalTileSize ? 2 * tileSize / internalTileSize : 4);
       ctx.strokeRect(
         (state.selector.x - startX) * tileSize + 1,
         (state.selector.y - startY) * tileSize + 1,
@@ -332,7 +337,7 @@ export function createRenderer(
       );
     }
     ctx.strokeStyle = display.selectorColor;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = Math.max(2, internalTileSize ? tileSize / internalTileSize : 2);
     ctx.strokeRect(
       (state.selector.x - startX) * tileSize + 1,
       (state.selector.y - startY) * tileSize + 1,

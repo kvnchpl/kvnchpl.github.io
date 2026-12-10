@@ -248,7 +248,7 @@ export function createUI(
       value = `${value}%`;
     return value ?? "–";
   }
-  function update(action = null) {
+  function update(action = null, { details: showDetails = true } = {}) {
     hideIdentification();
     const state = getState(),
       tile = state.map[`${state.selector.x},${state.selector.y}`];
@@ -263,6 +263,7 @@ export function createUI(
       image?.src;
     $("tile-image").style.display = preview ? "block" : "none";
     if (preview) $("tile-image").src = preview;
+    if (!showDetails) return;
     const details = $("tile-details");
     details.replaceChildren();
     for (const key of display.tiles.detailsOrder) {

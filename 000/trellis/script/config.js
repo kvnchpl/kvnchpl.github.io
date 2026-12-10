@@ -112,7 +112,7 @@ export function validateDefinitions({
   sources,
   strings,
   artwork,
-}) {
+}, { includeArtwork = true } = {}) {
   const check = (valid, message) => {
     if (!valid) throw new Error(`Invalid definitions: ${message}`);
   };
@@ -400,7 +400,7 @@ export function validateDefinitions({
     );
   check(strings.actions && Object.keys(species).length > 0, "labels");
   const rules = { ...world, species, relationships, actions };
-  validateArtwork(artwork, rules);
+  if (includeArtwork) validateArtwork(artwork, rules);
   return { rules, presentation, sources, strings, artwork };
 }
 export async function loadDefinitions(
@@ -409,15 +409,15 @@ export async function loadDefinitions(
     if (!response.ok) throw new Error(`Could not load ${path}`);
     return response.json();
   },
+  { includeArtwork = true } = {},
 ) {
   const manifest = await fetchJSON("config.json");
   if (manifest.schemaVersion !== 1)
     throw new Error("Unsupported configuration version");
   const entries = await Promise.all(
-    Object.entries(manifest.definitions).map(async ([name, path]) => [
-      name,
-      await fetchJSON(path),
-    ]),
+    Object.entries(manifest.definitions)
+      .filter(([name]) => includeArtwork || name !== "artwork")
+      .map(async ([name, path]) => [name, await fetchJSON(path)]),
   );
-  return validateDefinitions(Object.fromEntries(entries));
+  return validateDefinitions(Object.fromEntries(entries), { includeArtwork });
 }

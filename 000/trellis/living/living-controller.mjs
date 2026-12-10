@@ -6,6 +6,7 @@ import {
   landscapeComposition,
   landscapeRemoval,
 } from "../script/terrain.js";
+import { validateArtwork } from "../script/artwork.js";
 import { loadDefinitions } from "../script/config.js";
 import { createRenderer } from "../script/renderer.js";
 import { createUI } from "../script/ui.js";
@@ -31,7 +32,15 @@ import {
 const $ = (id) => document.getElementById(id),
   fmt = (n) => Number(n.toFixed(2)).toString();
 async function start() {
-  const defs = await loadDefinitions(),
+  const fetchJSON = async path => {
+    const response = await fetch(path);
+    if (!response.ok) throw Error(`Could not load ${path}`);
+    return response.json();
+  };
+  const [defs, livingArtwork] = await Promise.all([
+    loadDefinitions(undefined, { includeArtwork: false }),
+    fetchJSON(new URL("./living-artwork.json", import.meta.url)),
+  ]),
     authored = defs.rules,
     query = new URLSearchParams(location.search);
   const study = query.get("landscape") === "study";
@@ -64,19 +73,16 @@ async function start() {
     poleBean: "Climbing common bean",
   };
   defs.presentation.plants.yields.winterSquash = "Winter squash";
-  const artworkResponse = await fetch(new URL("./living-artwork.json", import.meta.url));
-  if (!artworkResponse.ok) throw Error("Living artwork could not load");
-  defs.artwork = {
+  defs.artwork = validateArtwork({
+    version: 1,
     defaultProfile: "living",
-    profiles: { living: await artworkResponse.json() },
+    profiles: { living: livingArtwork },
     speciesAliases: {},
-  };
-  const learningResponse = await fetch(new URL("./living-learning.json", import.meta.url));
-  if (!learningResponse.ok) throw Error("Field notes could not load");
-  const learningCatalog = await learningResponse.json();
-  defs.sources = { ...defs.sources, ...learningCatalog.sources };
+  }, defs.rules);
+  let learningCatalog = { notes: [], sources: {} }, learningLoad = null;
   const viewState = () => adventure?.viewState() ?? sim.state;
-  const base = createRenderer(defs, viewState);
+  const internalTileSize = query.get("pixels") === "display" ? null : query.get("pixels") === "32" ? 32 : 64;
+  const base = createRenderer(defs, viewState, undefined, { internalTileSize });
   await base.load();
   const renderer = {
     ...base,
@@ -94,7 +100,7 @@ async function start() {
           sy = (y - s.player.y + 2) * size;
         if (f.cover > 0) {
           ctx.strokeStyle = `rgba(182,223,138,${0.25 + 0.75 * f.cover})`;
-          ctx.lineWidth = 2;
+          ctx.lineWidth = Math.max(2, internalTileSize ? size / internalTileSize : 2);
           ctx.strokeRect(sx + 4, sy + 4, size - 8, size - 8);
         }
         if (f.requests.length > 1) {
@@ -212,12 +218,37 @@ async function start() {
       "Community account · agricultural and spiritual relationships",
     "trellis-reflection": "Trellis reflection · authored for this game",
   };
-  for (const note of learningCatalog.notes) {
-    const option = document.createElement("option");
-    option.value = note.id;
-    option.textContent = note.title;
-    $("living-learning-choice").append(option);
+  async function ensureLearning() {
+    if (learningCatalog.notes.length) return true;
+    if (!learningLoad) learningLoad = (async () => {
+      $("living-learning-title").textContent = "Loading field notes…";
+      try {
+        const catalog = await fetchJSON(new URL("./living-learning.json", import.meta.url));
+        if (!Array.isArray(catalog.notes) || !catalog.notes.length || !catalog.sources)
+          throw Error("Invalid field notes");
+        learningCatalog = catalog;
+        Object.assign(defs.sources, catalog.sources);
+        $("living-learning-choice").replaceChildren(...catalog.notes.map(note => {
+          const option = document.createElement("option");
+          option.value = note.id;
+          option.textContent = note.title;
+          return option;
+        }));
+        renderLearning();
+        retryNotes.hidden = true;
+        return true;
+      } catch {
+        $("living-learning-title").textContent = "Field notes could not load. Your garden is still playable.";
+        return false;
+      } finally { learningLoad = null; }
+    })();
+    return learningLoad;
   }
+  const retryNotes = document.createElement("button");
+  retryNotes.className = "ui-button";
+  retryNotes.textContent = "Load field notes";
+  retryNotes.onclick = () => ensureLearning();
+  $("living-learning-details").append(retryNotes);
   function renderLearning() {
     const note = learningCatalog.notes.find(
       (note) => note.id === $("living-learning-choice").value,
@@ -382,7 +413,9 @@ async function start() {
     if ($("living-learning-observation").open) renderLearningEvidence();
   });
   $("living-learning-details").addEventListener("toggle", () => {
-    if ($("living-learning-details").open) renderLearningEvidence();
+    if ($("living-learning-details").open) {
+      ensureLearning().then(loaded => { if (loaded) renderLearningEvidence(); });
+    }
   });
   $("living-compare-back-to-reading").onclick = () => {
     if (ui.modalOpen() || debug?.isOpen() || busy) return;
@@ -402,8 +435,10 @@ async function start() {
   learningButton.id = "living-open-learning";
   learningButton.className = "ui-button";
   learningButton.textContent = "Learn with this patch";
-  learningButton.onclick = () => {
+  learningButton.onclick = async () => {
     if (ui.modalOpen() || debug?.isOpen() || busy) return;
+    $("living-learning-details").open = true;
+    if (!await ensureLearning() || !$("living-learning-details").open) return;
     const s = sim.state,
       t = s.map[`${s.selector.x},${s.selector.y}`],
       note =
@@ -416,7 +451,6 @@ async function start() {
     learningSection.scrollIntoView({ block: "start", behavior: "auto" });
   };
   panel.prepend(learningButton);
-  renderLearning();
 
   const setText = (id, value) => {
     if ($(id).textContent !== value) $(id).textContent = value;
@@ -671,20 +705,22 @@ async function start() {
   $("tile-actions").after(nearbyObserve);
   $("download-save").hidden = true;
   $("download-backup").hidden = true;
-  function decorate() {
-    renderVisit();
-    const terrainCounts = landscapeComposition(sim.state.map);
-    $("living-landscape-counts").textContent = defs.rules.tileTypes
-      .map(
-        (type) =>
-          `${defs.presentation.tiles.labels[type]}: ${terrainCounts[type] ?? 0}`,
-      )
-      .join(" · ");
-    if ($("living-learning-details").open) renderLearningEvidence();
-    const selected =
-      viewState().map[`${viewState().selector.x},${viewState().selector.y}`];
-    $("living-learning-patch").textContent =
-      `Selected patch (${viewState().selector.x},${viewState().selector.y}): ${selected.plantType ? IDENTITIES[selected.plantType] : defs.presentation.tiles.labels[selected.tile]}.`;
+  function decorate({ details = true } = {}) {
+    if (details) {
+      renderVisit();
+      const terrainCounts = landscapeComposition(sim.state.map);
+      $("living-landscape-counts").textContent = defs.rules.tileTypes
+        .map(
+          (type) =>
+            `${defs.presentation.tiles.labels[type]}: ${terrainCounts[type] ?? 0}`,
+        )
+        .join(" · ");
+      if ($("living-learning-details").open) renderLearningEvidence();
+      const selected =
+        viewState().map[`${viewState().selector.x},${viewState().selector.y}`];
+      $("living-learning-patch").textContent =
+        `Selected patch (${viewState().selector.x},${viewState().selector.y}): ${selected.plantType ? IDENTITIES[selected.plantType] : defs.presentation.tiles.labels[selected.tile]}.`;
+    }
     const s = viewState(),
       key = `${s.selector.x},${s.selector.y}`,
       tile = s.map[key],
@@ -702,9 +738,6 @@ async function start() {
     $("save-size").textContent = "Download your garden to keep this visit.";
     $("download-save").hidden = true;
     $("download-backup").hidden = true;
-    $("tile-value-moisture").textContent = isSoil(tile)
-      ? `${fmt(tile.moisture)} / 100 reserve units`
-      : "Not tracked on this surface";
     const plain = describeLivingPatch(s, sim.footprint, last, key, label);
     for (const [part, text] of Object.entries(plain))
       setText(
@@ -716,6 +749,10 @@ async function start() {
     $("tile-image").alt =
       `${defs.presentation.tiles.labels[tile.tile]}. ${plain.plant}`;
 
+    if (!details) return;
+    $("tile-value-moisture").textContent = isSoil(tile)
+      ? `${fmt(tile.moisture)} / 100 reserve units`
+      : "Not tracked on this surface";
     for (const b of document.querySelectorAll("[data-action]")) {
       b.hidden = ["fertilize", "weed"].includes(b.dataset.action);
       if (b.dataset.action === "clear")
@@ -783,10 +820,11 @@ async function start() {
         ". Availability changes no growth, yield or fertility; attachment and stalk load remain unmodeled."
       : "No climbing common bean is currently planted. Nearby corn can provide an attributed support-availability relationship.";
   }
-  const refresh = (action) => {
-    renderer.render();
-    ui.update(action);
-    decorate();
+  const refresh = (action, { map = true } = {}) => {
+    const details = !adventure || $("garden-menu").open;
+    if (map) renderer.render();
+    ui.update(action, { details });
+    decorate({ details });
     adventure?.update();
   };
   function downloadFile(raw, name) {
@@ -1200,6 +1238,7 @@ async function start() {
       read: () => $("living-open-learning").click(),
       save: download,
     });
+  $("garden-menu")?.addEventListener("toggle", () => refresh(null, { map: false }));
   renderer.resize();
   refresh();
   window.addEventListener("resize", () => {

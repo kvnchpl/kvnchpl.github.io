@@ -6,7 +6,7 @@ export function validateArtwork(artwork, rules) {
   };
   const safeURL = (url) =>
     typeof url === "string" &&
-    /^(?:assets\/|\/__trellis-assets\/)[A-Za-z0-9_./-]+\.(?:png|webp)$/.test(
+    /^(?:assets\/|\/__trellis-assets\/|\/preview\/living-sprites\/)[A-Za-z0-9_./-]+\.(?:png|webp)$/.test(
       url,
     ) &&
     !url.split("/").includes("..");
