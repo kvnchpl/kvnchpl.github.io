@@ -63,10 +63,6 @@
 @media(max-width:700px){#garden-menu{width:94dvw}}
 
 /* One chosen patch, one compact movement control, one tending area. */
-#adventure-target{margin:0 0 7px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:12px}
-#adventure-target-name{flex-basis:100%;color:#c5e775;font-weight:normal}
-#adventure-reach{color:#a5e5df}#adventure-target[data-reachable="false"] #adventure-reach{color:#e8c878}
-#adventure-here{min-height:32px;padding:3px 0;border:0;background:none;color:#a5e5df;text-decoration:underline;font:inherit;cursor:pointer}
 #adventure-actions{margin:4px 0}#adventure-actions p{font-size:11px;color:#d9d0b4}
 #adventure-progress{margin:8px 0}#adventure-progress #end-day{min-height:44px;width:100%;min-width:0}
 .command-mode #game-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -81,7 +77,6 @@
  .command-mode #touch-controls .direction-pad .pad-center{display:none}
  .command-mode #touch-controls .direction-pad button{min-width:44px;min-height:44px}
  .command-mode #touch-controls .pad-left{order:0}.command-mode #touch-controls .pad-up{order:1}.command-mode #touch-controls .pad-down{order:2}.command-mode #touch-controls .pad-right{order:3}
- #adventure-here{min-height:44px}
 }
 /* Separate tile information from the command conversation in the right column. */
 .command-mode #info-panel {
@@ -129,7 +124,7 @@
   height: 460px;
   min-height: 380px;
 }
-#garden-adventure > h2, #adventure-target, #adventure-actions,
+#garden-adventure > h2, #adventure-actions,
 #adventure-command-list, #adventure-help, #adventure-choices, #adventure-form { flex: 0 0 auto; }
 #adventure-response {
   position: absolute;
@@ -193,7 +188,6 @@
 #field-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 #field-controls button { min-height:44px; padding:6px 10px; border:1px solid #999; background:#000; color:#fff2cf; font:13px monospace; cursor:pointer; text-transform:none; }
 #field-controls small { display:block; font-size:10px; color:#a5e5df; }
-#field-control-status { font:11px/1.5 monospace; color:#d9d0b4; margin:0 0 8px; text-transform:none; }
 #field-menu { position:fixed; margin:0; width:min(340px,calc(100vw - 24px)); max-height:calc(100svh - 24px); overflow-y:auto; padding:14px; border:3px double #fff2cf; border-radius:8px; background:#102024; color:#fff2cf; font:13px/1.5 monospace; }
 #field-menu::backdrop { background:rgba(0,0,0,.15); }
 #field-menu * { text-transform:none; }

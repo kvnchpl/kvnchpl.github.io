@@ -11,9 +11,6 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   controls.id="field-controls"; controls.setAttribute("aria-label","Field controls");
   controls.innerHTML='<button type="button" id="field-menu-button">Menu <small>Z / Enter</small></button><button type="button" id="field-back-button">Back <small>X / Esc</small></button><button type="button" id="field-check-button">Check ahead <small>C</small></button>';
   farm.append(controls);
-  const status = document.createElement("p"); status.id="field-control-status";
-  $("garden-adventure").querySelector("h2").textContent="Garden";
-  $("garden-adventure").querySelector("h2").after(status);
   $("adventure-command").setAttribute("aria-label","Type a garden command (optional)");
   $("adventure-command").title="Typing is optional. Use the field controls or type a command.";
   const dialog = document.createElement("dialog");
@@ -21,7 +18,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   dialog.innerHTML='<h2 id="field-menu-title"></h2><p id="field-menu-context"></p><div id="field-menu-options"></div><button type="button" id="field-menu-back">Back</button>';
   document.body.append(dialog);
   const label = tile => tile.plantType
-    ? document.getElementById("adventure-target-name").textContent.replace(/^Chosen: /,"")
+    ? adventure.targetLabel
     : ({ soil:"Bare soil",tilled:"Prepared soil",grass:"Grass",wildflowers:"Wildflowers",rock:"Rock",rockySoil:"Stony soil",water:"Water" }[tile.tile] ?? tile.tile);
   function ahead() {
     const s=getGarden().state,x=s.player.x+facing[0],y=s.player.y+facing[1],key=`${x},${y}`;
@@ -34,7 +31,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   }
   function update() {
     const dir=names[facing.join(",")];
-    status.textContent=`Facing ${dir} · Arrows / WASD walk${adventure.pinned ? " · Chosen patch stays selected" : ""}`;
+    canvas.setAttribute("aria-label", `Garden. Facing ${dir}. Arrow keys or W A S D walk. Z or Enter opens menus; X or Escape goes back; C checks ahead.${adventure.pinned ? " Chosen patch stays selected while walking." : ""}`);
   }
   function close() { resume=null; if(dialog.open) dialog.close(); canvas.focus({preventScroll:true}); }
   function perform(command,parent="root") {

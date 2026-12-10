@@ -25,7 +25,7 @@ export function createGardenAdventure({
   const section = el("section");
   section.id = "garden-adventure";
   section.setAttribute("aria-label", "Garden commands");
-  section.innerHTML = '<p id="adventure-description" hidden></p><p id="adventure-target"><strong id="adventure-target-name"></strong><span id="adventure-reach"></span><button id="adventure-here" type="button">Choose here</button></p><form id="adventure-form"><label for="adventure-command">Command</label><div><input id="adventure-command" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="water strawberry" aria-describedby="adventure-target adventure-help"><button type="submit">Do</button></div></form><p id="adventure-help">Click a patch to choose it. Moving keeps your choice.</p><p id="adventure-response" role="status" aria-live="polite" aria-atomic="true"></p><div id="adventure-actions" aria-label="Available commands"></div><div id="adventure-progress"></div><details id="adventure-command-list"><summary>More commands</summary><div id="adventure-quick" aria-label="Garden commands"></div><div id="adventure-suggestions" aria-label="Directions and help"></div></details><div id="adventure-choices" aria-label="Choose a patch"></div><details id="adventure-more"><summary>Recent responses</summary><ol id="adventure-journal" role="log" aria-live="off" tabindex="0" aria-label="Recent garden conversation"></ol></details>';
+  section.innerHTML = '<p id="adventure-description" hidden></p><form id="adventure-form"><label for="adventure-command">Command</label><div><input id="adventure-command" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="water strawberry" aria-describedby="adventure-help"><button type="submit">Do</button></div></form><p id="adventure-help">Click a patch to choose it. Moving keeps your choice.</p><p id="adventure-response" role="status" aria-live="polite" aria-atomic="true"></p><div id="adventure-actions" aria-label="Available commands"></div><div id="adventure-progress"></div><details id="adventure-command-list"><summary>More commands</summary><div id="adventure-quick" aria-label="Garden commands"></div><div id="adventure-suggestions" aria-label="Directions and help"></div></details><div id="adventure-choices" aria-label="Choose a patch"></div><details id="adventure-more"><summary>Recent responses</summary><ol id="adventure-journal" role="log" aria-live="off" tabindex="0" aria-label="Recent garden conversation"></ol></details>';
   $("tile-actions").before(section);
   $("tile-actions").hidden = true;
   document.body.classList.add("command-mode");
@@ -46,10 +46,6 @@ export function createGardenAdventure({
   stats.setAttribute("aria-labelledby", tileHeading.id);
   $("info-panel").prepend(stats);
   stats.append($("time-display"), tileHeading, $("tile-image"), $("living-patch-overview"));
-  const commandHeading = el("h2", "Text commands");
-  commandHeading.id = "command-panel-heading";
-  section.prepend(commandHeading);
-  section.setAttribute("aria-labelledby", commandHeading.id);
   // Keep a bounded terminal transcript above the bottom input line.
   const transcript = el("div");
   transcript.id = "adventure-more";
@@ -253,9 +249,6 @@ export function createGardenAdventure({
         : "I do not know that command. Try help, or choose one of the suggested actions.",
     );
   }
-  $("adventure-here").onclick = () => {
-    if (!blocked()) run("here");
-  };
   const commandInput = $("adventure-command");
   const completions = el("div");
   completions.id = "adventure-completions";
@@ -366,9 +359,6 @@ export function createGardenAdventure({
       k,
       label,
     );
-    $("adventure-target-name").textContent = `Chosen: ${label(t.plantType ?? t.tile)}`;
-    $("adventure-reach").textContent = nearby(k) ? "Within reach" : "Out of reach — move closer";
-    $("adventure-target").dataset.reachable=String(nearby(k));
     $("adventure-description").textContent =
       `${label(t.plantType ?? t.tile)} · ${where(k)}. ${description.plant} ${description.soil}${description.relationship ? " " + description.relationship : ""}`;
     const root = $("adventure-actions");
@@ -476,6 +466,7 @@ export function createGardenAdventure({
     inspect,
     routeAction,
     get pinned() { return pinned; },
+    get targetLabel() { const tile = current().map[key()]; return label(tile.plantType ?? tile.tile); },
     get target() {
       if (!target) return null;
       const [x, y] = target.split(",").map(Number);
