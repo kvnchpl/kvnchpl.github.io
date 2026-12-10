@@ -83,4 +83,32 @@
  .command-mode #touch-controls .pad-left{order:0}.command-mode #touch-controls .pad-up{order:1}.command-mode #touch-controls .pad-down{order:2}.command-mode #touch-controls .pad-right{order:3}
  #adventure-here{min-height:44px}
 }
-@media(max-width:700px){.command-mode #info-panel{grid-template:"time preview" auto "heading preview" auto "actions actions" auto "overview overview" auto / minmax(0,1fr) 64px}}
+/* Separate tile information from the command conversation in the right column. */
+.command-mode #info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-sizing: border-box;
+}
+#tile-stat-panel, .command-mode #garden-adventure {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 16px;
+  margin: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--control-border-radius);
+  background: var(--canvas-background);
+  box-sizing: border-box;
+}
+#tile-stat-panel h2, #garden-adventure > h2 { margin: 0 0 12px; }
+#tile-stat-panel #living-patch-overview { margin-bottom: 0; }
+@media (max-width: 700px) {
+  #tile-stat-panel {
+    display: grid;
+    grid-template: "time preview" auto "heading preview" auto "overview overview" auto / minmax(0, 1fr) 64px;
+    gap: 4px;
+  }
+}

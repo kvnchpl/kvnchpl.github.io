@@ -34,10 +34,21 @@ export function createGardenAdventure({
   for(const id of ["living-open-learning","living-banner","living-guide","living-observations","living-landscape","living-learning","living-tools"]) if($(id))menu.append($(id));
   $("living-export").textContent="Save garden";$("game-controls").append($("living-export"));
   $("living-observe-nearby").hidden=true;
-  $("adventure-progress").append($("end-day"));$("day-controls").hidden=true;
+  $("adventure-progress").append($("living-time-left"), $("end-day"));$("day-controls").hidden=true;
   menu.append($("debug-toggle"));
   $("move-label").textContent="Move orb";
-  $("info-panel").querySelector("h2").textContent="Tile info";
+  const tileHeading = $("info-panel").querySelector("h2");
+  tileHeading.textContent = "Tile info";
+  tileHeading.id = "tile-stat-heading";
+  const stats = el("section");
+  stats.id = "tile-stat-panel";
+  stats.setAttribute("aria-labelledby", tileHeading.id);
+  $("info-panel").prepend(stats);
+  stats.append($("time-display"), tileHeading, $("tile-image"), $("living-patch-overview"));
+  const commandHeading = el("h2", "Text commands");
+  commandHeading.id = "command-panel-heading";
+  section.prepend(commandHeading);
+  section.setAttribute("aria-labelledby", commandHeading.id);
   if(!document.querySelector(".portfolio-heading")){const title=el("div");title.className="portfolio-heading";title.append(el("h1","Trellis"));$("top-button-bar").before(title);}
 
   let target = null,
