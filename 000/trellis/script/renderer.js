@@ -208,11 +208,15 @@ export function createRenderer(
     const controlsHeight = document
       .getElementById("touch-controls")
       .getBoundingClientRect().height;
-    const height = stacked
-      ? width
-      : (fitToFarm ? farm : container).getBoundingClientRect().height -
-        16 -
-        (controlsHeight ? controlsHeight + 8 : 0);
+    const fieldHeights = fitToFarm
+      ? [document.getElementById("touch-controls"), document.getElementById("field-controls")]
+          .filter(Boolean).map(e => e.getBoundingClientRect().height).filter(h => h > 0)
+      : [];
+    const occupied = fieldHeights.reduce((sum, h) => sum + h, 0)
+      + fieldHeights.length * (parseFloat(getComputedStyle(farm).rowGap) || 0);
+    const height = stacked ? width
+      : fitToFarm ? farm.getBoundingClientRect().height - occupied
+      : container.getBoundingClientRect().height - 16 - (controlsHeight ? controlsHeight + 8 : 0);
     tileSize = Math.max(
       1,
       Math.floor(Math.min(width, height) / display.viewport.tiles),

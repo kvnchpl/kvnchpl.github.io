@@ -61,6 +61,7 @@ export function createGardenAdventure({
   $("adventure-command").setAttribute("aria-label", "Garden command");
   if(!document.querySelector(".portfolio-heading")){const title=el("div");title.className="portfolio-heading";title.append(el("h1","Trellis"));$("top-button-bar").before(title);}
 
+  let pinned = false;
   let target = null,
     choicesContext = null;
   const label = (id) =>
@@ -109,11 +110,12 @@ export function createGardenAdventure({
     $("adventure-choices").replaceChildren();
     choicesContext = null;
   }
-  function inspect(k) {
+  function inspect(k, { pin = true, paint = true } = {}) {
     if (blocked() || !current().revealed[k] || !current().map[k]) return;
     clearChoices();
     target = k;
-    refresh();
+    pinned = pin;
+    if (paint) refresh();
 
   }
   function routeAction(command) {
@@ -453,6 +455,7 @@ export function createGardenAdventure({
   }
   function reset(origin) {
     target = null;
+    pinned = false;
     clearChoices();
     $("adventure-command").value = "";
     $("adventure-journal").replaceChildren();
@@ -472,6 +475,7 @@ export function createGardenAdventure({
     reset,
     inspect,
     routeAction,
+    get pinned() { return pinned; },
     get target() {
       if (!target) return null;
       const [x, y] = target.split(",").map(Number);

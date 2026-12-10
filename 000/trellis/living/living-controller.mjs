@@ -1,4 +1,5 @@
 import { createRecoverySlot, readRecovery, RECOVERY_KEY } from "./living-recovery.mjs";
+import { installFieldControls } from "./living-controls.mjs";
 import { createGardenAdventure } from "./living-adventure.mjs";
 import { actionMinutes, workTime } from "../script/actions.js";
 import {
@@ -61,6 +62,7 @@ async function start() {
     ui,
     debug,
     adventure = null,
+    fieldControls = null,
     busy = false;
   defs.rules = sim.rules;
   defs.sources = { ...defs.sources, ...SOURCES };
@@ -168,13 +170,13 @@ async function start() {
   visit.append(incoming);
   $("living-banner").append(visit);
   $("living-read-note").onclick = () => {
-    if (ui.modalOpen() || debug?.isOpen() || busy || incoming.hidden) return;
+    if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy || incoming.hidden) return;
     incoming.open = true;
     $("living-incoming-note-title").focus({ preventScroll: true });
     incoming.scrollIntoView({ block: "start", behavior: "auto" });
   };
   $("living-note-return").onclick = () => {
-    if (ui.modalOpen() || debug?.isOpen() || busy) return;
+    if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy) return;
     incoming.open = false;
     $("game-canvas").focus({ preventScroll: true });
     $("game-container").scrollIntoView({ block: "start", behavior: "auto" });
@@ -420,7 +422,7 @@ async function start() {
     }
   });
   $("living-compare-back-to-reading").onclick = () => {
-    if (ui.modalOpen() || debug?.isOpen() || busy) return;
+    if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy) return;
     $("living-learning-details").open = true;
     renderLearningEvidence();
     $("living-learning-choice").focus({ preventScroll: true });
@@ -428,7 +430,7 @@ async function start() {
   };
   $("living-learning-choice").onchange = renderLearning;
   $("living-learning-return").onclick = () => {
-    if (ui.modalOpen() || debug?.isOpen() || busy) return;
+    if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy) return;
     $("living-learning-details").open = false;
     $("game-canvas").focus({ preventScroll: true });
     $("game-container").scrollIntoView({ block: "start", behavior: "auto" });
@@ -438,7 +440,7 @@ async function start() {
   learningButton.className = "ui-button";
   learningButton.textContent = "Learn with this patch";
   learningButton.onclick = async () => {
-    if (ui.modalOpen() || debug?.isOpen() || busy) return;
+    if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy) return;
     $("living-learning-details").open = true;
     if (!await ensureLearning() || !$("living-learning-details").open) return;
     const s = sim.state,
@@ -672,6 +674,7 @@ async function start() {
   }
   function resetVisit(origin) {
     adventure?.reset(origin);
+    fieldControls?.reset();
     if (["start", "resume", "handoff"].includes(origin)) {
       incomingNote = null;
       incoming.open = false;
@@ -828,6 +831,7 @@ async function start() {
     ui.update(action, { details });
     decorate({ details });
     adventure?.update();
+    fieldControls?.update();
   };
   let downloaded = false, recoveryOn = false, recoveryRaw = null, recoveryCandidate = null;
   let recoveryMessage = "Recovery is off. Download your garden to keep it.";
@@ -887,7 +891,7 @@ async function start() {
   function gardenChanged() { downloaded = false; keepRecovery(); updateSaveStatus(); }
   $("living-handoff-note").addEventListener("input", keepRecovery);
   $("living-recovery-enable").onchange = () => {
-    if (ui.modalOpen() || debug?.isOpen() || busy) { $("living-recovery-enable").checked = recoveryOn; return; }
+    if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy) { $("living-recovery-enable").checked = recoveryOn; return; }
     const enable = () => { recoveryOn = true; $("living-recovery-enable").checked = true; keepRecovery(); };
     if (!$("living-recovery-enable").checked) {
       recoveryOn = false; recoveryMessage = "Recovery is off. Any earlier copy is preserved."; updateSaveStatus(); return;
@@ -897,7 +901,7 @@ async function start() {
     else enable();
   };
   $("living-recovery-restore").onclick = () => {
-    if (ui.modalOpen() || debug.isOpen() || busy) return;
+    if (ui.modalOpen() || fieldControls?.isOpen() || debug.isOpen() || busy) return;
     inspectRecovery();
     if (!recoveryCandidate) return;
     const candidate = recoveryCandidate;
@@ -913,9 +917,9 @@ async function start() {
       gardenChanged(); refresh();
     } });
   };
-  $("living-recovery-download").onclick = () => { if (ui.modalOpen() || debug?.isOpen() || busy) return; if (recoveryRaw !== null) downloadFile(recoveryRaw, "trellis-recovery-data.json"); };
+  $("living-recovery-download").onclick = () => { if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy) return; if (recoveryRaw !== null) downloadFile(recoveryRaw, "trellis-recovery-data.json"); };
   $("living-recovery-forget").onclick = () => {
-    if (ui.modalOpen() || debug?.isOpen() || busy) return;
+    if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy) return;
     ui.message({ title: "Remove the recovery copy?", message: "Your open garden and downloaded files stay available. This removes only this browser's recovery copy.", confirmText: "Remove recovery", cancelText: "Keep recovery", onConfirm: () => {
     try { recoverySlot.forget(); recoveryOn = false; recoveryMessage = "Recovery copy removed. Download your garden to keep it."; $("living-recovery-enable").checked = false; inspectRecovery(); }
     catch { recoveryMessage = "Recovery changed or could not be removed. Reload before trying again."; updateSaveStatus(); }
@@ -1078,7 +1082,7 @@ async function start() {
       return "There is no plant, mulch or natural feature to clear here.";
   }
   function send(command) {
-    if (ui.modalOpen() || debug?.isOpen() || busy) return;
+    if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy) return;
     if (
       adventure &&
       ["action", "plant"].includes(command.type) &&
@@ -1213,6 +1217,7 @@ async function start() {
           sim.state.time.hour * 60 + sim.state.time.minute - openingMinutes,
         headline: recap?.headline,
       });
+      fieldControls?.record(command);
       gardenChanged();
       refresh(result.action);
     }
@@ -1226,7 +1231,7 @@ async function start() {
   ui = createUI(defs, renderer, viewState, send);
   debug = createDebugWindow({
     helpText: "Living garden: inspect · advance 1–52 · undo · export",
-    blocked: () => ui.modalOpen() || busy,
+    blocked: () => ui.modalOpen() || fieldControls?.isOpen() || busy,
     execute: (line) => {
       const result = sim.dispatch({ type: "debug", line });
       if (result.status === "changed") {
@@ -1242,25 +1247,11 @@ async function start() {
         send({ type: "requestEndDay" });
     },
   });
-  installControls(
-    defs.presentation.keyBindings,
-    send,
-    () => ui.modalOpen() || debug.isOpen() || busy,
-    {
-      ...ui,
-      identifyAt: (x, y) => {
-        const hit = renderer.tileAtPoint(x, y);
-        if (adventure && hit)
-          adventure.inspect(`${hit.x},${hit.y}`, { scroll: true });
-        ui.identifyAt(x, y);
-      },
-    },
-  );
   $("living-export").onclick = () => {
     if (!ui.modalOpen() && !debug.isOpen() && !busy) download();
   };
   $("living-handoff-export").onclick = () => {
-    if (ui.modalOpen() || debug.isOpen() || busy) return;
+    if (ui.modalOpen() || fieldControls?.isOpen() || debug.isOpen() || busy) return;
     try {
       const raw = serializeLivingHandoff(
         sim.snapshot(),
@@ -1343,15 +1334,35 @@ async function start() {
       defs,
       getGarden: () => sim,
       send,
-      blocked: () => ui.modalOpen() || debug.isOpen() || busy,
+      blocked: () => ui.modalOpen() || fieldControls?.isOpen() || debug.isOpen() || busy,
       refresh,
       read: () => $("living-open-learning").click(),
       save: download,
     });
+  if (adventure && query.get("controls") !== "terminal") {
+    fieldControls = installFieldControls({ getGarden: () => sim, adventure, send,
+      ui: { ...ui, tileAtPoint: renderer.tileAtPoint },
+      blocked: () => ui.modalOpen() || debug.isOpen() || busy, refresh });
+  } else {
+  installControls(
+    defs.presentation.keyBindings,
+    send,
+    () => ui.modalOpen() || fieldControls?.isOpen() || debug.isOpen() || busy,
+    {
+      ...ui,
+      identifyAt: (x, y) => {
+        const hit = renderer.tileAtPoint(x, y);
+        if (adventure && hit)
+          adventure.inspect(`${hit.x},${hit.y}`, { scroll: true });
+        ui.identifyAt(x, y);
+      },
+    },
+  );
+  }
   $("garden-menu")?.addEventListener("toggle", () => refresh(null, { map: false }));
   renderer.resize();
   refresh();
-  const resizeGarden = () => { if (renderer.resize()) renderer.render(); };
+  const resizeGarden = () => { if (renderer.resize()) { renderer.render(); fieldControls?.update(); } };
   window.addEventListener("resize", resizeGarden);
   if (terminalMode) {
     const sizeObserver = new ResizeObserver(resizeGarden);
