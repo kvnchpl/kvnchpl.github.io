@@ -3,13 +3,13 @@ import { evaluateCondition, actionMinutes, workTime } from "../script/actions.js
 export function installFieldControls({ getGarden, adventure, send, ui, blocked, refresh }) {
   const $ = id => document.getElementById(id);
   const canvas = $("game-canvas"), farm = $("farm-view");
-  canvas.setAttribute("aria-label", "Garden. Arrow keys or W A S D walk. Z or Enter opens menus; X or Escape goes back; C checks ahead. Click a patch to choose it.");
+  canvas.setAttribute("aria-label", "Garden. Arrow keys walk; W A S D turn in place. Space, Z or Enter opens menus; X or Escape goes back; C checks ahead. Click a patch to choose it.");
   let facing = [0,1], level = "root", resume = null;
   const directions = { ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0] };
   const names = { "0,-1":"north", "0,1":"south", "-1,0":"west", "1,0":"east" };
   const controls = document.createElement("div");
   controls.id="field-controls"; controls.setAttribute("aria-label","Field controls");
-  controls.innerHTML='<button type="button" id="field-menu-button">Menu <small>Z / Enter</small></button><button type="button" id="field-back-button">Back <small>X / Esc</small></button><button type="button" id="field-check-button">Check ahead <small>C</small></button>';
+  controls.innerHTML='<button type="button" id="field-menu-button">Menu <small>Space / Z / Enter</small></button><button type="button" id="field-back-button">Back <small>X / Esc</small></button><button type="button" id="field-check-button">Check ahead <small>C</small></button>';
   farm.append(controls);
   $("adventure-command").setAttribute("aria-label","Type a garden command (optional)");
   $("adventure-command").title="Typing is optional. Use the field controls or type a command.";
@@ -31,7 +31,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   }
   function update() {
     const dir=names[facing.join(",")];
-    canvas.setAttribute("aria-label", `Garden. Facing ${dir}. Arrow keys or W A S D walk. Z or Enter opens menus; X or Escape goes back; C checks ahead.${adventure.pinned ? " Chosen patch stays selected while walking." : ""}`);
+    canvas.setAttribute("aria-label", `Garden. Facing ${dir}. Arrow keys walk; W A S D turn in place. Space, Z or Enter opens menus; X or Escape goes back; C checks ahead.${adventure.pinned ? " A chosen patch stays selected until you walk." : ""}`);
   }
   function close() { resume=null; if(dialog.open) dialog.close(); canvas.focus({preventScroll:true}); }
   function perform(command,parent="root") {
@@ -71,7 +71,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     level=which;
     const s=getGarden().state,p=adventure.target??s.selector,t=s.map[`${p.x},${p.y}`];
     $("field-menu-title").textContent=which==="root"?label(t):`Tend ${label(t)}`;
-    $("field-menu-context").textContent=nearby()?"Z / Enter choose · X / Esc back":"Out of reach. Walk closer to tend this patch.";
+    $("field-menu-context").textContent=nearby()?"Space / Z / Enter choose · X / Esc back":"Out of reach. Walk closer to tend this patch.";
     const options=which==="root"?rootOptions():tendOptions();
     $("field-menu-options").replaceChildren(...options.map(([text,fn,disabled])=>{
       const button=document.createElement("button");button.type="button";button.textContent=text;button.disabled=Boolean(disabled);button.onclick=fn;return button;
@@ -99,6 +99,12 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     send({type:"move",dx,dy});
     const after=getGarden().state.player;
     if(before.x===after.x && before.y===after.y) {chooseFacing(false);refresh();}
+  }
+  function turn(dx,dy) {
+    if(blocked() || dialog.open || (facing[0]===dx && facing[1]===dy)) return;
+    facing=[dx,dy];
+    chooseFacing(false);
+    refresh();
   }
   function focusDirection(key,container) {
     const buttons=[...container.querySelectorAll("button:not(:disabled)")].filter(b=>b.getClientRects().length);
@@ -133,17 +139,20 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     }
     if(key==="Tab" || (event.target.closest?.('button,a,summary') && !event.target.closest?.("#field-controls,#touch-controls")))return;
     event.preventDefault();
-    if(directions[key])walk(...directions[key]);else if(confirm)open();else if(key==="c")check();
+    if(directions[key]) {
+      if(key.startsWith("Arrow"))walk(...directions[key]);
+      else turn(...directions[key]);
+    } else if(confirm)open();else if(key==="c")check();
   },true);
   dialog.addEventListener("cancel",event=>{event.preventDefault();back();});
   $("field-menu-back").onclick=back;
   $("field-menu-button").onclick=()=>open();$("field-back-button").onclick=back;$("field-check-button").onclick=check;
   for(const [name,offset] of Object.entries({up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}))
     document.querySelector(`[data-control="${name}"]`).addEventListener("click",()=>walk(...offset));
-  canvas.addEventListener("click",event=>{if(blocked()||dialog.open)return;const hit=ui.tileAtPoint?.(event.clientX,event.clientY);if(hit)adventure.inspect(`${hit.x},${hit.y}`);ui.identifyAt(event.clientX,event.clientY);});
+  canvas.addEventListener("click",event=>{if(blocked()||dialog.open)return;const hit=ui.tileAtPoint?.(event.clientX,event.clientY);if(hit)adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});ui.identifyAt(event.clientX,event.clientY);});
   ui.onCancel(()=>{if(resume){const previous=resume;resume=null;open(previous);}});
   document.addEventListener("click",event=>{if(["game-message-confirm","plant-modal-buttons"].includes(event.target.id)||event.target.closest?.("#plant-modal-buttons"))resume=null;},true);
   chooseFacing(false);update();
-  adventure.say("Walk with Arrows / WASD. Z or Enter opens the menu; X or Esc goes back; C checks ahead. You can also type a command.");
+  adventure.say("Walk with arrows; turn in place with WASD. Space, Z or Enter opens the menu; X or Esc goes back; C checks ahead. You can also type a command.");
   return {get facing(){return names[facing.join(",")];},isOpen:()=>dialog.open,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];chooseFacing(false);}},reset(){close();facing=[0,1];chooseFacing(false);update();}};
 }

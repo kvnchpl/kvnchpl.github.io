@@ -1418,7 +1418,7 @@ async function start() {
       identifyAt: (x, y) => {
         const hit = renderer.tileAtPoint(x, y);
         if (adventure && hit)
-          adventure.inspect(`${hit.x},${hit.y}`, { scroll: true });
+          adventure.inspect(`${hit.x},${hit.y}`, { highlight: true });
         ui.identifyAt(x, y);
       },
     },

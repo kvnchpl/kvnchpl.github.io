@@ -328,9 +328,19 @@ export function createRenderer(
       ctx.fillStyle = display.playerColor;
       ctx.fillRect(playerX, playerY, size, size);
     }
-    if (layered) {
-      ctx.strokeStyle = "#102c26";
-      ctx.lineWidth = Math.max(4, internalTileSize ? 2 * tileSize / internalTileSize : 4);
+    if (state.showSelector !== false) {
+      if (layered) {
+        ctx.strokeStyle = "#102c26";
+        ctx.lineWidth = Math.max(4, internalTileSize ? 2 * tileSize / internalTileSize : 4);
+        ctx.strokeRect(
+          (state.selector.x - startX) * tileSize + 1,
+          (state.selector.y - startY) * tileSize + 1,
+          tileSize - 2,
+          tileSize - 2,
+        );
+      }
+      ctx.strokeStyle = display.selectorColor;
+      ctx.lineWidth = Math.max(2, internalTileSize ? tileSize / internalTileSize : 2);
       ctx.strokeRect(
         (state.selector.x - startX) * tileSize + 1,
         (state.selector.y - startY) * tileSize + 1,
@@ -338,14 +348,6 @@ export function createRenderer(
         tileSize - 2,
       );
     }
-    ctx.strokeStyle = display.selectorColor;
-    ctx.lineWidth = Math.max(2, internalTileSize ? tileSize / internalTileSize : 2);
-    ctx.strokeRect(
-      (state.selector.x - startX) * tileSize + 1,
-      (state.selector.y - startY) * tileSize + 1,
-      tileSize - 2,
-      tileSize - 2,
-    );
   }
   // Hit-test ground cells, not overlapping decorative canopies. Never discover
   // terrain or alter selection while looking at a patch.

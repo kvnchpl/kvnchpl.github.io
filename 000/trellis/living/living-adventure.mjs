@@ -25,7 +25,7 @@ export function createGardenAdventure({
   const section = el("section");
   section.id = "garden-adventure";
   section.setAttribute("aria-label", "Garden commands");
-  section.innerHTML = '<p id="adventure-description" hidden></p><form id="adventure-form"><label for="adventure-command">Command</label><div><input id="adventure-command" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="water strawberry" aria-describedby="adventure-help"><button type="submit">Do</button></div></form><p id="adventure-help" hidden>Click a patch to choose it. Moving keeps your choice.</p><p id="adventure-response" role="status" aria-live="polite" aria-atomic="true"></p><div id="adventure-choices" aria-label="Choose a patch"></div><details id="adventure-more"><summary>Recent responses</summary><ol id="adventure-journal" role="log" aria-live="off" tabindex="0" aria-label="Recent garden conversation"></ol></details>';
+  section.innerHTML = '<p id="adventure-description" hidden></p><form id="adventure-form"><label for="adventure-command">Command</label><div><input id="adventure-command" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="water strawberry" aria-describedby="adventure-help"><button type="submit">Do</button></div></form><p id="adventure-help" hidden>Click a patch to choose it. Walking returns focus to the patch ahead.</p><p id="adventure-response" role="status" aria-live="polite" aria-atomic="true"></p><div id="adventure-choices" aria-label="Choose a patch"></div><details id="adventure-more"><summary>Recent responses</summary><ol id="adventure-journal" role="log" aria-live="off" tabindex="0" aria-label="Recent garden conversation"></ol></details>';
   $("tile-actions").before(section);
   $("tile-actions").hidden = true;
   document.body.classList.add("command-mode");
@@ -62,7 +62,7 @@ export function createGardenAdventure({
   $("adventure-command").setAttribute("aria-label", "Garden command");
   if(!document.querySelector(".portfolio-heading")){const title=el("div");title.className="portfolio-heading";title.append(el("h1","Trellis"));$("top-button-bar").before(title);}
 
-  let pinned = false;
+  let pinned = false, mapFocused = false;
   let target = null,
     choicesContext = null;
   const label = (id) =>
@@ -111,11 +111,12 @@ export function createGardenAdventure({
     $("adventure-choices").replaceChildren();
     choicesContext = null;
   }
-  function inspect(k, { pin = true, paint = true } = {}) {
+  function inspect(k, { pin = true, paint = true, highlight = false } = {}) {
     if (blocked() || !current().revealed[k] || !current().map[k]) return;
     clearChoices();
     target = k;
     pinned = pin;
+    mapFocused = highlight;
     if (paint) refresh();
 
   }
@@ -362,10 +363,14 @@ export function createGardenAdventure({
     if (["move", "select"].includes(command.type)) {
       const s = current();
       if (command.type === "select") target = `${s.selector.x},${s.selector.y}`;
-      if (command.type === "move")
+      if (command.type === "move") {
+        target = null;
+        pinned = false;
+        mapFocused = false;
         say(
-          `You move ${command.dx > 0 ? "east" : command.dx < 0 ? "west" : command.dy > 0 ? "south" : "north"}.${pinned && target && !nearby(target) ? ` Your chosen ${label(s.map[target].plantType ?? s.map[target].tile)} patch is now out of reach.` : ""}`,
+          `You move ${command.dx > 0 ? "east" : command.dx < 0 ? "west" : command.dy > 0 ? "south" : "north"}.`,
         );
+      }
       return;
     }
     if (command.type === "completeDay") {
@@ -378,13 +383,14 @@ export function createGardenAdventure({
   function reset(origin) {
     target = null;
     pinned = false;
+    mapFocused = false;
     clearChoices();
     $("adventure-command").value = "";
     $("adventure-journal").replaceChildren();
     say(
       origin === "resume" || origin === "handoff"
         ? "Welcome back to the garden. Check a plant to see how it is doing, or open Tend to care for it."
-        : "Welcome to your garden. Walk with the arrows or W A S D; open the menu with Z or Enter, then choose Check or Tend. You can also click a patch or type a command below. Take your time—the garden waits while you do.",
+        : "Welcome to your garden. Walk with the arrows and turn with W A S D; open the menu with Space, Z or Enter, then choose Check or Tend. You can also click a patch or type a command below. Take your time—the garden waits while you do.",
     );
   }
   reset("start");
@@ -405,7 +411,7 @@ export function createGardenAdventure({
       return { x, y };
     },
     viewState() {
-      return target ? { ...current(), selector: this.target } : current();
+      return { ...current(), ...(target ? { selector: this.target } : {}), showSelector: mapFocused };
     },
   };
 }
