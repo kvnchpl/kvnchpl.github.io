@@ -490,10 +490,10 @@
           ]
         },
         "light": {
-          "summary": "Full sun to partial shade; site choice affects growing conditions.",
+          "summary": "Choose full sun for fruit production; tolerating some shade is not the same as fruiting well.",
           "status": "source-informed",
           "sourceIds": [
-            "nc-apple"
+            "umn-home-apples"
           ]
         },
         "water": {
@@ -518,9 +518,10 @@
           ]
         },
         "reproduction": {
-          "summary": "Flowers develop apples after pollination. Many cultivars benefit from a compatible tree flowering at the same time.",
+          "summary": "Fruit set needs a suitable pollen source. Plan for a compatible apple cultivar flowering at the same time; no pollen partner has been selected for Liberty yet.",
           "status": "source-informed",
           "sourceIds": [
+            "umn-home-apples",
             "nc-apple"
           ]
         }
@@ -528,8 +529,9 @@
       "relationships": [
         {
           "kind": "horticulture",
-          "summary": "Many apples benefit from a compatible pollen donor flowering at the same time. Liberty still needs a chosen rootstock and suitable growing context; the cultivar name does not establish a specific partner.",
+          "summary": "Compatible pollen and overlapping flowering need to be resolved before this apple has fruiting rules. A nearby generic tree is not automatically a pollen donor. Rootstock remains a separate choice.",
           "sourceIds": [
+            "umn-home-apples",
             "nc-apple"
           ]
         }
