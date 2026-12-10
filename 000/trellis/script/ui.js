@@ -54,7 +54,7 @@ export function createUI(
       shoot: "Young plant",
       pod: "Growing pods",
       seedling: "Young plant",
-      sapling: "Young tree or shrub",
+      sapling: tile.plantType === "blueberry" ? "Young shrub" : "Young tree",
       flower: "Flowering",
       fruiting: "Fruiting",
       stalk: "Growing stalk",

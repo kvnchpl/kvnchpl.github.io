@@ -28,6 +28,7 @@ import {
 } from "./living-handoff.mjs";
 import {
   describeLivingPatch,
+  describeBlockedMove,
   renderWaterAccounts,
 } from "./living-observation-view.mjs";
 const $ = (id) => document.getElementById(id),
@@ -1286,7 +1287,7 @@ async function start() {
     }
     if (result.status === "ignored" && command.type === "move")
       adventure?.say(
-        "You cannot move that way. A plant, rock, water or the garden edge may be in the way.",
+        describeBlockedMove(sim.state, sim.rules, command, label),
       );
     if (result.status === "dayComplete" || result.dayComplete)
       send({ type: "requestEndDay" });

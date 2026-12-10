@@ -3,7 +3,6 @@ import { isSoil, terrainDescription } from "../script/terrain.js";
 const fmt = (n) => Number(n.toFixed(2)).toString();
 const stages = {
   sprout: "Young plant",
-  sapling: "Young tree or shrub",
   leafy: "Growing leaves",
   rosette: "Leaf rosette",
   mature: "Mature leaves",
@@ -23,7 +22,7 @@ export function describeLivingPatch(state, footprint, observed, key, label) {
   const tile = state.map[key],
     foot = footprint[key];
   const plant = tile.plantType
-    ? `${label(tile.plantType)} · ${tile.readyToHarvest ? "Ready to harvest" : (stages[tile.growthStage] ?? tile.growthStage)}.`
+    ? `${label(tile.plantType)} · ${tile.readyToHarvest ? "Ready to harvest" : (tile.growthStage === "sapling" ? (tile.plantType === "blueberry" ? "Young shrub" : "Young tree") : (stages[tile.growthStage] ?? tile.growthStage))}.`
     : ["grass", "wildflowers"].includes(tile.tile)
       ? "No planted crop here."
       : "No plant is growing here.";
@@ -91,6 +90,22 @@ export function describeLivingPatch(state, footprint, observed, key, label) {
   }
   return { plant, soil, relationship, recent, care };
 }
+// Report the known destination; inspection never discovers or changes a tile.
+export function describeBlockedMove(state, rules, command, label) {
+  const {dx, dy} = command;
+  if (!Number.isInteger(dx) || !Number.isInteger(dy) || Math.abs(dx) + Math.abs(dy) !== 1)
+    return "Choose one step north, south, east or west.";
+  const direction = dx > 0 ? "east" : dx < 0 ? "west" : dy > 0 ? "south" : "north";
+  const x = state.player.x + dx, y = state.player.y + dy;
+  if (x < 0 || y < 0 || x >= rules.mapWidth || y >= rules.mapHeight)
+    return `You cannot move ${direction}. You are at the ${direction} edge of the garden.`;
+  const tile = state.map[`${x},${y}`];
+  if (tile?.tile === "rock") return `You cannot move ${direction}. Rocks block that patch.`;
+  if (tile?.tile === "water") return `You cannot move ${direction}. Open water blocks that patch.`;
+  if (tile?.plantType) return `You cannot move ${direction}. ${label(tile.plantType)} is growing in that patch.`;
+  return "You cannot make that move.";
+}
+
 export function renderWaterAccounts(container, observed, key, label) {
   const doc = container.ownerDocument,
     el = (tag, text) => {
