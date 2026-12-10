@@ -177,3 +177,15 @@
 }
 #adventure-completions button[aria-selected="true"],
 #adventure-completions button:hover { background: #183738; }
+
+/* The map fits its own area; sidebar content cannot resize the camera. */
+#living-recovery-status { order: 3; font-size: 11px; flex-basis: 100%; margin: 0; text-transform: none; }
+#living-recovery label { display: flex; align-items: center; gap: 8px; }
+#living-recovery input { width: 20px; height: 20px; }
+#living-recovery button { min-height: 44px; margin: 4px; }
+@media (min-width: 701px) {
+  .command-mode #game-container { height: auto; align-items: flex-start; }
+  .command-mode #farm-view { height: clamp(280px, calc(100svh - 280px), 660px); }
+  .command-mode #info-panel { height: auto; overflow: visible; }
+  .command-mode #garden-adventure { flex: none; height: clamp(380px, 50svh, 500px); }
+}

@@ -7,7 +7,7 @@ export function createRenderer(
   { rules, presentation: display, artwork },
   getState,
   profileId,
-  { internalTileSize = null } = {},
+  { internalTileSize = null, fitToFarm = false } = {},
 ) {
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
@@ -19,7 +19,7 @@ export function createRenderer(
     ? Math.ceil(Math.max(1, ...Object.values(scales).flatMap(Object.values)))
     : 0;
   let tileSize = 1,
-    previewCache;
+    previewCache, lastSize = null;
   const loadImage = (src) =>
     new Promise((resolve) => {
       const image = new Image();
@@ -200,7 +200,8 @@ export function createRenderer(
     const container = document.getElementById("game-container");
     const panel = document.getElementById("info-panel");
     const stacked = getComputedStyle(container).flexDirection === "column";
-    const width =
+    const farm = document.getElementById("farm-view");
+    const width = fitToFarm ? farm.getBoundingClientRect().width :
       container.getBoundingClientRect().width -
       (stacked ? 0 : panel.getBoundingClientRect().width) -
       16;
@@ -209,7 +210,7 @@ export function createRenderer(
       .getBoundingClientRect().height;
     const height = stacked
       ? width
-      : container.getBoundingClientRect().height -
+      : (fitToFarm ? farm : container).getBoundingClientRect().height -
         16 -
         (controlsHeight ? controlsHeight + 8 : 0);
     tileSize = Math.max(
@@ -222,12 +223,16 @@ export function createRenderer(
     const backingSize = internalTileSize
       ? Math.min(displaySize, internalTileSize * display.viewport.tiles)
       : displaySize;
+    const signature = `${size}:${backingSize}`;
+    if (signature === lastSize) return false;
+    lastSize = signature;
     if (canvas.width !== backingSize) canvas.width = backingSize;
     if (canvas.height !== backingSize) canvas.height = backingSize;
     canvas.style.width = `${size}px`;
     canvas.style.height = `${size}px`;
     ctx.setTransform(backingSize / size, 0, 0, backingSize / size, 0, 0);
     ctx.imageSmoothingEnabled = false;
+    return true;
   }
   function render() {
     const state = getState(),

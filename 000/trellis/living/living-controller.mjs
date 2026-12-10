@@ -1,3 +1,4 @@
+import { createRecoverySlot, readRecovery, RECOVERY_KEY } from "./living-recovery.mjs";
 import { createGardenAdventure } from "./living-adventure.mjs";
 import { actionMinutes, workTime } from "../script/actions.js";
 import {
@@ -44,6 +45,7 @@ async function start() {
     authored = defs.rules,
     query = new URLSearchParams(location.search);
   const study = query.get("landscape") === "study";
+  const terminalMode = !study && query.get("interface") !== "classic";
   const fixedSeed =
     /^\d{1,10}$/.test(query.get("seed") ?? "") &&
     Number(query.get("seed")) <= 4294967295;
@@ -82,7 +84,7 @@ async function start() {
   let learningCatalog = { notes: [], sources: {} }, learningLoad = null;
   const viewState = () => adventure?.viewState() ?? sim.state;
   const internalTileSize = query.get("pixels") === "display" ? null : query.get("pixels") === "32" ? 32 : 64;
-  const base = createRenderer(defs, viewState, undefined, { internalTileSize });
+  const base = createRenderer(defs, viewState, undefined, { internalTileSize, fitToFarm: terminalMode });
   await base.load();
   const renderer = {
     ...base,
@@ -735,7 +737,7 @@ async function start() {
     $("end-day").textContent = "Observe next week";
     $("end-day").disabled = sim.week >= MAX_WEEKS;
     nearbyObserve.disabled = sim.week >= MAX_WEEKS;
-    $("save-size").textContent = "Download your garden to keep this visit.";
+    updateSaveStatus();
     $("download-save").hidden = true;
     $("download-backup").hidden = true;
     const plain = describeLivingPatch(s, sim.footprint, last, key, label);
@@ -827,6 +829,107 @@ async function start() {
     decorate({ details });
     adventure?.update();
   };
+  let downloaded = false, recoveryOn = false, recoveryRaw = null, recoveryCandidate = null;
+  let recoveryMessage = "Recovery is off. Download your garden to keep it.";
+  const recoverySlot = createRecoverySlot(() => localStorage);
+  const recoveryOptions = document.createElement("details");
+  recoveryOptions.id = "living-recovery";
+  recoveryOptions.innerHTML = '<summary>Save recovery</summary><label><input id="living-recovery-enable" type="checkbox"> Keep a recovery copy on this browser</label><p>The copy includes this garden and your note draft. Restore it explicitly after returning. Downloads remain your portable copy.</p><button id="living-recovery-restore" class="ui-button" hidden>Restore recovery</button><button id="living-recovery-download" class="ui-button" hidden>Download recovery data</button><button id="living-recovery-forget" class="ui-button" hidden>Remove recovery copy</button>';
+  $("living-tools").prepend(recoveryOptions);
+  const recoveryStatus = document.createElement("p");
+  recoveryStatus.id = "living-recovery-status";
+  recoveryStatus.setAttribute("role", "status");
+  $("game-controls").append(recoveryStatus);
+  function updateSaveStatus() {
+    setText("save-size", downloaded ? "Garden file generated. Keep the downloaded file." : "Garden has changes to download.");
+    setText("living-recovery-status", recoveryMessage);
+  }
+  function inspectRecovery() {
+    recoveryCandidate = null;
+    $("living-recovery-restore").hidden = true;
+    try {
+      recoveryRaw = recoverySlot.read();
+      recoveryCandidate = null;
+      if (recoveryRaw !== null) {
+        try { recoveryCandidate = readRecovery(recoveryRaw, authored); }
+        catch { recoveryMessage = "Recovery data could not be read. It is preserved; download it before removing it."; }
+        if (recoveryCandidate) recoveryMessage = "A recovery copy is available in Garden menu → Save recovery.";
+      }
+      $("living-recovery-enable").disabled = recoveryRaw !== null && !recoveryCandidate;
+      $("living-recovery-restore").hidden = !recoveryCandidate;
+      $("living-recovery-download").hidden = recoveryRaw === null;
+      $("living-recovery-forget").hidden = recoveryRaw === null;
+    } catch {
+      recoveryMessage = "Browser recovery is unavailable. Download your garden to keep it.";
+      $("living-recovery-enable").disabled = true;
+    }
+    updateSaveStatus();
+  }
+  function keepRecovery() {
+    if (!recoveryOn) return;
+    try {
+      const draft = $("living-handoff-note").value;
+      if (draft.length > MAX_NOTE_LENGTH || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(draft)) throw Error("Recovery note is invalid");
+      const raw = JSON.stringify({ version: 1, garden: sim.snapshot(), incoming: incomingNote, draft });
+      if (new TextEncoder().encode(raw).length > MAX_GARDEN_FILE_BYTES) throw Error("Recovery is too large; download the garden instead.");
+      recoverySlot.write(raw);
+      recoveryRaw = raw;
+      recoveryMessage = "Recovery is on. This garden is kept on this browser.";
+      $("living-recovery-download").hidden = false;
+      $("living-recovery-forget").hidden = false;
+    } catch (error) {
+      recoveryOn = false;
+      $("living-recovery-enable").checked = false;
+      recoveryMessage = "Recovery could not be updated. Download your garden. " + (error.message.includes("another tab") ? error.message : "The earlier copy is preserved.");
+    }
+    updateSaveStatus();
+  }
+  function gardenChanged() { downloaded = false; keepRecovery(); updateSaveStatus(); }
+  $("living-handoff-note").addEventListener("input", keepRecovery);
+  $("living-recovery-enable").onchange = () => {
+    if (ui.modalOpen() || debug?.isOpen() || busy) { $("living-recovery-enable").checked = recoveryOn; return; }
+    const enable = () => { recoveryOn = true; $("living-recovery-enable").checked = true; keepRecovery(); };
+    if (!$("living-recovery-enable").checked) {
+      recoveryOn = false; recoveryMessage = "Recovery is off. Any earlier copy is preserved."; updateSaveStatus(); return;
+    }
+    $("living-recovery-enable").checked = false;
+    if (recoveryRaw !== null) ui.message({ title: "Replace the recovery copy?", message: "This replaces the browser recovery with the garden currently open. You can restore or download the earlier copy first.", confirmText: "Replace recovery", cancelText: "Keep earlier copy", onConfirm: enable });
+    else enable();
+  };
+  $("living-recovery-restore").onclick = () => {
+    if (ui.modalOpen() || debug.isOpen() || busy) return;
+    inspectRecovery();
+    if (!recoveryCandidate) return;
+    const candidate = recoveryCandidate;
+    ui.message({ title: "Restore this recovery?", message: `Restore week ${candidate.garden.week}? This replaces the garden and note draft in this tab. Download the open garden first to keep it.`, confirmText: "Restore garden", cancelText: "Keep current garden", onConfirm: () => {
+      try {
+        if (!recoverySlot.unchanged()) throw Error("changed");
+      } catch { recoveryMessage = "Recovery changed or is unavailable. Try Restore again before replacing this garden."; updateSaveStatus(); return; }
+      sim = candidate.garden; seed = sim.state.seed;
+      resetVisit("resume"); incomingNote = candidate.incoming;
+      $("living-handoff-note").value = candidate.draft;
+      $("living-handoff-note").dispatchEvent(new Event("input"));
+      recoveryOn = true; $("living-recovery-enable").checked = true;
+      gardenChanged(); refresh();
+    } });
+  };
+  $("living-recovery-download").onclick = () => { if (ui.modalOpen() || debug?.isOpen() || busy) return; if (recoveryRaw !== null) downloadFile(recoveryRaw, "trellis-recovery-data.json"); };
+  $("living-recovery-forget").onclick = () => {
+    if (ui.modalOpen() || debug?.isOpen() || busy) return;
+    ui.message({ title: "Remove the recovery copy?", message: "Your open garden and downloaded files stay available. This removes only this browser's recovery copy.", confirmText: "Remove recovery", cancelText: "Keep recovery", onConfirm: () => {
+    try { recoverySlot.forget(); recoveryOn = false; recoveryMessage = "Recovery copy removed. Download your garden to keep it."; $("living-recovery-enable").checked = false; inspectRecovery(); }
+    catch { recoveryMessage = "Recovery changed or could not be removed. Reload before trying again."; updateSaveStatus(); }
+  } });
+  };
+  inspectRecovery();
+  window.addEventListener("storage", event => {
+    if (event.key !== RECOVERY_KEY && event.key !== null) return;
+    recoveryOn = false;
+    $("living-recovery-enable").checked = false;
+    inspectRecovery();
+    recoveryMessage = "Recovery changed in another tab. Restore that copy or download this garden before continuing.";
+    updateSaveStatus();
+  });
   function downloadFile(raw, name) {
     const url = URL.createObjectURL(
         new Blob([raw], { type: "application/json" }),
@@ -838,6 +941,7 @@ async function start() {
     URL.revokeObjectURL(url);
   }
   function download() {
+    downloaded = true; updateSaveStatus();
     downloadFile(
       JSON.stringify(sim.snapshot(), null, 2),
       `trellis-living-garden-${sim.state.seed}-week-${sim.week}.json`,
@@ -1042,6 +1146,7 @@ async function start() {
           if (!study && !fixedSeed) seed = newSeed();
           sim = createLivingGarden(authored, { seed, landscape: !study });
           resetVisit("start");
+          gardenChanged();
           refresh();
         },
       });
@@ -1108,6 +1213,7 @@ async function start() {
           sim.state.time.hour * 60 + sim.state.time.minute - openingMinutes,
         headline: recap?.headline,
       });
+      gardenChanged();
       refresh(result.action);
     }
     if (result.status === "ignored" && command.type === "move")
@@ -1125,6 +1231,7 @@ async function start() {
       const result = sim.dispatch({ type: "debug", line });
       if (result.status === "changed") {
         resetVisit("debug");
+        gardenChanged();
         refresh();
       }
       return result.message;
@@ -1164,6 +1271,7 @@ async function start() {
         raw,
         `trellis-garden-to-pass-on-${sim.state.seed}-week-${sim.week}.json`,
       );
+      downloaded = true; updateSaveStatus();
       $("living-handoff-status").textContent =
         "A garden file is ready to save and pass on. Your open garden has not changed.";
     } catch (error) {
@@ -1203,6 +1311,8 @@ async function start() {
             (incomingNote?.text.trim()
               ? " A personal note is available above the garden."
               : "");
+          gardenChanged();
+          downloaded = true; updateSaveStatus();
           refresh();
         },
       });
@@ -1228,7 +1338,7 @@ async function start() {
       busy = false;
     }
   };
-  if (!study && query.get("interface") !== "classic")
+  if (terminalMode)
     adventure = createGardenAdventure({
       defs,
       getGarden: () => sim,
@@ -1241,10 +1351,12 @@ async function start() {
   $("garden-menu")?.addEventListener("toggle", () => refresh(null, { map: false }));
   renderer.resize();
   refresh();
-  window.addEventListener("resize", () => {
-    renderer.resize();
-    renderer.render();
-  });
+  const resizeGarden = () => { if (renderer.resize()) renderer.render(); };
+  window.addEventListener("resize", resizeGarden);
+  if (terminalMode) {
+    const sizeObserver = new ResizeObserver(resizeGarden);
+    sizeObserver.observe($("farm-view"));
+  }
 }
 start().catch((error) => {
   console.error(error);
