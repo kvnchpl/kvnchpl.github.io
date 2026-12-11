@@ -89,6 +89,7 @@ export function createGardenAdventure({
   };
   function say(text) {
     const item = el("li");
+    if (text.startsWith("› ")) item.className = "garden-log-command";
     renderGardenText(item, text);
     $("adventure-journal").append(item);
     $("adventure-response").textContent = text;

@@ -15,7 +15,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   $("adventure-command").setAttribute("aria-label","Type a garden command (optional)");
   const care=document.createElement("section");care.id="tile-care";
   care.setAttribute("aria-label","Care for this tile");
-  care.innerHTML='<div id="tile-care-actions" role="group" aria-label="Available care actions"></div><p id="tile-care-keys">Arrows choose · Space / Z / Enter tend · Esc returns</p>';
+  care.innerHTML='<div id="tile-care-actions" role="group" aria-label="Available care actions"></div>';
   $("living-background").append($("adventure-form"));
   $("garden-adventure").append(care);
   $("garden-adventure").setAttribute("aria-label","Garden log and care actions");
