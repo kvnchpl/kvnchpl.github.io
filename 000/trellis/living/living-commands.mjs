@@ -38,8 +38,6 @@ export function parseGardenCommand(raw) {
     ].includes(text)
   )
     return { kind: "observe" };
-  if (["read", "read notes", "field notes"].includes(text))
-    return { kind: "read" };
   if (["save", "download", "save garden"].includes(text))
     return { kind: "save" };
   const look = text.match(/^(?:look(?: at)?|inspect)(?: (.+))?$/);
@@ -142,7 +140,7 @@ export function suggestGardenCommands(raw, state, species, label, selectedKey) {
   };
   const add = (text, outOfReach = false) => candidates.set(text, { text, outOfReach });
   for (const text of ["water", "mulch", "prepare soil", "plant", "harvest", "clear", "fill water",
-    "look around", "look here", "go north", "go south", "go east", "go west", "observe next week", "read notes", "save", "help"])
+    "look around", "look here", "go north", "go south", "go east", "go west", "observe next week", "save", "help"])
     add(text, ["water", "mulch", "prepare soil", "plant", "harvest", "clear"].includes(text) && selectedKey ? !reachable(selectedKey) : false);
   for (const id of Object.keys(species)) add(`plant ${label(id).toLowerCase()}`);
   const names = new Map();

@@ -7,7 +7,7 @@ export function createRenderer(
   { rules, presentation: display, artwork },
   getState,
   profileId,
-  { internalTileSize = null, fitToFarm = false, lazyPlantImages = false, onImagesReady = () => {}, growthCredit = () => 0 } = {},
+  { internalTileSize = null, groundedPlayer = false, fitToFarm = false, lazyPlantImages = false, onImagesReady = () => {}, growthCredit = () => 0 } = {},
 ) {
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
@@ -313,13 +313,13 @@ export function createRenderer(
       playerY = Math.round((state.player.y - startY) * tileSize + offset);
     const playerImage = cache.playerDirections[state.playerFacing] ?? cache.player;
     if (playerImage) {
-      // Static hovering pose: no animation loop or additional ecological state.
+      // Static character pose: no animation loop or additional ecological state.
       ctx.save();
-      ctx.globalAlpha = 0.8;
+      ctx.globalAlpha = groundedPlayer ? 1 : 0.8;
       ctx.drawImage(
         playerImage,
         playerX,
-        Math.round(playerY - 0.12 * tileSize),
+        Math.round(playerY - (groundedPlayer ? 0 : 0.12 * tileSize)),
         Math.round(size),
         Math.round(size),
       );
@@ -327,6 +327,18 @@ export function createRenderer(
     } else {
       ctx.fillStyle = display.playerColor;
       ctx.fillRect(playerX, playerY, size, size);
+    }
+    // A small warm pointer lies just inside the adjacent tile, never beneath the feet.
+    const front = state.facingTarget;
+    if (groundedPlayer && front && Math.abs(front.x-state.player.x)+Math.abs(front.y-state.player.y)===1 && known(front.x,front.y)) {
+      const dx=front.x-state.player.x,dy=front.y-state.player.y;
+      const cx=(state.player.x-startX+.5)*tileSize,cy=(state.player.y-startY+.5)*tileSize;
+      const tip=.7*tileSize,base=.56*tileSize,wing=.07*tileSize;
+      ctx.save();ctx.fillStyle="#ffe4a3";ctx.beginPath();
+      ctx.moveTo(cx+dx*tip,cy+dy*tip);
+      ctx.lineTo(cx+dx*base-dy*wing,cy+dy*base+dx*wing);
+      ctx.lineTo(cx+dx*base+dy*wing,cy+dy*base-dx*wing);
+      ctx.closePath();ctx.fill();ctx.restore();
     }
     if (state.showSelector !== false) {
       if (layered) {

@@ -13,7 +13,6 @@ export function createGardenAdventure({
   send,
   blocked,
   refresh,
-  read,
   save,
 }) {
   const $ = (id) => document.getElementById(id);
@@ -32,12 +31,12 @@ export function createGardenAdventure({
   const background=el("div");background.id="living-background";background.hidden=true;
   $("game-container").after(background);
   // Keep controller-owned nodes detached from ordinary play, without menu sections.
-  for(const id of ["living-open-learning","living-banner","living-guide","living-observations","living-landscape","living-learning","living-tools","living-recovery-status"]) if($(id))background.append($(id));
+  for(const id of ["living-banner","living-guide","living-observations","living-landscape","living-tools","living-recovery-status"]) if($(id))background.append($(id));
   $("living-export").textContent="Save garden";$("game-controls").append($("living-export"));
   $("living-observe-nearby").hidden=true;
-  background.append($("living-time-left"), $("end-day"));$("day-controls").hidden=true;
+  background.append($("living-time-left"));$("game-controls").append($("end-day"));$("day-controls").hidden=true;
   background.append($("debug-toggle"));
-  $("move-label").textContent="Move orb";
+  $("move-label").textContent="Walk";
   const tileHeading = $("info-panel").querySelector("h2");
   tileHeading.textContent = "This patch";
   tileHeading.id = "tile-stat-heading";
@@ -195,7 +194,7 @@ export function createGardenAdventure({
     if (intent.kind === "here") {
       const p = current().player;
       inspect(`${p.x},${p.y}`);
-      say("You choose the patch under the orb.");
+      say("You choose the patch beneath the gardener.");
       return;
     }
     if (intent.kind === "move") {
@@ -229,14 +228,6 @@ export function createGardenAdventure({
       send({ type: "requestEndDay" });
       return;
     }
-    if (intent.kind === "read") {
-      const notes = $("living-learning");
-      $("game-container").after(notes);
-      notes.hidden = false;
-      read();
-      say("The field notes are open.");
-      return;
-    }
     if (intent.kind === "save") {
       save();
       say(
@@ -253,7 +244,7 @@ export function createGardenAdventure({
     }
     say(
       intent.kind === "help"
-        ? "Try look around, go north, water, prepare soil, plant strawberry, mulch, harvest, clear, fill water, observe next week, read notes or save. Actions apply to the patch you are looking at."
+        ? "Try look around, go north, water, prepare soil, plant strawberry, mulch, harvest, clear, fill water, observe next week or save. Actions apply to the patch you are looking at."
         : "I do not know that command. Try help, or choose one of the suggested actions.",
     );
   }
@@ -387,7 +378,7 @@ export function createGardenAdventure({
     say(
       origin === "resume" || origin === "handoff"
         ? "Welcome back to the garden. Check a plant to see how it is doing, or open Tend to care for it."
-        : "Welcome to your garden. Walk with the arrows and turn with W A S D; open the menu with Space, Z or Enter, then choose Check or Tend. You can also click a patch or type a command below. Take your time—the garden waits while you do.",
+        : "Welcome to your garden. Walk with the arrows and turn with W A S D; check the tile ahead with Space, Z or Enter, and use T to tend it. You can also click a patch or type a command below. Take your time—the garden waits while you do.",
     );
   }
   reset("start");
@@ -399,6 +390,7 @@ export function createGardenAdventure({
     record,
     reset,
     inspect,
+    releaseFocus() { target = null; pinned = false; mapFocused = false; },
     routeAction,
     get pinned() { return pinned; },
     get targetLabel() { const tile = current().map[key()]; return label(tile.plantType ?? tile.tile); },

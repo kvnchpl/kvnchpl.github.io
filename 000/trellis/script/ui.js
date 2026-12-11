@@ -77,7 +77,7 @@ export function createUI(
             : "No plant growing here",
         ];
     if (isSoil(tile))
-      facts.push(tile.moisture > 0 ? "Some stored water" : "No stored water");
+      facts.push(tile.moisture > 0 ? "Water in the soil" : "No water left in the soil");
     if (tile.mulch) facts.push("Mulch covers the soil");
     detail.textContent = facts.join(" · ");
     identification.replaceChildren(title, detail);

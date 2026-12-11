@@ -12,14 +12,9 @@
 
 #living-patch-comparison{border-top:1px solid #556052;margin-top:12px;padding-top:4px}#living-patch-comparison label{display:grid;gap:6px;margin:8px 0}#living-compare-patch{width:100%;max-width:420px;min-height:44px;font:inherit;background:#161f24;color:#fff2cf;border:1px solid #9d9f91;padding:6px}#living-compare-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:480px}#living-compare-images figure{margin:0;min-width:0}#living-compare-images img{display:block;width:96px;max-width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;border:1px solid #777;margin:6px 0}#living-compare-images figcaption{color:#c5e775}#living-compare-images p{font-size:12px;overflow-wrap:anywhere}
 
-#living-learning{width:90dvw;max-width:1100px;font:13px/1.6 monospace;margin:18px 0;padding:14px;border:1px solid #777;overflow-wrap:anywhere}#living-learning *{text-transform:none}#living-learning h2{font-size:18px}#living-learning h3{font-size:17px;margin:8px 0}#living-learning h4{font-size:13px;font-weight:400;color:#c5e775;margin-top:16px}#living-learning p{margin:10px 0}#living-learning summary{min-height:44px;padding-top:10px;cursor:pointer}#living-learning label{display:grid;gap:6px;margin:12px 0}#living-learning-choice{font:inherit;max-width:100%;width:100%;min-height:44px;padding:6px;background:#161f24;color:#fff2cf;border:1px solid #9d9f91}#living-learning-kind{color:#c5e775}#living-learning-context,#living-learning-patch{color:#d9d0b4}#living-learning article{max-width:72ch}#living-learning-questions{padding-left:20px}#living-learning-questions li{margin:8px 0}#living-learning a{color:#a5e5df;text-decoration:underline}#living-open-learning{display:block;min-height:44px;width:100%;margin-bottom:12px}
-@media(max-width:700px){#living-learning{width:94dvw}}
 
-#living-learning-return{min-height:44px;margin-top:14px}#living-learning a{display:inline-block;min-height:44px;padding:10px 0}
 
-#living-learning-observation{margin:16px 0;border-top:1px solid #556052;border-bottom:1px solid #556052;padding:4px 0}#living-learning-observation ul{padding-left:20px}#living-learning-observation li{margin:10px 0}#living-learning-observation button{display:block;min-height:44px;margin-top:8px}#living-compare-back-to-reading{min-height:44px;margin:10px 0}
 
-#living-learning-related{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#living-learning-related button{min-height:44px;white-space:normal;text-align:left;max-width:100%}
 
 #game-message-modal:has(#living-removal-copy){max-height:88dvh;overflow-y:auto;max-width:560px}#game-message-modal:has(#living-removal-copy) *{text-transform:none}#living-removal-copy{padding-left:20px;text-align:left;line-height:1.6}#living-removal-copy li{margin:10px 0}#living-removal-details{text-align:left;line-height:1.6;margin:14px 0}#living-removal-more{min-height:44px;cursor:pointer;padding-top:10px}#living-removal-details table{width:100%;border-collapse:collapse;margin-top:12px}#living-removal-details caption{margin-bottom:8px}#living-removal-details th,#living-removal-details td{padding:5px;text-align:left;border-bottom:1px solid #556052}#game-message-modal:has(#living-removal-copy) button{min-height:44px;white-space:normal}
 
@@ -53,7 +48,7 @@
 #adventure-journal li { margin: 8px 0; overflow-wrap: anywhere; }
 @media (max-width: 700px) { #garden-adventure { grid-area: actions; } }
 
-/* Extra study and learning windows live in a single optional menu. */
+/* Earlier study panels stay outside ordinary play. */
 .command-mode #living-patch-recent { display:none; }
 
 /* One chosen patch, one compact movement control, one tending area. */

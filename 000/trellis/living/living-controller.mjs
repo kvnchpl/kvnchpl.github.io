@@ -77,6 +77,7 @@ async function start() {
     ...Object.fromEntries(Object.keys(sim.rules.species).map(id =>
       [id, authored.plantCatalog.plants[id].name])),
   };
+  defs.presentation.playerSize = 0.9;
   defs.presentation.plants.yields.winterSquash = "Winter squash";
   defs.artwork = validateArtwork({
     version: 1,
@@ -84,13 +85,12 @@ async function start() {
     profiles: { living: livingArtwork },
     speciesAliases: {},
   }, defs.rules);
-  let learningCatalog = { notes: [], sources: {} }, learningLoad = null;
   const viewState = () => {
     const state = adventure?.viewState() ?? sim.state;
-    return fieldControls ? { ...state, playerFacing: fieldControls.facing } : state;
+    return fieldControls ? { ...state, playerFacing: fieldControls.facing, facingTarget: adventure.pinned ? null : fieldControls.ahead } : state;
   };
   const internalTileSize = query.get("pixels") === "display" ? null : query.get("pixels") === "32" ? 32 : 64;
-  const base = createRenderer(defs, viewState, undefined, { internalTileSize, fitToFarm: terminalMode, lazyPlantImages: true, growthCredit: (tile, x, y) => tile === sim.state.map[`${x},${y}`] ? sim.creditAt(x, y) : 0, onImagesReady: () => { if (ui) refresh(); } });
+  const base = createRenderer(defs, viewState, undefined, { internalTileSize, groundedPlayer: true, fitToFarm: terminalMode, lazyPlantImages: true, growthCredit: (tile, x, y) => tile === sim.state.map[`${x},${y}`] ? sim.creditAt(x, y) : 0, onImagesReady: () => { if (ui) refresh(); } });
   await base.load();
   const renderer = {
     ...base,
@@ -165,7 +165,7 @@ async function start() {
   visit.id = "living-visit";
   visit.setAttribute("aria-labelledby", "living-visit-heading");
   visit.innerHTML =
-    '<h2 id="living-visit-heading">This visit</h2><p id="living-visit-notice" role="status" aria-live="polite" aria-atomic="true"></p><p id="living-visit-care"></p><details id="living-visit-details" hidden><summary>What changed this week</summary><ul id="living-visit-changes"></ul><details id="living-patch-comparison"><summary>Compare a patch</summary><label>Patch<select id="living-compare-patch"></select></label><div id="living-compare-images"><figure><figcaption>After tending</figcaption><img id="living-compare-before" width="96" height="96" alt=""></figure><figure><figcaption id="living-compare-ended">Week ended</figcaption><img id="living-compare-after" width="96" height="96" alt=""></figure></div><p id="living-compare-summary"></p><details id="living-compare-numbers"><summary>Show the numbers</summary><p id="living-compare-before-state"></p><p id="living-compare-after-state"></p><p id="living-compare-growth"></p></details><button id="living-compare-back-to-reading" class="ui-button" hidden>Return to field notes</button><p>These are past snapshots. Later care changes the map, not this comparison. Inspect the map for current conditions.</p></details><p>This compares the garden after tending with the end of that interval. Later care is separate. Growth and water supply do not diagnose health.</p></details>';
+    '<h2 id="living-visit-heading">This visit</h2><p id="living-visit-notice" role="status" aria-live="polite" aria-atomic="true"></p><p id="living-visit-care"></p><details id="living-visit-details" hidden><summary>What changed this week</summary><ul id="living-visit-changes"></ul><details id="living-patch-comparison"><summary>Compare a patch</summary><label>Patch<select id="living-compare-patch"></select></label><div id="living-compare-images"><figure><figcaption>After tending</figcaption><img id="living-compare-before" width="96" height="96" alt=""></figure><figure><figcaption id="living-compare-ended">Week ended</figcaption><img id="living-compare-after" width="96" height="96" alt=""></figure></div><p id="living-compare-summary"></p><details id="living-compare-numbers"><summary>Show the numbers</summary><p id="living-compare-before-state"></p><p id="living-compare-after-state"></p><p id="living-compare-growth"></p></details><p>These are past snapshots. Later care changes the map, not this comparison. Inspect the map for current conditions.</p></details><p>This compares the garden after tending with the end of that interval. Later care is separate. Growth and water supply do not diagnose health.</p></details>';
   const incoming = document.createElement("details");
   incoming.id = "living-incoming-note";
   incoming.hidden = true;
@@ -188,7 +188,7 @@ async function start() {
   const guide = document.createElement("details");
   guide.id = "living-guide";
   guide.innerHTML =
-    "<summary>Garden guide · controls, visual cues and sources</summary><p>Use WASD to move the orb through open cells and arrows to select a neighboring plant, or use the touch controls. Planted cells block movement; select a plant from beside it to tend it. [1] plants, [3] adds water immediately and [5] adds mulch. You can also observe without tending. Download your garden before leaving if you want to return.</p><p>Inset green outlines show modeled squash cover; dotted outlines show shared root requests. These ecological footprints are separate from the artistic size of overlapping plants.</p><p>You can keep a plant, harvest it or make room for another. Before a plant is removed, you can look at what would change around it and change your mind.</p>";
+    "<summary>Garden guide · controls, visual cues and sources</summary><p>Use WASD to move the gardener through open cells and arrows to select a neighboring plant, or use the touch controls. Planted cells block movement; select a plant from beside it to tend it. [1] plants, [3] adds water immediately and [5] adds mulch. You can also observe without tending. Download your garden before leaving if you want to return.</p><p>Inset green outlines show modeled squash cover; dotted outlines show shared root requests. These ecological footprints are separate from the artistic size of overlapping plants.</p><p>You can keep a plant, harvest it or make room for another. Before a plant is removed, you can look at what would change around it and change your mind.</p>";
   for (const detail of [
     ...$("living-banner").querySelectorAll(":scope > details"),
   ])
@@ -270,253 +270,6 @@ async function start() {
   }
   for (const id of ["living-patch-details", "living-water-details"])
     $(id).addEventListener("toggle", showWaterAccounts);
-  const learningSection = document.createElement("section");
-  learningSection.id = "living-learning";
-  learningSection.setAttribute("aria-labelledby", "living-learning-heading");
-  learningSection.innerHTML =
-    '<h2 id="living-learning-heading">Learn with the garden</h2><p>Follow a question about plants, relationships or care.</p><details id="living-learning-details"><summary>Read field notes</summary><label>Field note<select id="living-learning-choice"></select></label><p id="living-learning-patch"></p><article aria-labelledby="living-learning-title"><p id="living-learning-kind"></p><h3 id="living-learning-title"></h3><p id="living-learning-context"></p><div id="living-learning-body"></div><div id="living-learning-sources"><h4>Read in context</h4><div id="living-learning-links"></div></div><h4>In Trellis</h4><p id="living-learning-game"></p><details id="living-learning-observation"><summary>Look in this garden</summary><p>Current conditions and the latest completed interval, recorded by Trellis’s authored model.</p><h4>Current conditions</h4><ul id="living-learning-now"></ul><p id="living-learning-now-empty">No matching planting is currently present in this modeled garden.</p><p id="living-learning-support-now" hidden></p><h4 id="living-learning-interval-label"></h4><ul id="living-learning-intervals"></ul><p id="living-learning-evidence-note"></p></details><nav id="living-learning-related" aria-label="Related field notes"></nav><h4>Questions written for Trellis</h4><ul id="living-learning-questions"></ul></article><button id="living-learning-return" class="ui-button">Return to garden</button></details>';
-  tools.before(learningSection);
-  const learningKinds = {
-    "horticulture": "Horticultural guidance",
-    "community-account":
-      "Community account · agricultural and spiritual relationships",
-    "trellis-reflection": "Trellis reflection · authored for this game",
-  };
-  async function ensureLearning() {
-    if (learningCatalog.notes.length) return true;
-    if (!learningLoad) learningLoad = (async () => {
-      $("living-learning-title").textContent = "Loading field notes…";
-      try {
-        const catalog = await fetchJSON(new URL("./living-learning.json", import.meta.url));
-        if (!Array.isArray(catalog.notes) || !catalog.notes.length || !catalog.sources)
-          throw Error("Invalid field notes");
-        learningCatalog = catalog;
-        Object.assign(defs.sources, catalog.sources);
-        $("living-learning-choice").replaceChildren(...catalog.notes.map(note => {
-          const option = document.createElement("option");
-          option.value = note.id;
-          option.textContent = note.title;
-          return option;
-        }));
-        renderLearning();
-        retryNotes.hidden = true;
-        return true;
-      } catch {
-        $("living-learning-title").textContent = "Field notes could not load. Your garden is still playable.";
-        return false;
-      } finally { learningLoad = null; }
-    })();
-    return learningLoad;
-  }
-  const retryNotes = document.createElement("button");
-  retryNotes.className = "ui-button";
-  retryNotes.textContent = "Load field notes";
-  retryNotes.onclick = () => ensureLearning();
-  $("living-learning-details").append(retryNotes);
-  function renderLearning() {
-    const note = learningCatalog.notes.find(
-      (note) => note.id === $("living-learning-choice").value,
-    );
-    if (!note) return;
-    $("living-learning-kind").textContent = learningKinds[note.kind];
-    $("living-learning-title").textContent = note.title;
-    $("living-learning-context").textContent = note.context;
-    $("living-learning-game").textContent = note.game;
-    $("living-learning-body").replaceChildren(
-      ...note.paragraphs.map((text) => {
-        const p = document.createElement("p");
-        p.textContent = text;
-        return p;
-      }),
-    );
-    $("living-learning-questions").replaceChildren(
-      ...note.questions.map((text) => {
-        const li = document.createElement("li");
-        li.textContent = text;
-        return li;
-      }),
-    );
-    $("living-learning-sources").hidden = !note.sourceIds.length;
-    $("living-learning-links").replaceChildren(
-      ...note.sourceIds.map((id) => {
-        const source = defs.sources[id],
-          p = document.createElement("p"),
-          a = document.createElement("a");
-        a.href = source.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = source.title;
-        p.append(a, document.createTextNode(" — " + source.attribution));
-        return p;
-      }),
-    );
-    $("living-learning-related").replaceChildren(
-      ...(note.relatedNoteIds ?? []).map((id) => {
-        const related = learningCatalog.notes.find((n) => n.id === id),
-          button = document.createElement("button");
-        button.className = "ui-button";
-        button.dataset.noteId = id;
-        button.textContent = "Read: " + related.title;
-        button.onclick = () => {
-          $("living-learning-choice").value = id;
-          renderLearning();
-          $("living-learning-choice").focus({ preventScroll: true });
-          $("living-learning-title").scrollIntoView({
-            block: "start",
-            behavior: "auto",
-          });
-        };
-        return button;
-      }),
-    );
-    renderLearningEvidence();
-  }
-
-  function showLearningComparison(key) {
-    if (
-      ui.modalOpen() ||
-      debug?.isOpen() ||
-      busy ||
-      !recap ||
-      !Object.hasOwn(recap.before, key)
-    )
-      return;
-    $("living-visit-details").open = true;
-    $("living-patch-comparison").open = true;
-    $("living-compare-patch").value = key;
-    renderComparison();
-    $("living-compare-back-to-reading").hidden = false;
-    $("living-compare-patch").focus({ preventScroll: true });
-    $("living-patch-comparison").scrollIntoView({
-      block: "start",
-      behavior: "auto",
-    });
-  }
-  function renderLearningEvidence() {
-    if (!$("living-learning-observation").open) return;
-    const note = learningCatalog.notes.find(
-      (n) => n.id === $("living-learning-choice").value,
-    );
-    if (!note) return;
-    const s = viewState(),
-      selectedKey = `${s.selector.x},${s.selector.y}`,
-      observed = sim.observation;
-    const relevant = (key, type) =>
-      note.plants.length ? note.plants.includes(type) : key === selectedKey;
-    const current = Object.entries(s.map).filter(([key, tile]) =>
-      relevant(key, tile.plantType),
-    );
-    $("living-learning-now").replaceChildren(
-      ...current.map(([key, tile]) => {
-        const li = document.createElement("li");
-        li.textContent = !isSoil(tile)
-          ? `Now at (${key}): ${defs.presentation.tiles.labels[tile.tile]}; soil water is not tracked here.`
-          : `Now at (${key}): ${tile.plantType ? label(tile.plantType) + " · " + tile.growthStage : "unplanted soil"}; reserve ${fmt(tile.moisture)} / 100; ${tile.mulch ? "mulched" : "unmulched"}.`;
-        return li;
-      }),
-    );
-    $("living-learning-now-empty").hidden = current.length > 0;
-    $("living-learning-interval-label").textContent = observed
-      ? `Last recorded interval · week ${observed.week}`
-      : "No earlier interval account is loaded";
-    const rows = [];
-    if (observed) {
-      for (const [key, account] of Object.entries(observed.plants))
-        if (relevant(key, account.species)) {
-          const li = document.createElement("li");
-          li.textContent = `Week ${observed.week} occupant at (${key}), ${label(account.species)}: requested ${fmt(account.requested)}, supplied ${fmt(account.uptake)}, unmet ${fmt(account.unmet)} water units. `;
-          if (recap?.week === observed.week) {
-            const button = document.createElement("button");
-            button.className = "ui-button";
-            button.dataset.compareKey = key;
-            button.textContent = `Compare week ${observed.week} at (${key})`;
-            button.onclick = () => showLearningComparison(key);
-            li.append(button);
-          }
-          rows.push(li);
-        }
-      if (!note.plants.length && !observed.plants[selectedKey]) {
-        const row = observed.rows[selectedKey],
-          li = document.createElement("li");
-        li.textContent =
-          row.modeled === false
-            ? `Week ${observed.week} at (${selectedKey}): this surface had no soil-water account.`
-            : `Week ${observed.week} soil at (${selectedKey}): after tending ${fmt(row.initial)} → ending reserve ${fmt(row.reserve)}; no plant occupied this cell in that interval. `;
-        if (recap?.week === observed.week) {
-          const button = document.createElement("button");
-          button.className = "ui-button";
-          button.dataset.compareKey = selectedKey;
-          button.textContent = `Compare week ${observed.week} at (${selectedKey})`;
-          button.onclick = () => showLearningComparison(selectedKey);
-          li.append(button);
-        }
-        rows.push(li);
-      }
-    }
-    $("living-learning-intervals").replaceChildren(...rows);
-    $("living-learning-evidence-note").textContent = !observed
-      ? "Observe a week, with or without tending, to gather an account. The field notes are available now."
-      : !rows.length
-        ? "No matching plant record exists in the last observed interval. This describes only the modeled garden."
-        : `These records may predate later care, removal or a new planting, even of the same kind. They are water accounts, not health diagnoses.${recap ? "" : " Before/after images are not retained for this account."}`;
-    const support =
-      note.plants.includes("corn") && note.plants.includes("poleBean")
-        ? sim.relationships
-        : [];
-    $("living-learning-support-now").hidden = !support.length;
-    $("living-learning-support-now").textContent =
-      support
-        .map(
-          (r) =>
-            `Now at (${r.key}): ${r.available ? "eligible neighboring corn support available" : "no eligible neighboring corn support yet"}.`,
-        )
-        .join(" ") +
-      " This indicator describes available support; attachment is not modeled.";
-  }
-  $("living-learning-observation").addEventListener("toggle", () => {
-    if ($("living-learning-observation").open) renderLearningEvidence();
-  });
-  $("living-learning-details").addEventListener("toggle", () => {
-    if ($("living-learning-details").open) {
-      ensureLearning().then(loaded => { if (loaded) renderLearningEvidence(); });
-    }
-  });
-  $("living-compare-back-to-reading").onclick = () => {
-    if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy) return;
-    $("living-learning-details").open = true;
-    renderLearningEvidence();
-    $("living-learning-choice").focus({ preventScroll: true });
-    learningSection.scrollIntoView({ block: "start", behavior: "auto" });
-  };
-  $("living-learning-choice").onchange = renderLearning;
-  $("living-learning-return").onclick = () => {
-    if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy) return;
-    $("living-learning-details").open = false;
-    if (adventure) learningSection.hidden = true;
-    $("game-canvas").focus({ preventScroll: true });
-    $("game-container").scrollIntoView({ block: "start", behavior: "auto" });
-  };
-  const learningButton = document.createElement("button");
-  learningButton.id = "living-open-learning";
-  learningButton.className = "ui-button";
-  learningButton.textContent = "Learn with this patch";
-  learningButton.onclick = async () => {
-    if (ui.modalOpen() || fieldControls?.isOpen() || debug?.isOpen() || busy) return;
-    $("living-learning-details").open = true;
-    if (!await ensureLearning() || !$("living-learning-details").open) return;
-    const s = sim.state,
-      t = s.map[`${s.selector.x},${s.selector.y}`],
-      note =
-        learningCatalog.notes.find((n) => n.plants.includes(t.plantType)) ??
-        learningCatalog.notes.find((n) => n.kind === "trellis-reflection");
-    $("living-learning-choice").value = note.id;
-    renderLearning();
-    $("living-learning-details").open = true;
-    $("living-learning-choice").focus({ preventScroll: true });
-    learningSection.scrollIntoView({ block: "start", behavior: "auto" });
-  };
-  panel.prepend(learningButton);
-
   const setText = (id, value) => {
     if ($(id).textContent !== value) $(id).textContent = value;
   };
@@ -745,7 +498,6 @@ async function start() {
       updateNoteCount();
       $("living-handoff-status").textContent = "";
     }
-    $("living-compare-back-to-reading").hidden = true;
     recap = null;
     comparisonKey = null;
     visitOrigin = origin;
@@ -783,11 +535,7 @@ async function start() {
             `${defs.presentation.tiles.labels[type]}: ${terrainCounts[type] ?? 0}`,
         )
         .join(" · ");
-      if ($("living-learning-details").open) renderLearningEvidence();
-      const selected =
-        viewState().map[`${viewState().selector.x},${viewState().selector.y}`];
-      $("living-learning-patch").textContent =
-        `Selected patch (${viewState().selector.x},${viewState().selector.y}): ${selected.plantType ? IDENTITIES[selected.plantType] : defs.presentation.tiles.labels[selected.tile]}.`;
+
     }
     const s = viewState(),
       key = `${s.selector.x},${s.selector.y}`,
@@ -806,7 +554,12 @@ async function start() {
     updateSaveStatus();
     $("download-save").hidden = true;
     $("download-backup").hidden = true;
-    const plain = describeLivingPatch(s, sim.footprint, last, key, label);
+    const plain = fieldControls?.atEdge
+      ? {plant:`The garden ends to the ${fieldControls.facing}.`,soil:"There is no tile ahead.",relationship:"",recent:"",care:"Turn toward a tile in the garden."}
+      : describeLivingPatch(s, sim.footprint, last, key, label);
+    if ($("tile-stat-heading"))
+      setText("tile-stat-heading", adventure.pinned ? "Selected tile" : `Ahead · ${fieldControls?.facing ?? "south"}`);
+    $("tile-image").hidden = Boolean(fieldControls?.atEdge);
     for (const [part, text] of Object.entries(plain))
       setText(
         "living-patch-" + (part === "relationship" ? "relationships" : part),
@@ -1401,7 +1154,6 @@ async function start() {
       send,
       blocked: () => ui.modalOpen() || fieldControls?.isOpen() || debug.isOpen() || busy,
       refresh,
-      read: () => $("living-open-learning").click(),
       save: download,
     });
   if (adventure && query.get("controls") !== "terminal") {
