@@ -293,3 +293,11 @@
  .overlay-garden #touch-controls { position:absolute; bottom:84px; left:50%; transform:translateX(-50%); z-index:7; width:max-content; }
  .overlay-garden #tile-identification { z-index:8; }
 }
+
+.overlay-garden #game-canvas { touch-action:none; cursor:grab; }
+.overlay-garden #game-canvas.is-panning { cursor:grabbing; }
+#map-view-controls { display:flex; align-items:center; justify-content:center; gap:4px; padding:4px; border:1px solid var(--garden-hud-line); border-radius:4px; background:#0b2029; }
+#map-view-controls button { min-width:44px; min-height:44px; padding:6px 8px; border:1px solid var(--garden-hud-line); border-radius:3px; background:#15333e; color:#f0eddb; font:12px var(--font-family); text-transform:none; }
+#map-view-controls button:disabled { opacity:.45; }
+#map-zoom { min-width:4ch; color:#efd194; font:11px var(--font-family); text-align:center; }
+@media (min-width:1100px) { .overlay-garden #map-view-controls { position:absolute; top:12px; left:50%; transform:translateX(-50%); z-index:6; } }

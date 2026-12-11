@@ -29,6 +29,46 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   controls.setAttribute("aria-label","Garden controls");
   controls.innerHTML='<button type="button" id="field-menu-button">Inspect <small>Space / Z / Enter</small></button><button type="button" id="field-back-button">Back <small>X / Esc</small></button>';
   farm.append(controls);
+  const viewControls=document.createElement("div");viewControls.id="map-view-controls";
+  viewControls.setAttribute("role","group");viewControls.setAttribute("aria-label","Map view");
+  viewControls.innerHTML='<button type="button" id="map-zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button><output id="map-zoom" aria-label="Map zoom" aria-live="off">100%</output><button type="button" id="map-zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button><button type="button" id="map-fit" title="Fit the whole garden (0)">Fit garden</button>';
+  farm.append(viewControls);
+  const changeView=options=>{if(!blocked())ui.changeView(options);};
+  $("map-zoom-in").onclick=()=>changeView({factor:1.25});
+  $("map-zoom-out").onclick=()=>changeView({factor:1/1.25});
+  $("map-fit").onclick=()=>changeView({reset:true});
+  const pointers=new Map();let drag=null,ignoreClick=false;
+  canvas.addEventListener("wheel",event=>{
+    if(blocked())return;event.preventDefault();
+    const pixels=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?canvas.clientHeight:1);
+    changeView({factor:Math.exp(Math.max(-.7,Math.min(.7,-pixels*.0015))),clientX:event.clientX,clientY:event.clientY});
+  },{passive:false});
+  canvas.addEventListener("pointerdown",event=>{
+    if(blocked()||![0,1].includes(event.button))return;
+    if(!pointers.size){ignoreClick=false;drag={x:event.clientX,y:event.clientY,moved:false};}
+    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});canvas.setPointerCapture(event.pointerId);
+    if(event.button===1){event.preventDefault();ignoreClick=true;}
+    if(pointers.size===2){drag.moved=true;ignoreClick=true;}
+  });
+  canvas.addEventListener("pointermove",event=>{
+    if(!pointers.has(event.pointerId)||blocked())return;
+    const before=[...pointers.values()];pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    const after=[...pointers.values()];
+    if(after.length===2){
+      const center=p=>({x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2});
+      const distance=p=>Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+      const old=center(before),next=center(after),d=distance(before);
+      event.preventDefault();changeView({factor:d?distance(after)/d:1,dx:next.x-old.x,dy:next.y-old.y,clientX:old.x,clientY:old.y});
+    }else if(after.length===1){
+      if(!drag.moved&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<5)return;
+      const dx=drag.moved?after[0].x-before[0].x:event.clientX-drag.x,dy=drag.moved?after[0].y-before[0].y:event.clientY-drag.y;
+      drag.moved=true;ignoreClick=true;canvas.classList.add("is-panning");event.preventDefault();changeView({dx,dy});
+    }
+  });
+  const endPointer=event=>{if(!pointers.has(event.pointerId))return;pointers.delete(event.pointerId);if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);if(!pointers.size){drag=null;canvas.classList.remove("is-panning");}};
+  for(const name of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(name,endPointer);
+  canvas.addEventListener("auxclick",event=>event.preventDefault());
+
   $("move-label").textContent="Walk";
   $("adventure-command").setAttribute("aria-label","Type a garden command (optional)");
   const care=document.createElement("section");care.id="tile-care";
@@ -51,12 +91,15 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   function release() { checkedKey=null;adventure.releaseFocus({keepTarget:true});ui.hideIdentification(); }
   function update() {
     syncPanels();
+    const zoom=ui.getView().zoom,text=`${Math.round(zoom*100)}%`;
+    if($("map-zoom").textContent!==text)$("map-zoom").textContent=text;
+    $("map-zoom-in").disabled=zoom>=4;$("map-zoom-out").disabled=zoom<=.5;
     // Reuse the map's event-driven resize result; panel content never sizes the map.
     const size=canvas.style.height,container=$("game-container");
     if(size&&container.style.getPropertyValue("--garden-map-height")!==size)
       container.style.setProperty("--garden-map-height",size);
     const dir=names[facing.join(",")];
-    canvas.setAttribute("aria-label",`Garden. Facing ${dir}. WASD walks; arrows turn. Space, Z or Enter checks the tile; press again to choose care actions with the arrows. T also focuses care. Escape returns to the map. X or Escape goes back.${adventure.pinned?" A clicked tile is selected; turning or walking looks ahead again.":""}`);
+    canvas.setAttribute("aria-label",`Garden. Facing ${dir}. WASD walks; arrows turn. Drag to pan; wheel or plus/minus zooms; zero fits the garden; Shift with arrows pans. Space, Z or Enter checks the tile; press again to choose care actions with the arrows. T also focuses care. Escape returns to the map. X or Escape goes back.${adventure.pinned?" A clicked tile is selected; turning or walking looks ahead again.":""}`);
     renderCare();
   }
   function showInfo(key) {
@@ -150,7 +193,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
       if(event.target.id==="adventure-command"&&key==="Escape"&&event.target.getAttribute("aria-expanded")!=="true"){event.preventDefault();event.stopImmediatePropagation();canvas.focus({preventScroll:true});}return;
     }
     const confirm=["z","Enter"," "].includes(key),cancel=["x","Escape"].includes(key);
-    if(!directions[key]&&!confirm&&!cancel&&!["c","t","Tab"].includes(key))return;
+    if(!directions[key]&&!confirm&&!cancel&&!["c","t","Tab","+","=","-","_","0"].includes(key))return;
     if(event.repeat&&!directions[key]){event.preventDefault();event.stopImmediatePropagation();return;}
     if(ui.modalOpen()){
       if(cancel){event.preventDefault();event.stopImmediatePropagation();back();}
@@ -158,6 +201,12 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
       else if(directions[key]){event.preventDefault();event.stopImmediatePropagation();focusDirection(key,document.querySelector('.modal-overlay[style*="flex"] .modal'));}return;
     }
     if(blocked())return;
+    if(["+","=","-","_","0"].includes(key)){
+      event.preventDefault();event.stopImmediatePropagation();changeView(key==="0"?{reset:true}:{factor:["+","="].includes(key)?1.25:1/1.25});return;
+    }
+    if(event.shiftKey&&key.startsWith("Arrow")&&directions[key]){
+      event.preventDefault();event.stopImmediatePropagation();const [dx,dy]=directions[key];changeView({dx:-dx*ui.getView().tileSize/2,dy:-dy*ui.getView().tileSize/2});return;
+    }
     if(care.contains(event.target)){
       if(cancel){event.preventDefault();event.stopImmediatePropagation();back();return;}
       if(confirm){event.preventDefault();event.stopImmediatePropagation();if(event.target.tagName==="BUTTON")event.target.click();return;}
@@ -171,7 +220,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   },true);
   $("field-menu-button").onclick=check;$("field-back-button").onclick=back;
   for(const[name,offset]of Object.entries({up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}))document.querySelector(`[data-control="${name}"]`).addEventListener("click",()=>walk(...offset));
-  canvas.addEventListener("click",e=>{if(blocked())return;const hit=ui.tileAtPoint?.(e.clientX,e.clientY);if(hit){revealPanel("tile-stat-panel");checkedKey=`${hit.x},${hit.y}`;adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});canvas.focus({preventScroll:true});ui.identifyAt(e.clientX,e.clientY);}});
+  canvas.addEventListener("click",e=>{if(ignoreClick){ignoreClick=false;return;}if(blocked())return;const hit=ui.tileAtPoint?.(e.clientX,e.clientY);if(hit){revealPanel("tile-stat-panel");checkedKey=`${hit.x},${hit.y}`;adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});canvas.focus({preventScroll:true});ui.identifyAt(e.clientX,e.clientY);}});
   update();
-  return {get facing(){return names[facing.join(",")];},get ahead(){return point(aheadKey());},get atEdge(){return !adventure.pinned&&!aheadKey();},isOpen:()=>false,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];release();}},reset(){careSignature=null;facing=[0,1];release();update();}};
+  return {get facing(){return names[facing.join(",")];},get ahead(){return point(aheadKey());},get atEdge(){return !adventure.pinned&&!aheadKey();},isOpen:()=>false,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];release();}},reset(){ui.changeView({reset:true});careSignature=null;facing=[0,1];release();update();}};
 }

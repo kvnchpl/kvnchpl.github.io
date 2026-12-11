@@ -19,7 +19,7 @@ export function createRenderer(
     ? Math.ceil(Math.max(1, ...Object.values(scales).flatMap(Object.values)))
     : 0;
   let tileSize = 1,
-    previewCache, lastSize = null, viewWidth = 1, viewHeight = 1, originX = 0, originY = 0;
+    previewCache, lastSize = null, viewWidth = 1, viewHeight = 1, originX = 0, originY = 0, fitTileSize = 1, cameraZoom = 1, panX = 0, panY = 0;
   const imageLoads = new Map(), loaded = new Map();
   let fallback = null;
   const loadImage = (src) => {
@@ -202,7 +202,7 @@ export function createRenderer(
       .getBoundingClientRect().height;
     const panoramic = fitToFarm && getComputedStyle(farm).getPropertyValue("--garden-panorama").trim() === "1";
     const fieldHeights = fitToFarm && !panoramic
-      ? [document.getElementById("touch-controls"), document.getElementById("field-controls")]
+      ? [document.getElementById("touch-controls"), document.getElementById("field-controls"), document.getElementById("map-view-controls")]
           .filter(Boolean).map(e => e.getBoundingClientRect().height).filter(h => h > 0)
       : [];
     const occupied = fieldHeights.reduce((sum, h) => sum + h, 0)
@@ -210,20 +210,27 @@ export function createRenderer(
     const height = stacked ? width
       : fitToFarm ? farm.getBoundingClientRect().height - occupied
       : container.getBoundingClientRect().height - 16 - (controlsHeight ? controlsHeight + 8 : 0);
-    tileSize = Math.max(
+    fitTileSize = Math.max(
       1,
       Math.floor(Math.min(width, height) / display.viewport.tiles),
     );
+    tileSize = Math.max(1, Math.floor(fitTileSize * cameraZoom));
     const dpr = window.devicePixelRatio || 1;
-    const size = tileSize * display.viewport.tiles;
-    viewWidth = panoramic ? Math.floor(width) : size;
-    viewHeight = panoramic ? Math.floor(height) : size;
-    originX = Math.floor((viewWidth - size) / 2);
-    originY = Math.floor((viewHeight - size) / 2);
+    const fitSize = fitTileSize * display.viewport.tiles, size = tileSize * display.viewport.tiles;
+    viewWidth = panoramic ? Math.floor(width) : fitSize;
+    viewHeight = panoramic ? Math.floor(height) : fitSize;
+    const clampOrigin = (value, viewport) => {
+      const visible = Math.min(size, viewport) / 4;
+      return Math.round(Math.max(visible-size, Math.min(viewport-visible, value)));
+    };
+    originX = clampOrigin((viewWidth-size)/2 + panX*tileSize, viewWidth);
+    originY = clampOrigin((viewHeight-size)/2 + panY*tileSize, viewHeight);
+    panX = (originX-(viewWidth-size)/2)/tileSize;
+    panY = (originY-(viewHeight-size)/2)/tileSize;
     const scale = internalTileSize ? Math.min(dpr, internalTileSize / tileSize) : dpr;
     const backingWidth = Math.max(1, Math.ceil(viewWidth * scale - 1e-9));
     const backingHeight = Math.max(1, Math.ceil(viewHeight * scale - 1e-9));
-    const signature = `${viewWidth}:${viewHeight}:${backingWidth}:${backingHeight}:${originX}:${originY}`;
+    const signature = `${viewWidth}:${viewHeight}:${backingWidth}:${backingHeight}:${originX}:${originY}:${cameraZoom}`;
     if (signature === lastSize) return false;
     lastSize = signature;
     if (canvas.width !== backingWidth) canvas.width = backingWidth;
@@ -368,6 +375,21 @@ export function createRenderer(
     }
     ctx.restore();
   }
+  // Camera changes are transient presentation only; they never dispatch a garden action.
+  function adjustView({factor=1, dx=0, dy=0, clientX=null, clientY=null, reset=false}={}) {
+    if (!fitToFarm || ![factor,dx,dy].every(Number.isFinite) || factor<=0) return false;
+    if (reset) { cameraZoom=1;panX=0;panY=0;return resize(); }
+    const rect=canvas.getBoundingClientRect();
+    const x=clientX===null?viewWidth/2:(clientX-rect.left)*viewWidth/rect.width;
+    const y=clientY===null?viewHeight/2:(clientY-rect.top)*viewHeight/rect.height;
+    if (![x,y].every(Number.isFinite)) return false;
+    const worldX=(x-originX)/tileSize, worldY=(y-originY)/tileSize;
+    cameraZoom=Math.max(.5,Math.min(4,cameraZoom*factor));
+    const nextSize=Math.max(1,Math.floor(fitTileSize*cameraZoom)),board=nextSize*display.viewport.tiles;
+    panX=(x-worldX*nextSize-(viewWidth-board)/2+dx*viewWidth/rect.width)/nextSize;
+    panY=(y-worldY*nextSize-(viewHeight-board)/2+dy*viewHeight/rect.height)/nextSize;
+    return resize();
+  }
   function cellBounds(x, y) {
     const state = getState(), count = display.viewport.tiles;
     const startX = fitToFarm ? 0 : state.player.x - Math.floor(count / 2);
@@ -411,5 +433,5 @@ export function createRenderer(
         }
       : null;
   }
-  return { load, resize, render, imageFor, previewFor, tileAtPoint, cellBounds };
+  return { load, resize, render, imageFor, previewFor, tileAtPoint, cellBounds, adjustView, get view(){return {zoom:cameraZoom,tileSize};} };
 }
