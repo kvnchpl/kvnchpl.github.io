@@ -16,12 +16,13 @@ import { createUI } from "../script/ui.js";
 import { installControls } from "../script/player.js";
 import { createDebugWindow } from "../script/debug-window.js";
 import {
-  createLivingGarden,
   MAX_WEEKS, SIZE, EXPANDED_SIZE,
 } from "./living-garden.mjs";
+import { createPlayableGarden, GAME_TYPES } from "./living-game-types.mjs";
 import { previewLivingRemoval } from "./living-removal.mjs";
 import {
   readLivingGardenFile,
+  serializePlayableGarden, stageModeTransfer, readModeTransfer,
   serializeLivingHandoff,
   MAX_NOTE_LENGTH,
   MAX_GARDEN_FILE_BYTES,
@@ -53,6 +54,11 @@ async function start() {
     /^\d{1,10}$/.test(query.get("seed") ?? "") &&
     Number(query.get("seed")) <= 4294967295;
   const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
+  let modeTransfer=null, modeTransferError=null;
+  if(query.get("from")==="editor")try {
+    if(gardenSize!==EXPANDED_SIZE)throw Error("Enter edited gardens in the main garden view.");
+    modeTransfer=readModeTransfer(sessionStorage,"play",authored);
+  }catch(error){modeTransferError=error.message;}
   let seed =
       /^\d{1,10}$/.test(query.get("seed") ?? "") &&
       Number(query.get("seed")) <= 4294967295
@@ -60,18 +66,19 @@ async function start() {
         : study
           ? 108
           : newSeed(),
-    sim = createLivingGarden(authored, { seed, landscape: !study, size: gardenSize }),
+    sim = modeTransfer?.garden ?? createPlayableGarden(authored, { seed, landscape: !study, size: gardenSize }),
     ui,
     debug,
     adventure = null,
     fieldControls = null,
     busy = false;
+  seed=sim.state.seed;
   defs.rules = sim.rules;
   const IDENTITIES = Object.fromEntries(Object.entries(authored.plantCatalog.plants)
     .map(([id, plant]) => [id, plant.identity.display]));
   const prepareGarden = garden => {
     if (gardenSize===EXPANDED_SIZE && garden.rules.mapWidth===SIZE)
-      return createLivingGarden(authored,{saved:JSON.stringify(garden.snapshot()),size:EXPANDED_SIZE});
+      return createPlayableGarden(authored,{saved:JSON.stringify(garden.snapshot()),size:EXPANDED_SIZE,gameType:garden.gameType??"tending"});
     if (garden.rules.mapWidth!==gardenSize) throw Error("Open expanded gardens in the main garden view.");
     return garden;
   };
@@ -159,7 +166,7 @@ async function start() {
     $("living-handoff-status").textContent = "";
   });
   updateNoteCount();
-  let incomingNote = null;
+  let incomingNote = modeTransfer?.note??null;
 
   // A visit recap is presentation-only and records one completed interval.
   // Checkpoints retain future simulation state, never this temporary comparison.
@@ -661,6 +668,7 @@ async function start() {
     decorate({ details });
     adventure?.update();
     fieldControls?.update();
+    const typeLabel=$("garden-game-type");if(typeLabel){typeLabel.hidden=(sim.gameType??"tending")==="tending";typeLabel.textContent=GAME_TYPES[sim.gameType??"tending"].label;}
   };
   let downloaded = false, recoveryOn = false, recoveryRaw = null, recoveryCandidate = null;
   let recoveryMessage = "Recovery is off. Download your garden to keep it.";
@@ -703,7 +711,7 @@ async function start() {
     try {
       const draft = $("living-handoff-note").value;
       if (draft.length > MAX_NOTE_LENGTH || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(draft)) throw Error("Recovery note is invalid");
-      const raw = JSON.stringify({ version: 1, garden: sim.snapshot(), incoming: incomingNote, draft });
+      const raw = JSON.stringify({ version: 1, garden: JSON.parse(serializePlayableGarden(sim.snapshot(),sim.gameType??"tending",authored)), incoming: incomingNote, draft });
       if (new TextEncoder().encode(raw).length > MAX_GARDEN_FILE_BYTES) throw Error("Recovery is too large; download the garden instead.");
       recoverySlot.write(raw);
       recoveryRaw = raw;
@@ -776,7 +784,7 @@ async function start() {
   function download() {
     downloaded = true; updateSaveStatus();
     downloadFile(
-      JSON.stringify(sim.snapshot(), null, 2),
+      serializePlayableGarden(sim.snapshot(),sim.gameType??"tending",authored),
       `trellis-living-garden-${sim.state.seed}-week-${sim.week}.json`,
     );
   }
@@ -977,7 +985,7 @@ async function start() {
         cancelText: "Cancel",
         onConfirm: () => {
           if (!study && !fixedSeed) seed = newSeed();
-          sim = createLivingGarden(authored, { seed, landscape: !study, size: gardenSize });
+          sim = createPlayableGarden(authored, { seed, landscape: !study, size: gardenSize, gameType:sim.gameType??"tending" });
           resetVisit("start");
           gardenChanged();
           refresh();
@@ -1086,6 +1094,7 @@ async function start() {
         sim.snapshot(),
         $("living-handoff-note").value,
         authored,
+        sim.gameType??"tending",
       );
       downloadFile(
         raw,
@@ -1191,10 +1200,20 @@ async function start() {
     },
   );
   }
+  const gameTypeLabel=document.createElement("span");gameTypeLabel.id="garden-game-type";$("game-controls").append(gameTypeLabel);
+  const updateType=()=>{gameTypeLabel.hidden=(sim.gameType??"tending")==="tending";gameTypeLabel.textContent=GAME_TYPES[sim.gameType??"tending"].label;};
+  updateType();
+  if(query.get("from")==="editor"){
+    const back=document.createElement("button");back.id="garden-return-editor";back.className="ui-button";back.textContent="Return to editor";
+    back.onclick=()=>{if(ui.modalOpen()||debug.isOpen()||busy)return;try{stageModeTransfer(sessionStorage,serializePlayableGarden(sim.snapshot(),sim.gameType??"tending",authored,$("living-handoff-note").value||incomingNote?.text||null),"editor");location.assign(new URL("./sandbox.html?mode=editor&from=garden",import.meta.url));}catch(e){ui.message({title:"Garden kept here",message:e.message+" Download this garden before returning to the editor."});}};
+    $("game-controls").append(back);
+  }
   renderer.resize();
   refresh();
   const resizeGarden = () => { if (renderer.resize()) { renderer.render(); fieldControls?.update(); } };
   window.addEventListener("resize", resizeGarden);
+  if(modeTransfer){try{modeTransfer.consume();}catch{}$("living-file-status").textContent="Entered your garden. A fresh year begins with your current plants and soil.";}
+  if(modeTransferError)ui.message({title:"Garden could not be entered",message:modeTransferError+" Your original map is still available in the editor or its download."});
   if (terminalMode) {
     const sizeObserver = new ResizeObserver(resizeGarden);
     sizeObserver.observe($("farm-view"));

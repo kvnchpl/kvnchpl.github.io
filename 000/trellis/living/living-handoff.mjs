@@ -1,5 +1,6 @@
 // Optional personal text accompanies an unchanged living-garden checkpoint.
-import { createLivingGarden } from "./living-garden.mjs";
+import { createPlayableGarden, GAME_TYPES } from "./living-game-types.mjs";
+export const PLAYABLE_KIND="trellis-playable-garden", MODE_TRANSFER_KEY="trellisModeTransferV1";
 export const HANDOFF_KIND = "trellis-living-handoff",
   HANDOFF_VERSION = 1,
   MAX_NOTE_LENGTH = 1000,
@@ -36,6 +37,12 @@ export function readLivingGardenFile(raw, rules) {
   } catch {
     throw Error("This file could not be read as a saved garden.");
   }
+  if (data?.kind === PLAYABLE_KIND) {
+    check(exact(data,["kind","version","gameType","garden","note"]) && data.version===1 && Object.hasOwn(GAME_TYPES,data.gameType),"Unsupported garden game type or format.");
+    if(data.note!==null)validateNote(data.note);
+    const garden=createPlayableGarden(rules,{gameType:data.gameType,saved:JSON.stringify(data.garden)});
+    return {garden,gameType:data.gameType,handoff:data.note!==null,note:data.note===null?null:{text:data.note,week:garden.week}};
+  }
   if (data?.kind === HANDOFF_KIND) {
     check(
       exact(data, ["kind", "version", "garden", "note"]) &&
@@ -43,7 +50,7 @@ export function readLivingGardenFile(raw, rules) {
       "This garden handoff uses an unsupported format.",
     );
     validateNote(data.note);
-    const garden = createLivingGarden(rules, {
+    const garden = createPlayableGarden(rules, {
       saved: JSON.stringify(data.garden),
     });
     return {
@@ -53,14 +60,15 @@ export function readLivingGardenFile(raw, rules) {
     };
   }
   return {
-    garden: createLivingGarden(rules, { saved: raw }),
+    garden: createPlayableGarden(rules, { saved: raw }),
     handoff: false,
     note: null,
   };
 }
-export function serializeLivingHandoff(snapshot, note, rules) {
+export function serializeLivingHandoff(snapshot, note, rules, gameType="tending") {
+  if(gameType!=="tending")return serializePlayableGarden(snapshot,gameType,rules,note);
   validateNote(note);
-  const garden = createLivingGarden(rules, {
+  const garden = createPlayableGarden(rules, {
     saved: JSON.stringify(snapshot),
   }).snapshot();
   const raw = JSON.stringify({
@@ -71,4 +79,23 @@ export function serializeLivingHandoff(snapshot, note, rules) {
   });
   validateSize(raw);
   return raw;
+}
+
+export function serializePlayableGarden(snapshot,gameType,rules,note=null) {
+  check(Object.hasOwn(GAME_TYPES,gameType),"Unknown garden game type.");
+  if(note!==null)validateNote(note);
+  const garden=createPlayableGarden(rules,{gameType,saved:JSON.stringify(snapshot)}).snapshot();
+  const raw=JSON.stringify(gameType==="tending"&&note===null?garden:{kind:PLAYABLE_KIND,version:1,gameType,garden,note});
+  validateSize(raw);return raw;
+}
+export function stageModeTransfer(storage,raw,destination) {
+  validateSize(raw);check(["play","editor"].includes(destination),"Unknown garden destination.");
+  const data=JSON.stringify({kind:"trellis-mode-transfer",version:1,destination,raw});validateSize(data);storage.setItem(MODE_TRANSFER_KEY,data);
+  check(storage.getItem(MODE_TRANSFER_KEY)===data,"Your browser could not keep the garden for this move. Download it instead.");
+}
+export function readModeTransfer(storage,destination,rules) {
+  const raw=storage.getItem(MODE_TRANSFER_KEY);check(raw!==null,"No garden is waiting to open. Return to the editor or open a downloaded garden.");validateSize(raw);
+  const data=JSON.parse(raw);check(exact(data,["kind","version","destination","raw"])&&data.kind==="trellis-mode-transfer"&&data.version===1&&data.destination===destination,"This garden was prepared for a different mode.");
+  const opened=readLivingGardenFile(data.raw,rules);
+  return {...opened,consume(){if(storage.getItem(MODE_TRANSFER_KEY)===raw)storage.removeItem(MODE_TRANSFER_KEY);}};
 }

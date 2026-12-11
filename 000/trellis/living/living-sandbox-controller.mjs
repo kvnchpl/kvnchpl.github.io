@@ -2,7 +2,8 @@ import { loadDefinitions } from "../script/config.js";
 import { validateArtwork } from "../script/artwork.js";
 import { createRenderer } from "../script/renderer.js";
 import { createLivingGarden, MAX_WEEKS } from "./living-garden.mjs";
-import { advanceSandbox, editSandbox } from "./living-sandbox.mjs";
+import { advanceSandbox, editSandbox, preparePlayableCopy } from "./living-sandbox.mjs";
+import { serializePlayableGarden, stageModeTransfer, readModeTransfer } from "./living-handoff.mjs";
 const $ = id => document.getElementById(id);
 async function start() {
   const [defs, art] = await Promise.all([loadDefinitions(undefined, { includeArtwork: false }),
@@ -12,7 +13,9 @@ async function start() {
   let seed = /^\d{1,10}$/.test(raw ?? "") && Number(raw) <= 4294967295 ? Number(raw) : newSeed();
   const authored = defs.rules;
   let garden = createLivingGarden(authored, { seed, size: 15, landscape: true }), selected = null,
-    playing = false, timer = null, last = "", renderer;
+    playing = false, timer = null, last = "", renderer, mode=query.get("mode")==="editor"?"editor":"timelapse", startKey=null, incoming=null;
+  let transferError=null;
+  if(query.get("from")==="garden")try{incoming=readModeTransfer(sessionStorage,"editor",authored);garden=incoming.garden;seed=garden.state.seed;mode="editor";$("sandbox-game-type").value=garden.gameType??"tending";}catch(e){transferError=e.message;}
   defs.rules = garden.rules; defs.presentation.viewport.tiles = 15;
   defs.artwork = validateArtwork({version:1, defaultProfile:"living", profiles:{living:art}, speciesAliases:{}}, defs.rules);
   const name = id => authored.plantCatalog.plants[id].name;
@@ -20,6 +23,7 @@ async function start() {
     const option = document.createElement("option"); option.value = id; option.textContent = name(id); $("sandbox-plant").append(option);
   }
   $("sandbox-seed").value = seed;
+  let retainedNote=incoming?.note?.text??null;
   const canvas = $("game-canvas");
   renderer = createRenderer(defs, () => ({...garden.state, showSelector: !!selected,
     selector: selected ? Object.fromEntries(["x","y"].map((k,i) => [k,Number(selected.split(",")[i])])) : garden.state.selector}), undefined,
@@ -29,7 +33,20 @@ async function start() {
   const options = () => ({watered:$("sandbox-water").checked, spread:$("sandbox-spread").checked, seedRain:$("sandbox-seeds").checked});
   function draw() {
     if (!renderer) return;
+    document.body.dataset.mode=mode;
+    $("sandbox-editor-panel").hidden=mode!=="editor";$("sandbox-timelapse-panel").hidden=mode!=="timelapse";
+    for(const kind of ["editor","timelapse"])$("sandbox-mode-"+kind).setAttribute("aria-pressed",String(mode===kind));
+    $("sandbox-mode-title").textContent=mode==="editor"?"Shape your garden":"Watch the garden grow";
+    $("sandbox-mode-description").textContent=mode==="editor"?"Time is paused. Place plants, lift them or choose where the gardener enters.":"Watch time pass. Switch to Editor to change the planting.";
+    $("sandbox-enter").disabled=$("sandbox-download").disabled=false;
     renderer.render();
+    const marker=startKey??`${garden.state.player.x},${garden.state.player.y}`,t=garden.state.map[marker];
+    if(mode==="editor"&&t&&!t.plantType&&!["water","rock"].includes(t.tile)){
+      const [x,y]=marker.split(',').map(Number),r=renderer.cellBounds(x,y),ctx=canvas.getContext("2d");ctx.save();ctx.strokeStyle="#ffe4a3";ctx.lineWidth=2;ctx.strokeRect(r.x+3,r.y+3,r.size-6,r.size-6);ctx.restore();
+    }
+    $("sandbox-start-description").textContent=startKey?`Starting point: ${startKey}.` : "The gardener will enter on the nearest free tile (gold outline when available).";
+    $("sandbox-game-type-description").textContent=$("sandbox-game-type").value==="spreading"?"Plants can spread and scattered seeds can arrive. You tend and water by hand.":"You plant and tend the garden. No spontaneous new plants.";
+
     const counts = Object.values(garden.composition), plants = counts.reduce((a,b) => a+b,0);
     const seasons = ["Autumn","Winter","Spring","Summer"];
     $("sandbox-status").textContent = `${playing ? "Playing" : garden.week === MAX_WEEKS ? "Run complete" : "Paused"} · ${garden.week} / 52 weeks · ${seasons[Math.min(3,Math.floor(garden.week/13))]} · ${plants} plants · ${counts.length} kinds.${last}`;
@@ -62,14 +79,14 @@ async function start() {
       step(); schedule();
     }, Number($("sandbox-speed").value));
   }
-  function toggle() { if (playing) pause(); else if (garden.week < MAX_WEEKS && !document.hidden) { playing = true; draw(); schedule(); } }
+  function toggle() { if (playing) pause(); else if (mode==="timelapse" && garden.week < MAX_WEEKS && !document.hidden) { playing = true; draw(); schedule(); } }
   $("sandbox-play").onclick = toggle;
   $("sandbox-step").onclick = () => { stop(); step(); };
   $("sandbox-speed").onchange = schedule;
   for (const id of ["sandbox-water","sandbox-spread","sandbox-seeds","sandbox-tool","sandbox-plant"]) $(id).onchange = pause;
   function reset(nextSeed) {
     stop(); garden = createLivingGarden(authored, {seed:nextSeed,size:15,landscape:true}); seed = nextSeed;
-    $("sandbox-seed").value = seed; selected = null; last = ""; $("sandbox-inspection").textContent = "Click or tap a tile to look closer.";
+    $("sandbox-seed").value = seed; selected = null; startKey=null; retainedNote=null; last = ""; $("sandbox-inspection").textContent = "Click or tap a tile to look closer.";
     $("sandbox-error").textContent = ""; renderer.adjustView({reset:true}); draw();
   }
   $("sandbox-reset").onclick = () => {
@@ -78,6 +95,12 @@ async function start() {
     reset(Number(value));
   };
   $("sandbox-new").onclick = () => reset(newSeed());
+  for(const kind of ["editor","timelapse"])$("sandbox-mode-"+kind).onclick=()=>{stop();mode=kind;draw();};
+  $("sandbox-game-type").onchange=pause;
+  const playableRaw=()=>serializePlayableGarden(preparePlayableCopy(authored,garden,startKey).snapshot(),$("sandbox-game-type").value,authored,retainedNote);
+  $("sandbox-enter").onclick=()=>{pause();try{stageModeTransfer(sessionStorage,playableRaw(),"play");location.assign(new URL("../?from=editor",import.meta.url));}catch(e){$("sandbox-error").textContent=e.message+" Your map is still here. Try Download playable copy, then open that file in the garden.";}};
+  $("sandbox-download").onclick=()=>{pause();try{const raw=playableRaw(),url=URL.createObjectURL(new Blob([raw],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=`trellis-edited-garden-${seed}.json`;a.click();URL.revokeObjectURL(url);}catch(e){$("sandbox-error").textContent=e.message;}};
+
   const view = change => { if (renderer.adjustView(change)) draw(); };
   $("sandbox-zoom-in").onclick = () => view({factor:1.25}); $("sandbox-zoom-out").onclick = () => view({factor:1/1.25}); $("sandbox-fit").onclick = () => view({reset:true});
   canvas.addEventListener("wheel",e => { e.preventDefault(); const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?canvas.clientHeight:1);view({factor:Math.exp(Math.max(-.7,Math.min(.7,-d*.0015))),clientX:e.clientX,clientY:e.clientY}); },{passive:false});
@@ -105,7 +128,8 @@ async function start() {
   canvas.addEventListener("auxclick",e=>e.preventDefault());
   canvas.addEventListener("click",e => {
     if(ignoreClick){ignoreClick=false;return;}const hit=renderer.tileAtPoint(e.clientX,e.clientY);if(!hit)return;selected=`${hit.x},${hit.y}`;
-    if($("sandbox-tool").value!=="inspect") {
+    if(mode==="editor"&&$("sandbox-tool").value==="start"){stop();const t=garden.state.map[selected];if(!t.plantType&&!["rock","water"].includes(t.tile)){startKey=selected;$("sandbox-error").textContent="";}else $("sandbox-error").textContent="Choose a starting tile without a plant, rock or water.";}
+    else if(mode==="editor"&&$("sandbox-tool").value!=="inspect") {
       stop();try { garden=editSandbox(authored,garden,selected,$("sandbox-tool").value==="remove"?null:$("sandbox-plant").value);last="";$("sandbox-error").textContent=""; }
       catch(error){$("sandbox-error").textContent=error.message;}
     }
@@ -119,5 +143,7 @@ async function start() {
   });
   document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();}); window.addEventListener("pagehide",pause);
   const resize=()=>{if(renderer.resize())draw();};new ResizeObserver(resize).observe($("farm-view"));window.addEventListener("resize",resize);resize();draw();
+  if(incoming)try{incoming.consume();}catch{}
+  if(transferError)$("sandbox-error").textContent=transferError;
 }
 start().catch(e=>{console.error(e);$("sandbox-error").textContent="Sandbox could not start. Your normal garden is untouched. "+e.message;});

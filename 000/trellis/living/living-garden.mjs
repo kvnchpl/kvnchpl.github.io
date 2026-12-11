@@ -572,6 +572,18 @@ export function createLivingGarden(
     rules,
     dispatch,
     snapshot,
+    establishSeedlings(placements) {
+      const candidate = snapshot();
+      for (const {key, id} of placements) {
+        const tile = candidate.garden.map[key], def = rules.species[id];
+        require(tile && !tile.plantType && ["soil", "tilled"].includes(tile.tile) && def, "Seedlings need empty open soil and a known plant.");
+        Object.assign(tile, {tile:"tilled", plantType:id, growthStage:def.growthStages[0], growthProgress:0, readyToHarvest:false, plantVariant:null});
+        candidate.plants[key] = {credit:0, cover:id === "winterSquash" ? 0.1 : 0};
+      }
+      const valid = createLivingGarden(authored, {saved:JSON.stringify(candidate)});
+      inner = createSimulation(rules, {savedState:valid.state}); plants = valid.responses; undo = null;
+      // Establishment follows the water ledger; newborn roots begin next week.
+    },
     get state() {
       return inner.state;
     },
