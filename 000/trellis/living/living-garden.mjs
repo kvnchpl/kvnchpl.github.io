@@ -15,13 +15,11 @@ import {
 } from "../script/environment.js";
 export const REVISION = "living-garden-3",
   SIZE = 5,
+  EXPANDED_SIZE = 15,
+  EXPANDED_REVISION = "living-garden-4",
   MAX_WEEKS = 52;
-export const KEYS = Object.freeze(
-  Array.from(
-    { length: SIZE * SIZE },
-    (_, i) => `${i % SIZE},${Math.floor(i / SIZE)}`,
-  ),
-);
+const keysForSize = size => Array.from({length:size*size},(_,i)=>`${i%size},${Math.floor(i/size)}`);
+export const KEYS = Object.freeze(keysForSize(SIZE));
 const exact = (o, keys) =>
     o &&
     typeof o === "object" &&
@@ -41,7 +39,8 @@ const stable = (v) =>
         )
       : o,
   );
-export function livingRules(authored) {
+export function livingRules(authored, size = SIZE) {
+  require([SIZE, EXPANDED_SIZE].includes(size), "Unsupported living-garden size.");
   require(authored.weeksPerSeason === 13 &&
     authored.seasons.length === 4 &&
     authored.timeStep.weeksPerCompletedDay === 1 &&
@@ -54,18 +53,18 @@ export function livingRules(authored) {
   );
   return {
     ...authored,
-    mapWidth: SIZE,
-    mapHeight: SIZE,
-    revealRadius: SIZE,
+    mapWidth: size,
+    mapHeight: size,
+    revealRadius: size,
     initialTileWeights: { soil: 1 },
     species,
   };
 }
-const signature = (rules, revision = REVISION) =>
+const signature = (rules, revision = rules.mapWidth === EXPANDED_SIZE ? EXPANDED_REVISION : REVISION) =>
   stable({
     revision,
     species: Object.fromEntries(
-      Object.entries(rules.species).filter(([id]) => revision === REVISION || ["strawberry", "corn", "poleBean", "winterSquash"].includes(id)).map(([id, d]) => [
+      Object.entries(rules.species).filter(([id]) => [REVISION, EXPANDED_REVISION].includes(revision) || ["strawberry", "corn", "poleBean", "winterSquash"].includes(id)).map(([id, d]) => [
         id,
         Object.fromEntries(
           [
@@ -110,21 +109,21 @@ const signature = (rules, revision = REVISION) =>
       rules.weeksPerSeason,
       rules.timeStep,
     ],
-    size: SIZE,
+    size: rules.mapWidth,
   });
 const configFor = (seed, rules) =>
   createTimingLab(seed, rules.species.strawberry, { persistence: 0.75 }).config;
-const point = (p) =>
+const point = (p, size) =>
   exact(p, ["x", "y"]) &&
   Number.isInteger(p.x) &&
   Number.isInteger(p.y) &&
   p.x >= 0 &&
-  p.x < SIZE &&
+  p.x < size &&
   p.y >= 0 &&
-  p.y < SIZE;
+  p.y < size;
 export function livingFootprint(garden, plants) {
   const cells = Object.fromEntries(
-    KEYS.map((k) => [k, { cover: 0, shadeSources: [], requests: [] }]),
+    Object.keys(garden.map).map((k) => [k, { cover: 0, shadeSources: [], requests: [] }]),
   );
   for (const key of Object.keys(plants).sort()) {
     const tile = garden.map[key],
@@ -163,7 +162,8 @@ export function decodeLiving(raw, authored) {
   } catch {
     throw Error("Unreadable garden JSON.");
   }
-  const rules = livingRules(authored);
+  const size = s?.revision === EXPANDED_REVISION ? EXPANDED_SIZE : SIZE;
+  const rules = livingRules(authored, size), keys = keysForSize(size);
   require(exact(s, [
     "kind",
     "revision",
@@ -175,7 +175,7 @@ export function decodeLiving(raw, authored) {
     "plants",
   ]) &&
     s.kind === "trellis-living-garden" &&
-    ([REVISION, "living-garden-2", "living-garden-1"].includes(s.revision) &&
+    ([REVISION, EXPANDED_REVISION, "living-garden-2", "living-garden-1"].includes(s.revision) &&
       s.signature === signature(rules, s.revision)), "Unsupported or incompatible living garden.");
   require(exact(s.garden, [
     "version",
@@ -203,11 +203,11 @@ export function decodeLiving(raw, authored) {
     stable(
       configFor(s.garden?.seed, rules),
     ), "Environmental assumptions differ.");
-  require(exact(s.garden?.map, KEYS) &&
-    exact(s.garden?.revealed, KEYS) &&
+  require(exact(s.garden?.map, keys) &&
+    exact(s.garden?.revealed, keys) &&
     Object.values(s.garden.revealed).every((v) => v === true) &&
-    point(s.garden.player) &&
-    point(s.garden.selector) &&
+    point(s.garden.player, size) &&
+    point(s.garden.selector, size) &&
     !blocksTravel(s.garden.map[`${s.garden.player.x},${s.garden.player.y}`]) &&
     Math.abs(s.garden.player.x - s.garden.selector.x) +
       Math.abs(s.garden.player.y - s.garden.selector.y) <=
@@ -218,12 +218,12 @@ export function decodeLiving(raw, authored) {
       (s.week % 13) + 1, "Clock differs from ecological week.");
   const parsed = parseSavedGame(JSON.stringify(s.garden), rules);
   parsed.selector = { ...s.garden.selector };
-  const planted = KEYS.filter((k) => parsed.map[k].plantType);
+  const planted = keys.filter((k) => parsed.map[k].plantType);
   require(exact(
     s.plants,
     planted,
   ), "Plant response state differs from occupants.");
-  for (const k of KEYS) {
+  for (const k of keys) {
     const t = parsed.map[k],
       d = rules.species[t.plantType];
     require(stable(t) ===
@@ -242,7 +242,7 @@ export function decodeLiving(raw, authored) {
         t.growthProgress === 0 &&
         !t.readyToHarvest, "Empty soil has plant progress.");
     if (d) {
-      require(s.revision === REVISION || ["strawberry", "corn", "poleBean", "winterSquash"].includes(t.plantType), "Older checkpoint cannot contain new plant kinds.");
+      require([REVISION, EXPANDED_REVISION].includes(s.revision) || ["strawberry", "corn", "poleBean", "winterSquash"].includes(t.plantType), "Older checkpoint cannot contain new plant kinds.");
       const p = s.plants[k];
       require(t.tile === "tilled" &&
         exact(p, ["credit", "cover"]) &&
@@ -257,13 +257,41 @@ export function decodeLiving(raw, authored) {
   }
   return { ...structuredClone(s), garden: parsed };
 }
+// Validate the old plot first; expansion is deterministic and consumes no ecology draws.
+export function expandLivingSnapshot(snapshot, authored) {
+  const old = decodeLiving(JSON.stringify(snapshot), authored);
+  old.garden.version=2;
+  if (old.revision === EXPANDED_REVISION) return JSON.parse(JSON.stringify(old));
+  const rules = livingRules(authored, EXPANDED_SIZE), offset=(EXPANDED_SIZE-SIZE)/2;
+  const terrainRules={...authored,mapWidth:EXPANDED_SIZE,mapHeight:EXPANDED_SIZE};
+  const shift = key => {const [x,y]=key.split(",").map(Number);return `${x+offset},${y+offset}`;};
+  const map = Object.fromEntries(keysForSize(EXPANDED_SIZE).map(key=>{
+    const [x,y]=key.split(",").map(Number),tile=generatedTerrain(terrainRules,old.garden.seed,x,y);
+    return [key,{...createTile(tile),moisture:isSoil({tile})?20:0,fertility:100}];
+  }));
+  for (const [key,tile] of Object.entries(old.garden.map)) map[shift(key)]=structuredClone(tile);
+  old.garden.map=map;old.garden.revealed=Object.fromEntries(Object.keys(map).map(key=>[key,true]));
+  for (const name of ["player","selector"]) old.garden[name]={x:old.garden[name].x+offset,y:old.garden[name].y+offset};
+  old.plants=Object.fromEntries(Object.entries(old.plants).map(([key,state])=>[shift(key),state]));
+  old.revision=EXPANDED_REVISION;old.signature=signature(rules);
+  decodeLiving(JSON.stringify(old),authored);
+  return JSON.parse(JSON.stringify(old));
+}
 export function createLivingGarden(
   authored,
-  { seed = 108, saved = null, starter = true, landscape = false } = {},
+  { seed = 108, saved = null, starter = true, landscape = false, size = SIZE } = {},
 ) {
-  const rules = livingRules(authored);
-  let loaded = saved === null ? null : decodeLiving(saved, authored),
-    inner,
+  require([SIZE,EXPANDED_SIZE].includes(size), "Unsupported living-garden size.");
+  if (saved === null && size === EXPANDED_SIZE) {
+    const small=createLivingGarden(authored,{seed,starter,landscape});
+    return createLivingGarden(authored,{saved:JSON.stringify(expandLivingSnapshot(small.snapshot(),authored))});
+  }
+  let loaded = saved === null ? null : decodeLiving(saved, authored);
+  if (loaded && size === EXPANDED_SIZE && loaded.revision !== EXPANDED_REVISION) loaded=expandLivingSnapshot({...loaded,garden:{...loaded.garden,version:2}},authored);
+  const actualSize = loaded?.revision===EXPANDED_REVISION ? EXPANDED_SIZE : SIZE,
+    rules = livingRules(authored,actualSize),
+    keys = keysForSize(actualSize);
+  let inner,
     week = loaded?.week ?? 0,
     wet = loaded?.wet ?? null,
     plants = loaded?.plants ?? {},
@@ -284,13 +312,13 @@ export function createLivingGarden(
     g.ecologyState = lab.ecologyState;
     g.time = { seasonIndex: 1, week: 1, hour: rules.dayStartHour, minute: 0 };
     g.map = Object.fromEntries(
-      KEYS.map((k) => [
+      keys.map((k) => [
         k,
         { ...createTile("tilled"), moisture: 20, fertility: 100 },
       ]),
     );
     if (landscape)
-      for (const key of KEYS) {
+      for (const key of keys) {
         const [x, y] = key.split(",").map(Number);
         // Keep the starter bed, its root cells and two walking lanes unchanged.
         if ((x >= 1 && x <= 3 && y >= 1 && y <= 3) || key === "2,4") continue;
@@ -301,7 +329,7 @@ export function createLivingGarden(
           fertility: 100,
         };
       }
-    g.revealed = Object.fromEntries(KEYS.map((k) => [k, true]));
+    g.revealed = Object.fromEntries(keys.map((k) => [k, true]));
     if (starter)
       for (const [key, id] of [
         ["1,1", "corn"],
@@ -321,7 +349,7 @@ export function createLivingGarden(
   const snapshot = () =>
     structuredClone({
       kind: "trellis-living-garden",
-      revision: REVISION,
+      revision: rules.mapWidth===EXPANDED_SIZE?EXPANDED_REVISION:REVISION,
       signature: signature(rules),
       week,
       wet,
@@ -359,7 +387,7 @@ export function createLivingGarden(
           ]),
       ),
       rows = {};
-    for (const key of KEYS) {
+    for (const key of keys) {
       if (!isSoil(prior.map[key])) {
         rows[key] = {
           initial: 0,
@@ -566,7 +594,7 @@ export function createLivingGarden(
       return Object.fromEntries(Object.entries(counts).filter(([, count]) => count > 0));
     },
     get relationships() {
-      return KEYS.flatMap((k) => {
+      return keys.flatMap((k) => {
         const [x, y] = k.split(",").map(Number);
         return supportRelations(inner.state, rules, x, y)
           .filter((r) => r.role === "climber")

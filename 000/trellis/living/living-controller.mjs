@@ -17,7 +17,7 @@ import { installControls } from "../script/player.js";
 import { createDebugWindow } from "../script/debug-window.js";
 import {
   createLivingGarden,
-  MAX_WEEKS,
+  MAX_WEEKS, SIZE, EXPANDED_SIZE,
 } from "./living-garden.mjs";
 import { previewLivingRemoval } from "./living-removal.mjs";
 import {
@@ -48,6 +48,7 @@ async function start() {
     query = new URLSearchParams(location.search);
   const study = query.get("landscape") === "study";
   const terminalMode = !study && query.get("interface") !== "classic";
+  const gardenSize = !terminalMode || query.get("controls")==="terminal" || query.get("plot")==="compact" ? SIZE : EXPANDED_SIZE;
   const fixedSeed =
     /^\d{1,10}$/.test(query.get("seed") ?? "") &&
     Number(query.get("seed")) <= 4294967295;
@@ -59,7 +60,7 @@ async function start() {
         : study
           ? 108
           : newSeed(),
-    sim = createLivingGarden(authored, { seed, landscape: !study }),
+    sim = createLivingGarden(authored, { seed, landscape: !study, size: gardenSize }),
     ui,
     debug,
     adventure = null,
@@ -68,7 +69,13 @@ async function start() {
   defs.rules = sim.rules;
   const IDENTITIES = Object.fromEntries(Object.entries(authored.plantCatalog.plants)
     .map(([id, plant]) => [id, plant.identity.display]));
-  defs.presentation.viewport.tiles = 5;
+  const prepareGarden = garden => {
+    if (gardenSize===EXPANDED_SIZE && garden.rules.mapWidth===SIZE)
+      return createLivingGarden(authored,{saved:JSON.stringify(garden.snapshot()),size:EXPANDED_SIZE});
+    if (garden.rules.mapWidth!==gardenSize) throw Error("Open expanded gardens in the main garden view.");
+    return garden;
+  };
+  defs.presentation.viewport.tiles = sim.rules.mapWidth;
   defs.presentation.tiles.detailsOrder =
     defs.presentation.tiles.detailsOrder.filter(
       (key) => !["fertility", "weeds"].includes(key),
@@ -677,8 +684,8 @@ async function start() {
       recoveryRaw = recoverySlot.read();
       recoveryCandidate = null;
       if (recoveryRaw !== null) {
-        try { recoveryCandidate = readRecovery(recoveryRaw, authored); }
-        catch { recoveryMessage = "Recovery data could not be read. It is preserved; download it before removing it."; }
+        try { recoveryCandidate = readRecovery(recoveryRaw, authored); recoveryCandidate.garden=prepareGarden(recoveryCandidate.garden); }
+        catch { recoveryCandidate = null; recoveryMessage = "Recovery data could not be read. It is preserved; download it before removing it."; }
         if (recoveryCandidate) recoveryMessage = "A recovery copy is available below in Save recovery.";
       }
       $("living-recovery-enable").disabled = recoveryRaw !== null && !recoveryCandidate;
@@ -970,7 +977,7 @@ async function start() {
         cancelText: "Cancel",
         onConfirm: () => {
           if (!study && !fixedSeed) seed = newSeed();
-          sim = createLivingGarden(authored, { seed, landscape: !study });
+          sim = createLivingGarden(authored, { seed, landscape: !study, size: gardenSize });
           resetVisit("start");
           gardenChanged();
           refresh();
@@ -1103,12 +1110,12 @@ async function start() {
       if (f.size > MAX_GARDEN_FILE_BYTES)
         throw Error("Choose a garden file of at most 8 MiB.");
       const opened = readLivingGardenFile(await f.text(), authored),
-        candidate = opened.garden;
+        candidate = prepareGarden(opened.garden);
       busy = false;
       ui.message({
         title: "Open this garden?",
         message:
-          `Saved at week ${candidate.week}. Opening it replaces the garden in this tab. Earlier week-to-week accounts are not included.` +
+          `Saved at week ${candidate.week}. ${opened.garden.rules.mapWidth<candidate.rules.mapWidth?"The original plot will be centered in a larger garden, with new landscape around it. Your plantings, soil and progress are kept. ":""}Opening it replaces the garden in this tab. Earlier week-to-week accounts are not included.` +
           ($("living-handoff-note").value.length
             ? " The note you are writing will be cleared."
             : ""),
