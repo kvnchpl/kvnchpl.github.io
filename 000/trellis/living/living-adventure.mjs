@@ -378,7 +378,7 @@ export function createGardenAdventure({
     say(
       origin === "resume" || origin === "handoff"
         ? "Welcome back to the garden. Check a plant to see how it is doing, or open Tend to care for it."
-        : "Welcome to your garden. Walk with the arrows and turn with W A S D; check the tile ahead with Space, Z or Enter, and use T to tend it. You can also click a patch or type a command below. Take your time—the garden waits while you do.",
+        : "Welcome to your garden. Walk with the arrows and turn with W A S D; check the tile ahead with Space, Z or Enter, and use the tile panel buttons to tend it (T focuses them). You can also click a patch or type a command below. Take your time—the garden waits while you do.",
     );
   }
   reset("start");

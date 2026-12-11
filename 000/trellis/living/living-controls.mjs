@@ -1,21 +1,21 @@
 import { evaluateCondition, actionMinutes, workTime } from "../script/actions.js";
-// Facing, pointer attention and care-menu cursor are transient presentation state.
+// Facing, pointer attention and inline care focus are transient presentation state.
 export function installFieldControls({ getGarden, adventure, send, ui, blocked, refresh }) {
   const $ = id => document.getElementById(id);
   const canvas = $("game-canvas"), farm = $("farm-view");
   const names = {"0,-1":"north","0,1":"south","-1,0":"west","1,0":"east"};
   const directions = {ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};
-  let facing=[0,1], resume=false, menuTarget=null, cursor=null;
+  let facing=[0,1], careSignature=null;
   const controls=document.createElement("div");controls.id="field-controls";
   controls.setAttribute("aria-label","Garden controls");
-  controls.innerHTML='<button type="button" id="field-menu-button">Check ahead <small>Space / Z / Enter</small></button><button type="button" id="field-check-button">Tend <small>T</small></button><button type="button" id="field-back-button">Back <small>X / Esc</small></button>';
+  controls.innerHTML='<button type="button" id="field-menu-button">Check ahead <small>Space / Z / Enter</small></button><button type="button" id="field-back-button">Back <small>X / Esc</small></button>';
   farm.append(controls);
   $("move-label").textContent="Walk";
   $("adventure-command").setAttribute("aria-label","Type a garden command (optional)");
-  const dialog=document.createElement("dialog");dialog.id="field-menu";dialog.className="modal";
-  dialog.setAttribute("aria-labelledby","field-menu-title");
-  dialog.innerHTML='<h3 id="field-menu-title"></h3><p id="field-menu-context"></p><div id="field-menu-options"></div><button type="button" id="field-menu-back">Back</button>';
-  document.body.append(dialog);
+  const care=document.createElement("section");care.id="tile-care";
+  care.setAttribute("aria-label","Care for this tile");
+  care.innerHTML='<p id="tile-care-message"></p><div id="tile-care-actions" role="group" aria-label="Available care actions"></div>';
+  $("tile-stat-panel").append(care);
   const label=tile=>tile.plantType?adventure.targetLabel:({soil:"Bare soil",tilled:"Prepared soil",grass:"Grass",wildflowers:"Wildflowers",rock:"Rocks",rockySoil:"Stony soil",water:"Water"}[tile.tile]??tile.tile);
   function aheadKey() {
     const s=getGarden().state, key=`${s.player.x+facing[0]},${s.player.y+facing[1]}`;
@@ -31,9 +31,8 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   function release() { adventure.releaseFocus();chooseFacing();ui.hideIdentification(); }
   function update() {
     const dir=names[facing.join(",")];
-    canvas.setAttribute("aria-label",`Garden. Facing ${dir}. Arrows walk; WASD turn. Space, Z or Enter checks ahead without pausing. T opens care choices. X or Escape goes back.${adventure.pinned?" A clicked tile is selected; turning or walking looks ahead again.":""}`);
-    $("field-check-button").disabled=!nearby()||getGarden().week>=52;
-    $("field-check-button").title=!target()?"Turn toward a tile in the garden.":!nearby()?"Walk closer to tend the selected tile.":"Choose how to tend this tile.";
+    canvas.setAttribute("aria-label",`Garden. Facing ${dir}. Arrows walk; WASD turn. Space, Z or Enter checks ahead without pausing. T focuses the care actions in the tile info panel. X or Escape goes back.${adventure.pinned?" A clicked tile is selected; turning or walking looks ahead again.":""}`);
+    renderCare();
   }
   function showInfo(key) {
     if(!key)return;
@@ -41,50 +40,64 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     ui.identifyAt(r.left+(t.x+.5)*r.width/g.rules.mapWidth,r.top+(t.y+.5)*r.height/g.rules.mapHeight);
   }
   function check() {
-    if(blocked()||dialog.open)return;
+    if(blocked())return;
     release();refresh();canvas.focus({preventScroll:true});
     const key=aheadKey();
     if(key){adventure.run("look");showInfo(key);}
     else adventure.say(`The garden ends to the ${names[facing.join(",")]}. There is no tile ahead.`);
   }
-  function remember() {const a=document.activeElement;if(dialog.contains(a)&&a.dataset.choice)cursor=a.dataset.choice;}
-  function close() {remember();resume=false;if(dialog.open)dialog.close();canvas.focus({preventScroll:true});}
-  function perform(command) {close();resume=true;adventure.run(command);if(!ui.modalOpen())resume=false;}
-  function openCare() {
-    if(blocked()||dialog.open)return;
-    chooseFacing();
-    const g=getGarden(),p=target();
-    if(!p||!nearby()||g.week>=52){adventure.say(!p?"There is no tile ahead. Turn toward the garden.":!nearby()?"Walk closer to tend this tile.":"This garden has reached its final week. You can still look around or save it.");return;}
-    const key=`${p.x},${p.y}`,t=g.state.map[key];
-    if(menuTarget!==key){menuTarget=key;cursor=null;}
-    $("field-menu-title").textContent=`Tend ${label(t)}`;
-    $("field-menu-context").textContent=`${adventure.pinned?"Selected tile":`Ahead · ${names[facing.join(",")]}`}. Time left: ${workTime(g.rules.dayEndHour*60-g.state.time.hour*60-g.state.time.minute)}.`;
-    const options=["water","mulch","till","plant","harvest","clear"].filter(a=>evaluateCondition(t,g.rules.actions[a].condition));
-    $("field-menu-options").replaceChildren(...options.map(a=>{
-      const name={water:"Water",mulch:"Add mulch",till:"Prepare soil",plant:"Plant",harvest:"Harvest & remove",clear:t.plantType?"Remove plant":t.tile==="water"?"Fill with soil":"Clear"}[a];
-      const button=document.createElement("button");button.type="button";button.className="ui-button";button.dataset.choice=a;
-      button.textContent=`${name} · ${workTime(actionMinutes(t,g.rules.actions[a]))}`;
-      button.onclick=()=>{button.focus({preventScroll:true});perform(a==="till"?"prepare soil":a==="clear"&&t.tile==="water"?"fill":a);};
+  function renderCare() {
+    const g=getGarden(),p=target(),key=p?`${p.x},${p.y}`:null;
+    const tile=key?g.state.map[key]:null;
+    const remaining=g.rules.dayEndHour*60-g.state.time.hour*60-g.state.time.minute;
+    const options=tile?["water","mulch","till","plant","harvest","clear"].filter(a=>evaluateCondition(tile,g.rules.actions[a].condition)).map(action=>{
+      const minutes=actionMinutes(tile,g.rules.actions[action]);
+      const disabled=!nearby()||g.week>=52||remaining<=0||(Object.hasOwn(g.rules.actions[action].timeIncrementByTerrain??{},tile.tile)&&minutes>remaining);
+      const name={water:"Water",mulch:"Add mulch",till:"Prepare soil",plant:"Plant",harvest:"Harvest & remove",clear:tile.plantType?"Remove plant":tile.tile==="water"?"Fill with soil":"Clear"}[action];
+      return {action,minutes,disabled,name};
+    }):[];
+    const signature=JSON.stringify([key,tile?.plantType,remaining,g.week,options]);
+    if(signature===careSignature)return;
+    careSignature=signature;
+    const focused=care.contains(document.activeElement)?document.activeElement.dataset.careAction:null;
+    care.hidden=!tile||g.week>=52;
+    care.setAttribute("aria-label",tile?`Care for ${label(tile)}`:"Care for this tile");
+    $("tile-care-message").textContent=!tile?"":!nearby()?"Walk closer to tend this tile.":remaining<=0?"Observe next week to continue tending.":`Time left: ${workTime(remaining)}.`;
+    $("tile-care-actions").replaceChildren(...options.map(({action,minutes,disabled,name})=>{
+      const button=document.createElement("button");button.type="button";button.className="ui-button";
+      button.dataset.careAction=action;button.dataset.choice=action;button.disabled=disabled;
+      const title=document.createElement("span"),cost=document.createElement("small");title.textContent=name;cost.textContent=workTime(minutes);button.append(title,cost);
+      button.title=!nearby()?"Walk closer to tend this tile.":disabled?"There is not enough tending time left for this work.":`${name} · ${workTime(minutes)}`;
+      button.onclick=()=>{
+        if(blocked())return;
+        const current=target();
+        if(!current||`${current.x},${current.y}`!==key||!nearby()||!evaluateCondition(getGarden().state.map[key],getGarden().rules.actions[action].condition)){refresh();return;}
+        button.focus({preventScroll:true});ui.hideIdentification();
+        adventure.run(action==="till"?"prepare soil":action==="clear"&&tile.tile==="water"?"fill":action);
+      };
       return button;
     }));
-    ui.hideIdentification();dialog.showModal();
-    const buttons=[...dialog.querySelectorAll("button:not(:disabled)")];
-    (buttons.find(b=>b.dataset.choice&&b.dataset.choice===cursor)??buttons[0])?.focus({preventScroll:true});
-    refresh(null,{map:false});
+    if(focused){const replacement=[...care.querySelectorAll("button:not(:disabled)")].find(b=>b.dataset.careAction===focused);(replacement??canvas).focus({preventScroll:true});}
+  }
+  function focusCare() {
+    if(blocked())return;
+    renderCare();
+    const first=care.querySelector("button:not(:disabled)");
+    if(first&&!care.hidden){ui.hideIdentification();first.scrollIntoView({block:"nearest"});first.focus({preventScroll:true});}
+    else adventure.say(!target()?"There is no tile ahead. Turn toward the garden.":!nearby()?"Walk closer to tend this tile.":"There are no care actions available here right now.");
   }
   function back() {
     if(ui.modalOpen()) {const cancel=$("plant-modal-overlay").getClientRects().length?$("plant-modal-cancel"):$("game-message-cancel");if(cancel?.getClientRects().length)cancel.click();}
-    else if(dialog.open)close();
     else {release();refresh();canvas.focus({preventScroll:true});}
   }
   function walk(dx,dy) {
-    if(blocked()||dialog.open)return;
+    if(blocked())return;
     facing=[dx,dy];release();
     const before=getGarden().state.player;send({type:"move",dx,dy});const after=getGarden().state.player;
     if(before.x===after.x&&before.y===after.y){chooseFacing();refresh();}
   }
   function turn(dx,dy) {
-    if(blocked()||dialog.open||(!adventure.pinned&&facing[0]===dx&&facing[1]===dy))return;
+    if(blocked()||(!adventure.pinned&&facing[0]===dx&&facing[1]===dy))return;
     facing=[dx,dy];release();refresh();
   }
   function focusDirection(key,container) {
@@ -119,21 +132,19 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
       else if(directions[key]){event.preventDefault();event.stopImmediatePropagation();focusDirection(key,document.querySelector('.modal-overlay[style*="flex"] .modal'));}return;
     }
     if(blocked())return;
-    if(dialog.open){event.preventDefault();event.stopImmediatePropagation();if(cancel)back();else if(confirm)document.activeElement?.click();else if(directions[key])focusDirection(key,dialog);else if(key==="Tab"){const buttons=[...dialog.querySelectorAll("button:not(:disabled)")],n=(buttons.indexOf(document.activeElement)+(event.shiftKey?-1:1)+buttons.length)%buttons.length;buttons[n]?.focus();}return;}
+    if(care.contains(event.target)){
+      if(cancel){event.preventDefault();event.stopImmediatePropagation();back();return;}
+      if(directions[key]){event.preventDefault();event.stopImmediatePropagation();canvas.focus({preventScroll:true});if(key.startsWith("Arrow"))walk(...directions[key]);else turn(...directions[key]);return;}
+    }
     if(key==="Tab"||(event.target.closest?.('button,a,summary')&&!event.target.closest?.("#field-controls,#touch-controls")))return;
     if(confirm&&event.target.closest?.("button,a,summary"))return;
     event.preventDefault();
     if(directions[key]){if(key.startsWith("Arrow"))walk(...directions[key]);else turn(...directions[key]);}
-    else if(confirm||key==="c")check();else if(key==="t")openCare();else if(cancel)back();
+    else if(confirm||key==="c")check();else if(key==="t")focusCare();else if(cancel)back();
   },true);
-  dialog.addEventListener("cancel",e=>{e.preventDefault();back();});
-  dialog.addEventListener("click",e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)back();});
-  $("field-menu-back").onclick=back;
-  $("field-menu-button").onclick=check;$("field-check-button").onclick=openCare;$("field-back-button").onclick=back;
+  $("field-menu-button").onclick=check;$("field-back-button").onclick=back;
   for(const[name,offset]of Object.entries({up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}))document.querySelector(`[data-control="${name}"]`).addEventListener("click",()=>walk(...offset));
-  canvas.addEventListener("click",e=>{if(blocked()||dialog.open)return;const hit=ui.tileAtPoint?.(e.clientX,e.clientY);if(hit){adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});canvas.focus({preventScroll:true});ui.identifyAt(e.clientX,e.clientY);}});
-  ui.onCancel(()=>{if(resume){resume=false;openCare();}});
-  document.addEventListener("click",e=>{if(["game-message-confirm","plant-modal-buttons"].includes(e.target.id)||e.target.closest?.("#plant-modal-buttons"))resume=false;},true);
+  canvas.addEventListener("click",e=>{if(blocked())return;const hit=ui.tileAtPoint?.(e.clientX,e.clientY);if(hit){adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});canvas.focus({preventScroll:true});ui.identifyAt(e.clientX,e.clientY);}});
   chooseFacing();update();
-  return {get facing(){return names[facing.join(",")];},get ahead(){return point(aheadKey());},get atEdge(){return !adventure.pinned&&!aheadKey();},isOpen:()=>dialog.open,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];release();}},reset(){close();cursor=null;menuTarget=null;facing=[0,1];release();update();}};
+  return {get facing(){return names[facing.join(",")];},get ahead(){return point(aheadKey());},get atEdge(){return !adventure.pinned&&!aheadKey();},isOpen:()=>false,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];release();}},reset(){careSignature=null;facing=[0,1];release();update();}};
 }

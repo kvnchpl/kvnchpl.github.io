@@ -89,7 +89,7 @@
 #tile-stat-panel #living-patch-overview { margin-bottom: 0; }
   #tile-stat-panel {
     display: grid;
-    grid-template: "time preview" auto "heading preview" auto "overview overview" auto / minmax(0, 1fr) 64px;
+    grid-template: "time preview" auto "heading preview" auto "overview overview" auto "care care" auto / minmax(0, 1fr) 64px;
     gap: 4px;
   }
 
@@ -173,14 +173,12 @@
 #field-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 #field-controls button { min-height:44px; padding:6px 10px; border:1px solid #999; background:#000; color:#fff2cf; font:13px monospace; cursor:pointer; text-transform:none; }
 #field-controls small { display:block; font-size:10px; color:#a5e5df; }
-/* The field dialog shares the planting dialog's modal and button styles. */
-#field-menu { position:fixed; inset:0; margin:auto; width:min(94dvw,480px); max-width:min(94dvw,640px); max-height:90svh; overflow-y:auto; font-family:var(--font-family); color:var(--text-color); }
-#field-menu:not([open]) { display:none; }
-#field-menu::backdrop { background:var(--modal-overlay-bg); }
-#field-menu-context { font-size:var(--font-small); line-height:1.6; }
-#field-menu-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--spacing-small); }
-#field-menu button { min-width:0; overflow-wrap:anywhere; white-space:normal; }
-#field-menu button:disabled { opacity:.45; cursor:default; }
-#field-menu-back { width:fit-content; }
-
+/* Care belongs to the observed tile rather than a separate menu. */
+#tile-care { grid-area:care; min-width:0; margin-top:8px; }
+#tile-care-message { font:11px/1.5 var(--font-family); margin:0 0 6px; text-transform:none; }
+#tile-care-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+#tile-care-actions button { min-width:0; min-height:44px; margin:0; padding:6px 8px; white-space:normal; overflow-wrap:anywhere; }
+#tile-care-actions button span, #tile-care-actions button small { display:block; text-transform:none; }
+#tile-care-actions button small { font-size:10px; margin-top:3px; }
+#tile-care-actions button:disabled { opacity:.45; cursor:default; }
 .command-mode #game-canvas { flex-shrink: 0; }
