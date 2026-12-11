@@ -1,3 +1,4 @@
+import { createTile } from "../script/state.js";
 import { createLivingGarden } from "./living-garden.mjs";
 import { seedPlant, advanceWithRecruitment } from "./living-propagation.mjs";
 export const advanceSandbox = advanceWithRecruitment;
@@ -30,5 +31,26 @@ export function preparePlayableCopy(authored, garden, startKey=null) {
   const [x,y]=key.split(',').map(Number);snapshot.garden.player={x,y};snapshot.garden.selector={x,y};
   snapshot.week=0;snapshot.wet=null;snapshot.garden.time={seasonIndex:1,week:1,hour:garden.rules.dayStartHour,minute:0};
   snapshot.garden.dailyStats=Object.fromEntries(Object.keys(snapshot.garden.dailyStats).map(k=>[k,0]));
+  return createLivingGarden(authored,{saved:JSON.stringify(snapshot)});
+}
+
+export const EDITOR_TERRAINS=Object.freeze(["soil","grass","wildflowers","rock","water"]);
+export function paintSandboxTerrain(authored,garden,keys,terrain) {
+  if(!EDITOR_TERRAINS.includes(terrain)||!Array.isArray(keys)||!keys.length)throw Error("Choose a terrain brush and a tile on the map.");
+  const snapshot=garden.snapshot(),soil=t=>["soil","tilled","rockySoil"].includes(t.tile);
+  for(const key of new Set(keys)){
+    const prior=snapshot.garden.map[key];if(!prior)throw Error("Paint inside the garden map.");
+    snapshot.garden.map[key]={...createTile(terrain),fertility:100,moisture:terrain==="soil"&&soil(prior)?prior.moisture:0};
+    delete snapshot.plants[key];
+  }
+  const {x,y}=snapshot.garden.player,walkable=key=>!["rock","water"].includes(snapshot.garden.map[key].tile);
+  if(!walkable(`${x},${y}`)){
+    const candidates=Object.keys(snapshot.garden.map).filter(walkable).sort((a,b)=>{
+      const [ax,ay]=a.split(',').map(Number),[bx,by]=b.split(',').map(Number);
+      return Number(!!snapshot.garden.map[a].plantType)-Number(!!snapshot.garden.map[b].plantType)||Math.abs(ax-x)+Math.abs(ay-y)-Math.abs(bx-x)-Math.abs(by-y)||ay-by||ax-bx;
+    });
+    if(!candidates.length)throw Error("Leave at least one land tile for the gardener. Undo or choose another terrain.");
+    const [px,py]=candidates[0].split(',').map(Number);snapshot.garden.player={x:px,y:py};snapshot.garden.selector={x:px,y:py};
+  }
   return createLivingGarden(authored,{saved:JSON.stringify(snapshot)});
 }
