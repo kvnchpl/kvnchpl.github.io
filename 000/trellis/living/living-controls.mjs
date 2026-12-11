@@ -1,3 +1,4 @@
+import { renderGardenText } from "./living-observation-view.mjs";
 import { evaluateCondition, actionMinutes, workTime } from "../script/actions.js";
 // Facing, pointer attention and inline care focus are transient presentation state.
 export function installFieldControls({ getGarden, adventure, send, ui, blocked, refresh }) {
@@ -71,7 +72,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     $("tile-care-actions").replaceChildren(...options.map(({action,minutes,disabled,name})=>{
       const button=document.createElement("button");button.type="button";button.className="ui-button";
       button.dataset.careAction=action;button.dataset.choice=action;button.disabled=disabled;
-      const title=document.createElement("span"),cost=document.createElement("small");title.textContent=name;cost.textContent=workTime(minutes);button.append(title,cost);
+      const title=document.createElement("span"),cost=document.createElement("small");renderGardenText(title,name);renderGardenText(cost,workTime(minutes));button.append(title,cost);
       button.title=!nearby()?"Walk closer to tend this tile.":disabled?"There is not enough tending time left for this work.":`${name} · ${workTime(minutes)}`;
       button.onclick=()=>{
         if(blocked())return;

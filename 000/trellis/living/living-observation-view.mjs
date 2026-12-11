@@ -246,3 +246,40 @@ export function renderWaterAccounts(container, observed, key, label) {
       ),
     );
 }
+
+// Small original pixel symbols accompany words; text remains the accessible meaning.
+const resourceSymbols = {
+  water: ["#83ccdc", "M5 0H7V2H8V4H9V6H10V10H9V11H3V10H2V6H3V4H4V2H5Z"],
+  soil: ["#bc8462", "M1 5H4V4H8V5H11V11H1ZM2 2H4V4H2ZM8 1H10V3H8Z"],
+  mulch: ["#e0b970", "M1 3H6V5H1ZM7 2H11V4H7ZM2 7H8V9H2ZM9 6H12V8H9Z"],
+  rain: ["#83ccdc", "M2 3H4V1H8V2H10V3H11V6H1V3ZM2 8H4V11H2ZM6 8H8V10H6ZM10 8H12V11H10Z"],
+  time: ["#ffe4a3", "M3 0H9V1H11V3H12V9H11V11H9V12H3V11H1V9H0V3H1V1H3ZM3 2V3H2V9H3V10H9V9H10V3H9V2ZM5 3H6V6H9V7H5Z"],
+};
+const resourceWords = /\b(?:\d+(?:\.\d+)? hours?(?: \d+ minutes?)?|\d+(?:\.\d+)? minutes?|\d{1,2}:\d{2} [AP]M|water(?:ing)?|moisture|soil|mulch|rain(?:fall)?)\b/gi;
+const renderedResourceText = new WeakMap();
+export function renderGardenText(element, value) {
+  const text = String(value);
+  if (renderedResourceText.get(element) === text && element.textContent === text) return;
+  const doc = element.ownerDocument, fragment = doc.createDocumentFragment();
+  let end = 0;
+  for (const match of text.matchAll(resourceWords)) {
+    fragment.append(doc.createTextNode(text.slice(end, match.index)));
+    const word = match[0].toLowerCase();
+    const resource = /^\d/.test(word) ? "time" : /^(water|moisture)/.test(word) ? "water" : word.startsWith("rain") ? "rain" : word;
+    const [color, drawing] = resourceSymbols[resource];
+    const icon = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 12 12");
+    icon.setAttribute("class", "garden-resource-icon");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("focusable", "false");
+    icon.dataset.resource = resource;
+    const path = doc.createElementNS(icon.namespaceURI, "path");
+    path.setAttribute("fill", color);path.setAttribute("fill-rule", "evenodd");path.setAttribute("d", drawing);
+    const term = doc.createElement("span");term.className = "garden-resource-term";
+    icon.append(path);term.append(icon, doc.createTextNode(match[0]));fragment.append(term);
+    end = match.index + match[0].length;
+  }
+  fragment.append(doc.createTextNode(text.slice(end)));
+  element.replaceChildren(fragment);
+  renderedResourceText.set(element, text);
+}

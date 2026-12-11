@@ -6,7 +6,7 @@ import {
 } from "./living-commands.mjs";
 import { workTime } from "../script/actions.js";
 import { landscapeComposition } from "../script/terrain.js";
-import { describeLivingPatch } from "./living-observation-view.mjs";
+import { describeLivingPatch, renderGardenText } from "./living-observation-view.mjs";
 export function createGardenAdventure({
   defs,
   getGarden,
@@ -88,7 +88,8 @@ export function createGardenAdventure({
     );
   };
   function say(text) {
-    const item = el("li", text);
+    const item = el("li");
+    renderGardenText(item, text);
     $("adventure-journal").append(item);
     $("adventure-response").textContent = text;
     while ($("adventure-journal").children.length > 40)

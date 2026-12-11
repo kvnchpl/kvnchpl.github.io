@@ -30,6 +30,7 @@ import {
   describeLivingPatch,
   describeBlockedMove,
   renderWaterAccounts,
+  renderGardenText,
 } from "./living-observation-view.mjs";
 const $ = (id) => document.getElementById(id),
   fmt = (n) => Number(n.toFixed(2)).toString();
@@ -271,7 +272,8 @@ async function start() {
   for (const id of ["living-patch-details", "living-water-details"])
     $(id).addEventListener("toggle", showWaterAccounts);
   const setText = (id, value) => {
-    if ($(id).textContent !== value) $(id).textContent = value;
+    if (["living-patch-plant", "living-patch-soil", "living-patch-relationships", "living-patch-care", "living-patch-recent"].includes(id)) renderGardenText($(id), value);
+    else if ($(id).textContent !== value) $(id).textContent = value;
   };
   function renderComparison() {
     if (!recap || !$("living-patch-comparison").open) return;
@@ -548,7 +550,7 @@ async function start() {
     // Shift only the displayed clock to a 6 AM opening; saved clock/rules stay compatible.
     const minutes = ((s.time.hour - sim.rules.dayStartHour + 6) * 60 + s.time.minute + 1440) % 1440;
     const hour = Math.floor(minutes / 60), season = ["Autumn", "Winter", "Spring", "Summer"][Math.floor(sim.week / 13) % 4];
-    $("time-display").textContent = `Week ${sim.week + 1} (${season}) ${hour % 12 || 12}:${String(minutes % 60).padStart(2, "0")} ${hour < 12 ? "AM" : "PM"}`;
+    renderGardenText($("time-display"), `Week ${sim.week + 1} (${season}) ${hour % 12 || 12}:${String(minutes % 60).padStart(2, "0")} ${hour < 12 ? "AM" : "PM"}`);
     timeLeft.textContent = `Tending time left: ${workTime(sim.rules.dayEndHour * 60 - s.time.hour * 60 - s.time.minute)}.`;
     $("new-game").textContent = "Restart garden";
     $("end-day").textContent = "Observe next week";
