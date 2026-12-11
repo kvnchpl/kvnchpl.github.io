@@ -56,7 +56,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     if(size&&container.style.getPropertyValue("--garden-map-height")!==size)
       container.style.setProperty("--garden-map-height",size);
     const dir=names[facing.join(",")];
-    canvas.setAttribute("aria-label",`Garden. Facing ${dir}. Arrows walk; WASD turn. Space, Z or Enter checks the tile; press again to choose care actions with the arrows. T also focuses care. Escape returns to the map. X or Escape goes back.${adventure.pinned?" A clicked tile is selected; turning or walking looks ahead again.":""}`);
+    canvas.setAttribute("aria-label",`Garden. Facing ${dir}. WASD walks; arrows turn. Space, Z or Enter checks the tile; press again to choose care actions with the arrows. T also focuses care. Escape returns to the map. X or Escape goes back.${adventure.pinned?" A clicked tile is selected; turning or walking looks ahead again.":""}`);
     renderCare();
   }
   function showInfo(key) {
@@ -161,12 +161,12 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     if(care.contains(event.target)){
       if(cancel){event.preventDefault();event.stopImmediatePropagation();back();return;}
       if(confirm){event.preventDefault();event.stopImmediatePropagation();if(event.target.tagName==="BUTTON")event.target.click();return;}
-      if(directions[key]){event.preventDefault();event.stopImmediatePropagation();if(key.startsWith("Arrow")){focusDirection(key,care);document.activeElement.scrollIntoView({block:"nearest"});}else {canvas.focus({preventScroll:true});turn(...directions[key]);}return;}
+      if(directions[key]){event.preventDefault();event.stopImmediatePropagation();if(key.startsWith("Arrow")){focusDirection(key,care);document.activeElement.scrollIntoView({block:"nearest"});}else {canvas.focus({preventScroll:true});walk(...directions[key]);}return;}
     }
     if(key==="Tab"||(event.target.closest?.('button,a,summary')&&!event.target.closest?.("#field-controls,#touch-controls")))return;
     if(confirm&&event.target.closest?.("button,a,summary"))return;
     event.preventDefault();
-    if(directions[key]){if(key.startsWith("Arrow"))walk(...directions[key]);else turn(...directions[key]);}
+    if(directions[key]){if(key.startsWith("Arrow"))turn(...directions[key]);else walk(...directions[key]);}
     else if(confirm||key==="c")check();else if(key==="t")focusCare();else if(cancel)back();
   },true);
   $("field-menu-button").onclick=check;$("field-back-button").onclick=back;

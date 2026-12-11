@@ -381,7 +381,7 @@ export function createGardenAdventure({
     say(
       origin === "resume" || origin === "handoff"
         ? "Welcome back to the garden. Inspect a tile to see how it is doing and choose its care actions."
-        : "Welcome to your garden. Walk with the arrows and turn with W A S D; check the tile ahead with Space, Z or Enter, then press again to choose care with the arrows and Space, Z or Enter. Esc returns to the map (T also focuses care). Click a tile to inspect it. Its care actions appear below the garden log. Take your time—the garden waits while you do.",
+        : "Welcome to your garden. Walk with W A S D and turn with the arrows; check the tile ahead with Space, Z or Enter, then press again to choose care with the arrows and Space, Z or Enter. Esc returns to the map (T also focuses care). Click a tile to inspect it. Its care actions appear below the garden log. Take your time—the garden waits while you do.",
     );
   }
   reset("start");
