@@ -7,7 +7,7 @@ export function createRenderer(
   { rules, presentation: display, artwork },
   getState,
   profileId,
-  { internalTileSize = null, groundedPlayer = false, fitToFarm = false, lazyPlantImages = false, onImagesReady = () => {}, growthCredit = () => 0 } = {},
+  { internalTileSize = null, groundedPlayer = false, fitToFarm = false, showPlayer = true, lazyPlantImages = false, onImagesReady = () => {}, growthCredit = () => 0 } = {},
 ) {
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
@@ -320,26 +320,28 @@ export function createRenderer(
         );
         ctx.stroke();
       }
-    const size = tileSize * display.playerSize,
-      offset = (tileSize - size) / 2;
-    const playerX = Math.round((state.player.x - startX) * tileSize + offset),
-      playerY = Math.round((state.player.y - startY) * tileSize + offset);
-    const playerImage = cache.playerDirections[state.playerFacing] ?? cache.player;
-    if (playerImage) {
-      // Static character pose: no animation loop or additional ecological state.
-      ctx.save();
-      ctx.globalAlpha = groundedPlayer ? 1 : 0.8;
-      ctx.drawImage(
-        playerImage,
-        playerX,
-        Math.round(playerY - (groundedPlayer ? 0 : 0.12 * tileSize)),
-        Math.round(size),
-        Math.round(size),
-      );
-      ctx.restore();
-    } else {
-      ctx.fillStyle = display.playerColor;
-      ctx.fillRect(playerX, playerY, size, size);
+    if (showPlayer) {
+      const size = tileSize * display.playerSize,
+        offset = (tileSize - size) / 2;
+      const playerX = Math.round((state.player.x - startX) * tileSize + offset),
+        playerY = Math.round((state.player.y - startY) * tileSize + offset);
+      const playerImage = cache.playerDirections[state.playerFacing] ?? cache.player;
+      if (playerImage) {
+        // Static character pose: no animation loop or additional ecological state.
+        ctx.save();
+        ctx.globalAlpha = groundedPlayer ? 1 : 0.8;
+        ctx.drawImage(
+          playerImage,
+          playerX,
+          Math.round(playerY - (groundedPlayer ? 0 : 0.12 * tileSize)),
+          Math.round(size),
+          Math.round(size),
+        );
+        ctx.restore();
+      } else {
+        ctx.fillStyle = display.playerColor;
+        ctx.fillRect(playerX, playerY, size, size);
+      }
     }
     // A small warm pointer lies just inside the adjacent tile, never beneath the feet.
     const front = state.facingTarget;

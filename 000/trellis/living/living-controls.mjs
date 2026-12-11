@@ -21,6 +21,8 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     button.setAttribute("aria-controls",id);button.setAttribute("aria-label",`Toggle ${name}`);
     button.onclick=()=>{if(collapsed.has(id))collapsed.delete(id);else collapsed.add(id);syncPanels();};toggles.append(button);
   }
+  const sandbox=document.createElement("a");sandbox.id="garden-sandbox";sandbox.className="ui-button";sandbox.textContent="Sandbox";sandbox.href=new URL("./sandbox.html",import.meta.url).pathname;sandbox.target="_blank";sandbox.rel="noopener";sandbox.title="Open a separate garden timelapse";
+  $("game-controls").append(sandbox);
   $("game-container").append(toggles);syncPanels();
   const names = {"0,-1":"north","0,1":"south","-1,0":"west","1,0":"east"};
   const directions = {ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};
