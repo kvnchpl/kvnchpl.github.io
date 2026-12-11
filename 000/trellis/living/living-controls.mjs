@@ -4,6 +4,24 @@ import { evaluateCondition, actionMinutes, workTime } from "../script/actions.js
 export function installFieldControls({ getGarden, adventure, send, ui, blocked, refresh }) {
   const $ = id => document.getElementById(id);
   const canvas = $("game-canvas"), farm = $("farm-view");
+  document.body.classList.add("overlay-garden");
+  const panels = [{id:"tile-stat-panel",name:"Tile info"},{id:"info-panel",name:"Care & log"}];
+  const collapsed = new Set(), toggles = document.createElement("div");toggles.id="garden-panel-toggles";
+  function syncPanels() {
+    const wide = matchMedia("(min-width:1100px)").matches;
+    for (const {id,name} of panels) {
+      const hidden = wide && collapsed.has(id);$(id).hidden=hidden;
+      const button=toggles.querySelector(`[aria-controls="${id}"]`);
+      button.setAttribute("aria-expanded",String(!hidden));const title=`${hidden?"Show":"Hide"} ${name}`;if(button.textContent!==title)button.textContent=title;
+    }
+  }
+  function revealPanel(id) { collapsed.delete(id);syncPanels(); }
+  for (const {id,name} of panels) {
+    const button=document.createElement("button");button.type="button";button.className="ui-button";
+    button.setAttribute("aria-controls",id);button.setAttribute("aria-label",`Toggle ${name}`);
+    button.onclick=()=>{if(collapsed.has(id))collapsed.delete(id);else collapsed.add(id);syncPanels();};toggles.append(button);
+  }
+  $("game-container").append(toggles);syncPanels();
   const names = {"0,-1":"north","0,1":"south","-1,0":"west","1,0":"east"};
   const directions = {ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};
   let facing=[0,1], careSignature=null, checkedKey=null;
@@ -32,6 +50,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   }
   function release() { checkedKey=null;adventure.releaseFocus({keepTarget:true});ui.hideIdentification(); }
   function update() {
+    syncPanels();
     // Reuse the map's event-driven resize result; panel content never sizes the map.
     const size=canvas.style.height,container=$("game-container");
     if(size&&container.style.getPropertyValue("--garden-map-height")!==size)
@@ -42,13 +61,14 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   }
   function showInfo(key) {
     if(!key)return;
-    const t=point(key),g=getGarden(),r=canvas.getBoundingClientRect();
-    ui.identifyAt(r.left+(t.x+.5)*r.width/g.rules.mapWidth,r.top+(t.y+.5)*r.height/g.rules.mapHeight);
+    const t=point(key),r=canvas.getBoundingClientRect(),cell=ui.cellBounds(t.x,t.y);
+    ui.identifyAt(r.left+cell.x+cell.size/2,r.top+cell.y+cell.size/2);
   }
   function check() {
     if(blocked())return;
     const p=adventure.pinned?target():point(aheadKey()),key=p?`${p.x},${p.y}`:null;
     if(key&&checkedKey===key){focusCare();return;}
+    if(key)revealPanel("tile-stat-panel");
     if(key&&!adventure.pinned)chooseFacing();refresh();canvas.focus({preventScroll:true});
     if(key){checkedKey=key;adventure.run("look");showInfo(key);}
     else adventure.say(`The garden ends to the ${names[facing.join(",")]}. There is no tile ahead.`);
@@ -87,7 +107,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   }
   function focusCare() {
     if(blocked())return;
-    renderCare();
+    revealPanel("info-panel");renderCare();
     const first=care.querySelector("button:not(:disabled)");
     if(first&&!care.hidden){ui.hideIdentification();first.scrollIntoView({block:"nearest"});first.focus({preventScroll:true});}
     else adventure.say(!target()?"There is no tile ahead. Turn toward the garden.":!nearby()?"Walk closer to tend this tile.":"There are no care actions available here right now.");
@@ -151,7 +171,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   },true);
   $("field-menu-button").onclick=check;$("field-back-button").onclick=back;
   for(const[name,offset]of Object.entries({up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}))document.querySelector(`[data-control="${name}"]`).addEventListener("click",()=>walk(...offset));
-  canvas.addEventListener("click",e=>{if(blocked())return;const hit=ui.tileAtPoint?.(e.clientX,e.clientY);if(hit){checkedKey=`${hit.x},${hit.y}`;adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});canvas.focus({preventScroll:true});ui.identifyAt(e.clientX,e.clientY);}});
+  canvas.addEventListener("click",e=>{if(blocked())return;const hit=ui.tileAtPoint?.(e.clientX,e.clientY);if(hit){revealPanel("tile-stat-panel");checkedKey=`${hit.x},${hit.y}`;adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});canvas.focus({preventScroll:true});ui.identifyAt(e.clientX,e.clientY);}});
   update();
   return {get facing(){return names[facing.join(",")];},get ahead(){return point(aheadKey());},get atEdge(){return !adventure.pinned&&!aheadKey();},isOpen:()=>false,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];release();}},reset(){careSignature=null;facing=[0,1];release();update();}};
 }

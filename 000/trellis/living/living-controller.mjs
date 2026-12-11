@@ -101,12 +101,12 @@ async function start() {
         foot = sim.footprint,
         canvas = $("game-canvas"),
         ctx = canvas.getContext("2d"),
-        size = parseFloat(canvas.style.width) / 5;
+        size = base.cellBounds(0, 0).size;
       ctx.save();
       for (const [key, f] of Object.entries(foot)) {
         const [x, y] = key.split(",").map(Number),
-          sx = (terminalMode ? x : x - s.player.x + 2) * size,
-          sy = (terminalMode ? y : y - s.player.y + 2) * size;
+          sx = base.cellBounds(x, y).x,
+          sy = base.cellBounds(x, y).y;
         if (f.cover > 0) {
           ctx.strokeStyle = `rgba(182,223,138,${0.25 + 0.75 * f.cover})`;
           ctx.lineWidth = Math.max(2, internalTileSize ? size / internalTileSize : 2);
@@ -1163,7 +1163,7 @@ async function start() {
     });
   if (adventure && query.get("controls") !== "terminal") {
     fieldControls = installFieldControls({ getGarden: () => sim, adventure, send,
-      ui: { ...ui, tileAtPoint: renderer.tileAtPoint },
+      ui: { ...ui, tileAtPoint: renderer.tileAtPoint, cellBounds: renderer.cellBounds },
       blocked: () => ui.modalOpen() || debug.isOpen() || busy, refresh });
   } else {
   installControls(

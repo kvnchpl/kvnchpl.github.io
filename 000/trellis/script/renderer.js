@@ -19,7 +19,7 @@ export function createRenderer(
     ? Math.ceil(Math.max(1, ...Object.values(scales).flatMap(Object.values)))
     : 0;
   let tileSize = 1,
-    previewCache, lastSize = null;
+    previewCache, lastSize = null, viewWidth = 1, viewHeight = 1, originX = 0, originY = 0;
   const imageLoads = new Map(), loaded = new Map();
   let fallback = null;
   const loadImage = (src) => {
@@ -200,7 +200,8 @@ export function createRenderer(
     const controlsHeight = document
       .getElementById("touch-controls")
       .getBoundingClientRect().height;
-    const fieldHeights = fitToFarm
+    const panoramic = fitToFarm && getComputedStyle(farm).getPropertyValue("--garden-panorama").trim() === "1";
+    const fieldHeights = fitToFarm && !panoramic
       ? [document.getElementById("touch-controls"), document.getElementById("field-controls")]
           .filter(Boolean).map(e => e.getBoundingClientRect().height).filter(h => h > 0)
       : [];
@@ -215,18 +216,21 @@ export function createRenderer(
     );
     const dpr = window.devicePixelRatio || 1;
     const size = tileSize * display.viewport.tiles;
-    const displaySize = Math.floor(size * dpr);
-    const backingSize = internalTileSize
-      ? Math.min(displaySize, internalTileSize * display.viewport.tiles)
-      : displaySize;
-    const signature = `${size}:${backingSize}`;
+    viewWidth = panoramic ? Math.floor(width) : size;
+    viewHeight = panoramic ? Math.floor(height) : size;
+    originX = Math.floor((viewWidth - size) / 2);
+    originY = Math.floor((viewHeight - size) / 2);
+    const scale = internalTileSize ? Math.min(dpr, internalTileSize / tileSize) : dpr;
+    const backingWidth = Math.max(1, Math.ceil(viewWidth * scale - 1e-9));
+    const backingHeight = Math.max(1, Math.ceil(viewHeight * scale - 1e-9));
+    const signature = `${viewWidth}:${viewHeight}:${backingWidth}:${backingHeight}:${originX}:${originY}`;
     if (signature === lastSize) return false;
     lastSize = signature;
-    if (canvas.width !== backingSize) canvas.width = backingSize;
-    if (canvas.height !== backingSize) canvas.height = backingSize;
-    canvas.style.width = `${size}px`;
-    canvas.style.height = `${size}px`;
-    ctx.setTransform(backingSize / size, 0, 0, backingSize / size, 0, 0);
+    if (canvas.width !== backingWidth) canvas.width = backingWidth;
+    if (canvas.height !== backingHeight) canvas.height = backingHeight;
+    canvas.style.width = `${viewWidth}px`;
+    canvas.style.height = `${viewHeight}px`;
+    ctx.setTransform(backingWidth / viewWidth, 0, 0, backingHeight / viewHeight, 0, 0);
     ctx.imageSmoothingEnabled = false;
     return true;
   }
@@ -242,7 +246,9 @@ export function createRenderer(
       y < rules.mapHeight &&
       state.revealed[`${x},${y}`] &&
       state.map[`${x},${y}`];
-    ctx.clearRect(0, 0, tileSize * count, tileSize * count);
+    ctx.clearRect(0, 0, viewWidth, viewHeight);
+    ctx.save();
+    if (originX || originY) ctx.translate(originX, originY);
     for (let sy = 0; sy < count; sy++)
       for (let sx = 0; sx < count; sx++) {
         const x = startX + sx,
@@ -360,6 +366,13 @@ export function createRenderer(
         tileSize - 2,
       );
     }
+    ctx.restore();
+  }
+  function cellBounds(x, y) {
+    const state = getState(), count = display.viewport.tiles;
+    const startX = fitToFarm ? 0 : state.player.x - Math.floor(count / 2);
+    const startY = fitToFarm ? 0 : state.player.y - Math.floor(count / 2);
+    return { x: originX + (x-startX)*tileSize, y: originY + (y-startY)*tileSize, size: tileSize };
   }
   // Hit-test ground cells, not overlapping decorative canopies. Never discover
   // terrain or alter selection while looking at a patch.
@@ -374,8 +387,9 @@ export function createRenderer(
       return null;
     const count = display.viewport.tiles,
       state = getState();
-    const column = Math.floor(((clientX - rect.left) / rect.width) * count);
-    const row = Math.floor(((clientY - rect.top) / rect.height) * count);
+    const column = Math.floor(((clientX - rect.left) / rect.width * viewWidth - originX) / tileSize);
+    const row = Math.floor(((clientY - rect.top) / rect.height * viewHeight - originY) / tileSize);
+    if (column < 0 || row < 0 || column >= count || row >= count) return null;
     const x = (fitToFarm ? 0 : state.player.x - Math.floor(count / 2)) + column;
     const y = (fitToFarm ? 0 : state.player.y - Math.floor(count / 2)) + row;
     if (
@@ -392,10 +406,10 @@ export function createRenderer(
           tile,
           x,
           y,
-          clientX: rect.left + ((column + 0.5) * rect.width) / count,
-          clientY: rect.top + ((row + 0.5) * rect.height) / count,
+          clientX: rect.left + (originX + (column + 0.5) * tileSize) * rect.width / viewWidth,
+          clientY: rect.top + (originY + (row + 0.5) * tileSize) * rect.height / viewHeight,
         }
       : null;
   }
-  return { load, resize, render, imageFor, previewFor, tileAtPoint };
+  return { load, resize, render, imageFor, previewFor, tileAtPoint, cellBounds };
 }

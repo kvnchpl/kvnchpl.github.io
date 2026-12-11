@@ -270,3 +270,26 @@
 }
 .command-mode #adventure-journal li.garden-log-command + li { margin-top:0; }
 .command-mode #tile-identification { background:#102731; color:#f0eddb; border-color:#b4a071; border-radius:3px; }
+
+/* The main garden uses the whole window; compact screens keep readable stacking. */
+.overlay-garden #top-button-bar, .overlay-garden #game-container { width:calc(100% - 16px); }
+.overlay-garden #garden-home { white-space:nowrap; }
+#garden-panel-toggles { display:none; }
+.overlay-garden #tile-stat-panel[hidden], .overlay-garden #info-panel[hidden] { display:none; }
+@media (min-width:1100px) {
+ body.command-mode.overlay-garden { height:100dvh; min-height:0; display:grid; grid-template-rows:auto minmax(0,1fr); align-items:stretch; padding:8px; gap:8px; overflow:hidden; }
+ .overlay-garden #top-button-bar { width:100%; margin:0; padding:8px 10px; }
+ .command-mode.overlay-garden #game-container { position:relative; display:block; width:100%; height:100%; min-height:0; margin:0; padding:0; overflow:hidden; border:1px solid var(--garden-hud-line); border-radius:4px; background:#12352f; }
+ .command-mode.overlay-garden #farm-view { --garden-panorama:1; width:100%; height:100%; min-height:0; gap:0; align-items:center; justify-content:center; }
+ .command-mode.overlay-garden #game-canvas { background:#12352f; outline:none; }
+ .command-mode.overlay-garden #game-canvas:focus-visible { outline:2px solid #9edbd2; outline-offset:-3px; }
+ .command-mode.overlay-garden #tile-stat-panel, .command-mode.overlay-garden #info-panel { position:absolute; top:64px; bottom:14px; height:auto; width:clamp(210px,22vw,290px); z-index:5; }
+ .command-mode.overlay-garden #tile-stat-panel { left:12px; }
+ .command-mode.overlay-garden #info-panel { right:12px; }
+ .command-mode.overlay-garden #garden-adventure { height:100%; min-height:0; }
+ .overlay-garden #garden-panel-toggles { position:absolute; inset:12px 12px auto; display:flex; justify-content:space-between; pointer-events:none; z-index:6; }
+ .overlay-garden #garden-panel-toggles button { pointer-events:auto; min-height:40px; padding:6px 10px; border:1px solid var(--garden-hud-line); border-radius:3px; background:#102731; color:#f0eddb; font:12px var(--font-family); }
+ .overlay-garden #field-controls { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); z-index:7; flex-wrap:nowrap; padding:6px; border:1px solid var(--garden-hud-line); border-radius:4px; background:#0b2029; }
+ .overlay-garden #touch-controls { position:absolute; bottom:84px; left:50%; transform:translateX(-50%); z-index:7; width:max-content; }
+ .overlay-garden #tile-identification { z-index:8; }
+}

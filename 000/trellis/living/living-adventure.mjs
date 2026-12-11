@@ -60,7 +60,7 @@ export function createGardenAdventure({
   $("game-controls").append(openGarden);
   $("adventure-form").querySelector("label").textContent = ">";
   $("adventure-command").setAttribute("aria-label", "Garden command");
-  if(!document.querySelector(".portfolio-heading")){const title=el("div");title.className="portfolio-heading";title.append(el("h1","Trellis"));$("top-button-bar").before(title);}
+  const home = el("a", "← Home");home.id="garden-home";home.href="/";home.className="ui-button";home.setAttribute("aria-label","Return to the homepage");$("game-controls").prepend(home);
 
   let pinned = false, mapFocused = false;
   let target = null,
