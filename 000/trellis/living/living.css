@@ -204,3 +204,12 @@
  .command-mode #info-panel { height:var(--garden-map-height); min-height:0; }
  .command-mode #garden-adventure { height:100%; min-height:0; }
 }
+
+/* The garden log ends with care choices instead of a command input. */
+.command-mode #garden-adventure > #tile-care { flex:0 1 auto; min-height:0; max-height:65%; overflow-y:auto; border-top:1px solid #556052; padding-top:10px; }
+.command-mode #garden-adventure > #adventure-more { flex:1 1 35%; }
+.command-mode #garden-adventure > #tile-care[hidden] { display:none; }
+
+.command-mode #garden-adventure #tile-care-keys { display:block; }
+
+.command-mode #tile-image[hidden] { display:none !important; }

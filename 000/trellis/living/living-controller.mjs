@@ -554,12 +554,13 @@ async function start() {
     updateSaveStatus();
     $("download-save").hidden = true;
     $("download-backup").hidden = true;
-    const plain = fieldControls?.atEdge
-      ? {plant:`The garden ends to the ${fieldControls.facing}.`,soil:"There is no tile ahead.",relationship:"",recent:"",care:"Turn toward a tile in the garden."}
+    const uninspected = fieldControls && !adventure.target;
+    const plain = uninspected
+      ? {plant:"Inspect a tile to see what is growing there.",soil:"Space / Z / Enter inspects the tile ahead. You can also click a tile.",relationship:"",recent:"",care:"Inspecting takes no tending time."}
       : describeLivingPatch(s, sim.footprint, last, key, label);
     if ($("tile-stat-heading"))
-      setText("tile-stat-heading", adventure.pinned ? "Selected tile" : `Ahead · ${fieldControls?.facing ?? "south"}`);
-    $("tile-image").hidden = Boolean(fieldControls?.atEdge);
+      setText("tile-stat-heading", fieldControls ? (uninspected ? "Inspect a tile" : "Last inspected") : "Selected tile");
+    $("tile-image").hidden = Boolean(uninspected);
     for (const [part, text] of Object.entries(plain))
       setText(
         "living-patch-" + (part === "relationship" ? "relationships" : part),
@@ -1155,6 +1156,7 @@ async function start() {
       blocked: () => ui.modalOpen() || fieldControls?.isOpen() || debug.isOpen() || busy,
       refresh,
       save: download,
+      deliberateInspection: query.get("controls") !== "terminal",
     });
   if (adventure && query.get("controls") !== "terminal") {
     fieldControls = installFieldControls({ getGarden: () => sim, adventure, send,

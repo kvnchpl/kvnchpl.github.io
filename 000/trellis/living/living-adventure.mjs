@@ -14,6 +14,7 @@ export function createGardenAdventure({
   blocked,
   refresh,
   save,
+  deliberateInspection = false,
 }) {
   const $ = (id) => document.getElementById(id);
   const el = (tag, text) => {
@@ -355,7 +356,7 @@ export function createGardenAdventure({
       const s = current();
       if (command.type === "select") target = `${s.selector.x},${s.selector.y}`;
       if (command.type === "move") {
-        target = null;
+        if (!deliberateInspection) target = null;
         pinned = false;
         mapFocused = false;
       }
@@ -377,8 +378,8 @@ export function createGardenAdventure({
     $("adventure-journal").replaceChildren();
     say(
       origin === "resume" || origin === "handoff"
-        ? "Welcome back to the garden. Check a plant to see how it is doing, or open Tend to care for it."
-        : "Welcome to your garden. Walk with the arrows and turn with W A S D; check the tile ahead with Space, Z or Enter, then press again to choose care with the arrows and Space, Z or Enter. Esc returns to the map (T also focuses care). You can also click a patch or type a command below. Take your time—the garden waits while you do.",
+        ? "Welcome back to the garden. Inspect a tile to see how it is doing and choose its care actions."
+        : "Welcome to your garden. Walk with the arrows and turn with W A S D; check the tile ahead with Space, Z or Enter, then press again to choose care with the arrows and Space, Z or Enter. Esc returns to the map (T also focuses care). Click a tile to inspect it. Its care actions appear below the garden log. Take your time—the garden waits while you do.",
     );
   }
   reset("start");
@@ -390,7 +391,7 @@ export function createGardenAdventure({
     record,
     reset,
     inspect,
-    releaseFocus() { target = null; pinned = false; mapFocused = false; },
+    releaseFocus({ keepTarget = false } = {}) { if (!keepTarget) target = null; pinned = false; mapFocused = false; },
     routeAction,
     get pinned() { return pinned; },
     get targetLabel() { const tile = current().map[key()]; return label(tile.plantType ?? tile.tile); },

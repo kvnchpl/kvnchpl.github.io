@@ -8,27 +8,28 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   let facing=[0,1], careSignature=null, checkedKey=null;
   const controls=document.createElement("div");controls.id="field-controls";
   controls.setAttribute("aria-label","Garden controls");
-  controls.innerHTML='<button type="button" id="field-menu-button">Check ahead <small>Space / Z / Enter</small></button><button type="button" id="field-back-button">Back <small>X / Esc</small></button>';
+  controls.innerHTML='<button type="button" id="field-menu-button">Inspect <small>Space / Z / Enter</small></button><button type="button" id="field-back-button">Back <small>X / Esc</small></button>';
   farm.append(controls);
   $("move-label").textContent="Walk";
   $("adventure-command").setAttribute("aria-label","Type a garden command (optional)");
   const care=document.createElement("section");care.id="tile-care";
   care.setAttribute("aria-label","Care for this tile");
   care.innerHTML='<p id="tile-care-message"></p><div id="tile-care-actions" role="group" aria-label="Available care actions"></div><p id="tile-care-keys">Arrows choose · Space / Z / Enter tend · Esc returns</p>';
-  $("tile-stat-panel").append(care);
+  $("living-background").append($("adventure-form"));
+  $("garden-adventure").append(care);
+  $("garden-adventure").setAttribute("aria-label","Garden log and care actions");
   const label=tile=>tile.plantType?adventure.targetLabel:({soil:"Bare soil",tilled:"Prepared soil",grass:"Grass",wildflowers:"Wildflowers",rock:"Rocks",rockySoil:"Stony soil",water:"Water"}[tile.tile]??tile.tile);
   function aheadKey() {
     const s=getGarden().state, key=`${s.player.x+facing[0]},${s.player.y+facing[1]}`;
     return s.revealed[key]&&s.map[key]?key:null;
   }
   function point(key) { if(!key)return null;const[x,y]=key.split(",").map(Number);return{x,y}; }
-  function target() { return adventure.pinned?adventure.target:point(aheadKey()); }
+  function target() { return adventure.target; }
   function nearby() {const t=target(),p=getGarden().state.player;return t&&Math.abs(t.x-p.x)+Math.abs(t.y-p.y)<=1;}
   function chooseFacing() {
-    if(adventure.pinned)return;
     const key=aheadKey();if(key)adventure.inspect(key,{pin:false,paint:false});
   }
-  function release() { checkedKey=null;adventure.releaseFocus();chooseFacing();ui.hideIdentification(); }
+  function release() { checkedKey=null;adventure.releaseFocus({keepTarget:true});ui.hideIdentification(); }
   function update() {
     // Reuse the map's event-driven resize result; panel content never sizes the map.
     const size=canvas.style.height,container=$("game-container");
@@ -45,9 +46,9 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   }
   function check() {
     if(blocked())return;
-    const p=target(),key=p?`${p.x},${p.y}`:null;
+    const p=adventure.pinned?target():point(aheadKey()),key=p?`${p.x},${p.y}`:null;
     if(key&&checkedKey===key){focusCare();return;}
-    chooseFacing();refresh();canvas.focus({preventScroll:true});
+    if(key&&!adventure.pinned)chooseFacing();refresh();canvas.focus({preventScroll:true});
     if(key){checkedKey=key;adventure.run("look");showInfo(key);}
     else adventure.say(`The garden ends to the ${names[facing.join(",")]}. There is no tile ahead.`);
   }
@@ -65,9 +66,9 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     if(signature===careSignature)return;
     careSignature=signature;
     const focused=care.contains(document.activeElement)?document.activeElement.dataset.careAction:null;
-    care.hidden=!tile||g.week>=52;
+    care.hidden=g.week>=52;
     care.setAttribute("aria-label",tile?`Care for ${label(tile)}`:"Care for this tile");
-    $("tile-care-message").textContent=!tile?"":!nearby()?"Walk closer to tend this tile.":remaining<=0?"Observe next week to continue tending.":`Time left: ${workTime(remaining)}.`;
+    $("tile-care-message").textContent=!tile?"Inspect a tile to see its care actions.":!nearby()?"Walk closer to tend this tile.":remaining<=0?"Observe next week to continue tending.":`${label(tile)} · Time left: ${workTime(remaining)}.`;
     $("tile-care-actions").replaceChildren(...options.map(({action,minutes,disabled,name})=>{
       const button=document.createElement("button");button.type="button";button.className="ui-button";
       button.dataset.careAction=action;button.dataset.choice=action;button.disabled=disabled;
@@ -99,7 +100,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     if(blocked())return;
     facing=[dx,dy];release();
     const before=getGarden().state.player;send({type:"move",dx,dy});const after=getGarden().state.player;
-    if(before.x===after.x&&before.y===after.y){chooseFacing();refresh();}
+    if(before.x===after.x&&before.y===after.y)refresh();
   }
   function turn(dx,dy) {
     if(blocked()||(!adventure.pinned&&facing[0]===dx&&facing[1]===dy))return;
@@ -150,7 +151,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   },true);
   $("field-menu-button").onclick=check;$("field-back-button").onclick=back;
   for(const[name,offset]of Object.entries({up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}))document.querySelector(`[data-control="${name}"]`).addEventListener("click",()=>walk(...offset));
-  canvas.addEventListener("click",e=>{if(blocked())return;const hit=ui.tileAtPoint?.(e.clientX,e.clientY);if(hit){checkedKey=null;adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});canvas.focus({preventScroll:true});ui.identifyAt(e.clientX,e.clientY);}});
-  chooseFacing();update();
+  canvas.addEventListener("click",e=>{if(blocked())return;const hit=ui.tileAtPoint?.(e.clientX,e.clientY);if(hit){checkedKey=`${hit.x},${hit.y}`;adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});canvas.focus({preventScroll:true});ui.identifyAt(e.clientX,e.clientY);}});
+  update();
   return {get facing(){return names[facing.join(",")];},get ahead(){return point(aheadKey());},get atEdge(){return !adventure.pinned&&!aheadKey();},isOpen:()=>false,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];release();}},reset(){careSignature=null;facing=[0,1];release();update();}};
 }
