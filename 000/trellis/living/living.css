@@ -196,3 +196,11 @@
 @media (min-width:1100px) {
  .command-mode #game-container { grid-template-areas:"tile map commands"; grid-template-columns:minmax(220px,1fr) minmax(300px,2fr) minmax(240px,1fr); }
 }
+
+/* Align both panel frames with the rendered map, leaving movement controls below. */
+@media (min-width:1100px) {
+ .command-mode #farm-view { justify-content:flex-start; }
+ .command-mode #tile-stat-panel { height:var(--garden-map-height); min-height:0; align-content:start; overflow-y:auto; }
+ .command-mode #info-panel { height:var(--garden-map-height); min-height:0; }
+ .command-mode #garden-adventure { height:100%; min-height:0; }
+}
