@@ -39,13 +39,13 @@ export function createGardenAdventure({
   background.append($("debug-toggle"));
   $("move-label").textContent="Walk";
   const tileHeading = $("info-panel").querySelector("h2");
-  tileHeading.textContent = "This patch";
-  tileHeading.id = "tile-stat-heading";
+  tileHeading.remove();
   const stats = el("section");
   stats.id = "tile-stat-panel";
-  stats.setAttribute("aria-labelledby", tileHeading.id);
+  stats.setAttribute("aria-label", "Inspected tile");
   $("farm-view").before(stats);
-  stats.append($("time-display"), tileHeading, $("tile-image"), $("living-patch-overview"));
+  $("top-button-bar").append($("time-display"));
+  stats.append($("tile-image"), $("living-patch-overview"));
   // Keep a bounded terminal transcript above the bottom input line.
   const transcript = el("div");
   transcript.id = "adventure-more";

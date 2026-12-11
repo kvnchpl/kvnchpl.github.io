@@ -89,7 +89,7 @@
 #tile-stat-panel #living-patch-overview { margin-bottom: 0; }
   #tile-stat-panel {
     display: grid;
-    grid-template: "time preview" auto "heading preview" auto "overview overview" auto "care care" auto / minmax(0, 1fr) 64px;
+    grid-template: "preview" auto "overview" auto / minmax(0, 1fr);
     gap: 4px;
   }
 
@@ -98,8 +98,6 @@
   .command-mode #garden-adventure { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 }
 
-#tile-stat-panel #time-display { grid-area: time; text-align: left; }
-#tile-stat-panel h2 { grid-area: heading; }
 #tile-stat-panel #tile-image { grid-area: preview; width: 64px; margin: 0; }
 #tile-stat-panel #living-patch-overview { grid-area: overview; }
 
@@ -175,7 +173,6 @@
 #field-controls small { display:block; font-size:10px; color:#a5e5df; }
 /* Care belongs to the observed tile rather than a separate menu. */
 #tile-care { grid-area:care; min-width:0; margin-top:8px; }
-#tile-care-message { font:11px/1.5 var(--font-family); margin:0 0 6px; text-transform:none; }
 #tile-care-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
 #tile-care-actions button { min-width:0; min-height:44px; margin:0; padding:6px 8px; white-space:normal; overflow-wrap:anywhere; }
 #tile-care-actions button span, #tile-care-actions button small { display:block; text-transform:none; }
@@ -213,3 +210,7 @@
 .command-mode #garden-adventure #tile-care-keys { display:block; }
 
 .command-mode #tile-image[hidden] { display:none !important; }
+
+/* The global clock sits opposite the garden buttons; the tile card starts with art. */
+.command-mode #top-button-bar #game-controls { flex:1 1 380px; }
+.command-mode #top-button-bar #time-display { flex:0 1 auto; margin:0 0 0 auto; text-align:right; text-transform:none; white-space:normal; }

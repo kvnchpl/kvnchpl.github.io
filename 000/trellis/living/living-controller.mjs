@@ -545,7 +545,10 @@ async function start() {
       last = sim.observation,
       row = last?.rows[key],
       owner = last?.plants[key];
-    $("time-display").textContent = `Week ${sim.week} of ${MAX_WEEKS}`;
+    // Shift only the displayed clock to a 6 AM opening; saved clock/rules stay compatible.
+    const minutes = ((s.time.hour - sim.rules.dayStartHour + 6) * 60 + s.time.minute + 1440) % 1440;
+    const hour = Math.floor(minutes / 60), season = ["Autumn", "Winter", "Spring", "Summer"][Math.floor(sim.week / 13) % 4];
+    $("time-display").textContent = `Week ${sim.week + 1} (${season}) ${hour % 12 || 12}:${String(minutes % 60).padStart(2, "0")} ${hour < 12 ? "AM" : "PM"}`;
     timeLeft.textContent = `Tending time left: ${workTime(sim.rules.dayEndHour * 60 - s.time.hour * 60 - s.time.minute)}.`;
     $("new-game").textContent = "Restart garden";
     $("end-day").textContent = "Observe next week";
@@ -558,8 +561,6 @@ async function start() {
     const plain = uninspected
       ? {plant:"Inspect a tile to see what is growing there.",soil:"Space / Z / Enter inspects the tile ahead. You can also click a tile.",relationship:"",recent:"",care:"Inspecting takes no tending time."}
       : describeLivingPatch(s, sim.footprint, last, key, label);
-    if ($("tile-stat-heading"))
-      setText("tile-stat-heading", fieldControls ? (uninspected ? "Inspect a tile" : "Last inspected") : "Selected tile");
     $("tile-image").hidden = Boolean(uninspected);
     for (const [part, text] of Object.entries(plain))
       setText(

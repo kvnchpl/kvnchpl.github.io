@@ -14,7 +14,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   $("adventure-command").setAttribute("aria-label","Type a garden command (optional)");
   const care=document.createElement("section");care.id="tile-care";
   care.setAttribute("aria-label","Care for this tile");
-  care.innerHTML='<p id="tile-care-message"></p><div id="tile-care-actions" role="group" aria-label="Available care actions"></div><p id="tile-care-keys">Arrows choose · Space / Z / Enter tend · Esc returns</p>';
+  care.innerHTML='<div id="tile-care-actions" role="group" aria-label="Available care actions"></div><p id="tile-care-keys">Arrows choose · Space / Z / Enter tend · Esc returns</p>';
   $("living-background").append($("adventure-form"));
   $("garden-adventure").append(care);
   $("garden-adventure").setAttribute("aria-label","Garden log and care actions");
@@ -68,7 +68,6 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     const focused=care.contains(document.activeElement)?document.activeElement.dataset.careAction:null;
     care.hidden=g.week>=52;
     care.setAttribute("aria-label",tile?`Care for ${label(tile)}`:"Care for this tile");
-    $("tile-care-message").textContent=!tile?"Inspect a tile to see its care actions.":!nearby()?"Walk closer to tend this tile.":remaining<=0?"Observe next week to continue tending.":`${label(tile)} · Time left: ${workTime(remaining)}.`;
     $("tile-care-actions").replaceChildren(...options.map(({action,minutes,disabled,name})=>{
       const button=document.createElement("button");button.type="button";button.className="ui-button";
       button.dataset.careAction=action;button.dataset.choice=action;button.disabled=disabled;
