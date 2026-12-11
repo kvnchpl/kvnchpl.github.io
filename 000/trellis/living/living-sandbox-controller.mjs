@@ -2,7 +2,7 @@ import { loadDefinitions } from "../script/config.js";
 import { validateArtwork } from "../script/artwork.js";
 import { createRenderer } from "../script/renderer.js";
 import { createLivingGarden, MAX_WEEKS } from "./living-garden.mjs";
-import { advanceSandbox, editSandbox, preparePlayableCopy, paintSandboxTerrain } from "./living-sandbox.mjs";
+import { advanceSandbox, editSandbox, preparePlayableCopy, paintSandboxTerrain, createBlankEditorGarden } from "./living-sandbox.mjs";
 import { serializePlayableGarden, stageModeTransfer, readModeTransfer } from "./living-handoff.mjs";
 const $ = id => document.getElementById(id);
 async function start() {
@@ -12,8 +12,10 @@ async function start() {
   const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
   let seed = /^\d{1,10}$/.test(raw ?? "") && Number(raw) <= 4294967295 ? Number(raw) : newSeed();
   const authored = defs.rules;
-  let garden = createLivingGarden(authored, { seed, size: 15, landscape: true }), selected = null,
-    playing = false, timer = null, last = "", renderer, mode=query.get("mode")==="editor"?"editor":"timelapse", startKey=null, incoming=null;
+  $("sandbox-layout").value=query.get("layout")==="blank"?"blank":"landscape";
+  const freshGarden=nextSeed=>$("sandbox-layout").value==="blank"?createBlankEditorGarden(authored,nextSeed):createLivingGarden(authored,{seed:nextSeed,size:15,landscape:true});
+  let garden = freshGarden(seed), selected = null,
+    playing = false, timer = null, last = "", renderer, mode=query.get("mode")==="editor"||query.get("layout")==="blank"?"editor":"timelapse", startKey=null, incoming=null;
   let transferError=null;
   if(query.get("from")==="garden")try{incoming=readModeTransfer(sessionStorage,"editor",authored);garden=incoming.garden;seed=garden.state.seed;mode="editor";$("sandbox-game-type").value=garden.gameType??"tending";}catch(e){transferError=e.message;}
   defs.rules = garden.rules; defs.presentation.viewport.tiles = 15;
@@ -88,9 +90,9 @@ async function start() {
   $("sandbox-play").onclick = toggle;
   $("sandbox-step").onclick = () => { stop(); step(); };
   $("sandbox-speed").onchange = schedule;
-  for (const id of ["sandbox-water","sandbox-spread","sandbox-seeds","sandbox-tool","sandbox-plant","sandbox-terrain"]) $(id).onchange = pause;
+  for (const id of ["sandbox-water","sandbox-spread","sandbox-seeds","sandbox-tool","sandbox-plant","sandbox-terrain","sandbox-layout"]) $(id).onchange = pause;
   function reset(nextSeed) {
-    stop(); terrainUndo=null; garden = createLivingGarden(authored, {seed:nextSeed,size:15,landscape:true}); seed = nextSeed;
+    stop(); terrainUndo=null; garden = freshGarden(nextSeed); seed = nextSeed; if($("sandbox-layout").value==="blank")mode="editor";
     $("sandbox-seed").value = seed; selected = null; startKey=null; retainedNote=null; last = ""; $("sandbox-inspection").textContent = "Click or tap a tile to look closer.";
     $("sandbox-error").textContent = ""; renderer.adjustView({reset:true}); draw();
   }

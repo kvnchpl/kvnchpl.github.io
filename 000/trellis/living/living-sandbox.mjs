@@ -54,3 +54,9 @@ export function paintSandboxTerrain(authored,garden,keys,terrain) {
   }
   return createLivingGarden(authored,{saved:JSON.stringify(snapshot)});
 }
+
+export function createBlankEditorGarden(authored,seed) {
+  const base=createLivingGarden(authored,{seed,size:15,starter:false,landscape:false}),snapshot=base.snapshot();
+  for(const key of Object.keys(snapshot.garden.map))snapshot.garden.map[key]={...createTile("soil"),fertility:100};
+  return createLivingGarden(authored,{saved:JSON.stringify(snapshot)});
+}
