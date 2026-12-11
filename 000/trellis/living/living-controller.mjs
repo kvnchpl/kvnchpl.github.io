@@ -1171,7 +1171,7 @@ async function start() {
   if (adventure && query.get("controls") !== "terminal") {
     fieldControls = installFieldControls({ getGarden: () => sim, adventure, send,
       ui: { ...ui, tileAtPoint: renderer.tileAtPoint, cellBounds: renderer.cellBounds,
-      getView:()=>base.view, changeView:options=>{
+      getView:()=>base.view, followPlayer:()=>base.followPlayer(), changeView:options=>{
         if(renderer.adjustView(options)){renderer.render();ui.hideIdentification();fieldControls?.update();}
       } },
       blocked: () => ui.modalOpen() || debug.isOpen() || busy, refresh });

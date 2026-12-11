@@ -31,7 +31,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   farm.append(controls);
   const viewControls=document.createElement("div");viewControls.id="map-view-controls";
   viewControls.setAttribute("role","group");viewControls.setAttribute("aria-label","Map view");
-  viewControls.innerHTML='<button type="button" id="map-zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button><output id="map-zoom" aria-label="Map zoom" aria-live="off">100%</output><button type="button" id="map-zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button><button type="button" id="map-fit" title="Fit the whole garden (0)">Fit garden</button>';
+  viewControls.innerHTML='<button type="button" id="map-zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button><output id="map-zoom" aria-label="Map zoom" aria-live="off">100%</output><button type="button" id="map-zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button><button type="button" id="map-fit" title="Fit the whole garden (0); walking follows the gardener again">Fit garden</button>';
   farm.append(viewControls);
   const changeView=options=>{if(!blocked())ui.changeView(options);};
   $("map-zoom-in").onclick=()=>changeView({factor:1.25});
@@ -99,7 +99,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     if(size&&container.style.getPropertyValue("--garden-map-height")!==size)
       container.style.setProperty("--garden-map-height",size);
     const dir=names[facing.join(",")];
-    canvas.setAttribute("aria-label",`Garden. Facing ${dir}. WASD walks; arrows turn. Drag to pan; wheel or plus/minus zooms; zero fits the garden; Shift with arrows pans. Space, Z or Enter checks the tile; press again to choose care actions with the arrows. T also focuses care. Escape returns to the map. X or Escape goes back.${adventure.pinned?" A clicked tile is selected; turning or walking looks ahead again.":""}`);
+    canvas.setAttribute("aria-label",`Garden. Facing ${dir}. WASD walks; arrows turn. Drag to pan; wheel or plus/minus zooms; zero fits the garden; Shift with arrows pans. Walking centers the gardener again and keeps your zoom. Space, Z or Enter checks the tile; press again to choose care actions with the arrows. T also focuses care. Escape returns to the map. X or Escape goes back.${adventure.pinned?" A clicked tile is selected; turning or walking looks ahead again.":""}`);
     renderCare();
   }
   function showInfo(key) {
@@ -222,5 +222,5 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   for(const[name,offset]of Object.entries({up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}))document.querySelector(`[data-control="${name}"]`).addEventListener("click",()=>walk(...offset));
   canvas.addEventListener("click",e=>{if(ignoreClick){ignoreClick=false;return;}if(blocked())return;const hit=ui.tileAtPoint?.(e.clientX,e.clientY);if(hit){revealPanel("tile-stat-panel");checkedKey=`${hit.x},${hit.y}`;adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});canvas.focus({preventScroll:true});ui.identifyAt(e.clientX,e.clientY);}});
   update();
-  return {get facing(){return names[facing.join(",")];},get ahead(){return point(aheadKey());},get atEdge(){return !adventure.pinned&&!aheadKey();},isOpen:()=>false,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];release();}},reset(){ui.changeView({reset:true});careSignature=null;facing=[0,1];release();update();}};
+  return {get facing(){return names[facing.join(",")];},get ahead(){return point(aheadKey());},get atEdge(){return !adventure.pinned&&!aheadKey();},isOpen:()=>false,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];ui.followPlayer();release();}},reset(){ui.changeView({reset:true});careSignature=null;facing=[0,1];release();update();}};
 }

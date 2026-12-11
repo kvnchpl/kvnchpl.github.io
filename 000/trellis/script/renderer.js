@@ -390,6 +390,14 @@ export function createRenderer(
     panY=(y-worldY*nextSize-(viewHeight-board)/2+dy*viewHeight/rect.height)/nextSize;
     return resize();
   }
+  // Called only after an actual step. Manual views remain untouched between steps.
+  function followPlayer() {
+    if (!fitToFarm) return false;
+    const {player} = getState();
+    panX = display.viewport.tiles / 2 - player.x - 0.5;
+    panY = display.viewport.tiles / 2 - player.y - 0.5;
+    return resize();
+  }
   function cellBounds(x, y) {
     const state = getState(), count = display.viewport.tiles;
     const startX = fitToFarm ? 0 : state.player.x - Math.floor(count / 2);
@@ -433,5 +441,5 @@ export function createRenderer(
         }
       : null;
   }
-  return { load, resize, render, imageFor, previewFor, tileAtPoint, cellBounds, adjustView, get view(){return {zoom:cameraZoom,tileSize};} };
+  return { load, resize, render, imageFor, previewFor, tileAtPoint, cellBounds, adjustView, followPlayer, get view(){return {zoom:cameraZoom,tileSize};} };
 }
