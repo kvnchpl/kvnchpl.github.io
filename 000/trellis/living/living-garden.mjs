@@ -3,6 +3,7 @@ import {
   isSoil,
   blocksTravel,
 } from "../script/terrain.js";
+import { valueAt } from "../script/random.js";
 import { createSimulation } from "../script/simulation.js";
 import { createState, createTile, emptyStats } from "../script/state.js";
 import { serializeGame, parseSavedGame } from "../script/saves.js";
@@ -279,11 +280,11 @@ export function expandLivingSnapshot(snapshot, authored) {
 }
 export function createLivingGarden(
   authored,
-  { seed = 108, saved = null, starter = true, landscape = false, size = SIZE } = {},
+  { seed = 108, saved = null, starter = true, landscape = false, size = SIZE, randomStarter = size === EXPANDED_SIZE } = {},
 ) {
   require([SIZE,EXPANDED_SIZE].includes(size), "Unsupported living-garden size.");
   if (saved === null && size === EXPANDED_SIZE) {
-    const small=createLivingGarden(authored,{seed,starter,landscape});
+    const small=createLivingGarden(authored,{seed,starter,landscape,randomStarter});
     return createLivingGarden(authored,{saved:JSON.stringify(expandLivingSnapshot(small.snapshot(),authored))});
   }
   let loaded = saved === null ? null : decodeLiving(saved, authored);
@@ -330,13 +331,15 @@ export function createLivingGarden(
         };
       }
     g.revealed = Object.fromEntries(keys.map((k) => [k, true]));
+    // A separate coordinate-style stream chooses the initial planting without
+    // advancing weather/ecology. Saved gardens bypass initialization entirely.
+    const starters = randomStarter
+      ? Object.keys(rules.species).sort().sort((a, b) =>
+          valueAt(seed, "starter-plants", a) - valueAt(seed, "starter-plants", b)).slice(0, 4)
+      : ["corn", "poleBean", "winterSquash", "strawberry"];
     if (starter)
-      for (const [key, id] of [
-        ["1,1", "corn"],
-        ["2,1", "poleBean"],
-        ["2,3", "winterSquash"],
-        ["1,3", "strawberry"],
-      ]) {
+      for (const [index, key] of ["1,1", "2,1", "2,3", "1,3"].entries()) {
+        const id = starters[index];
         Object.assign(g.map[key], {
           plantType: id,
           growthStage: rules.species[id].growthStages[0],
