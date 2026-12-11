@@ -43,7 +43,7 @@ export function createGardenAdventure({
   const stats = el("section");
   stats.id = "tile-stat-panel";
   stats.setAttribute("aria-labelledby", tileHeading.id);
-  $("info-panel").prepend(stats);
+  $("farm-view").before(stats);
   stats.append($("time-display"), tileHeading, $("tile-image"), $("living-patch-overview"));
   // Keep a bounded terminal transcript above the bottom input line.
   const transcript = el("div");
@@ -378,7 +378,7 @@ export function createGardenAdventure({
     say(
       origin === "resume" || origin === "handoff"
         ? "Welcome back to the garden. Check a plant to see how it is doing, or open Tend to care for it."
-        : "Welcome to your garden. Walk with the arrows and turn with W A S D; check the tile ahead with Space, Z or Enter, and use the tile panel buttons to tend it (T focuses them). You can also click a patch or type a command below. Take your time—the garden waits while you do.",
+        : "Welcome to your garden. Walk with the arrows and turn with W A S D; check the tile ahead with Space, Z or Enter, then press again to choose care with the arrows and Space, Z or Enter. Esc returns to the map (T also focuses care). You can also click a patch or type a command below. Take your time—the garden waits while you do.",
     );
   }
   reset("start");

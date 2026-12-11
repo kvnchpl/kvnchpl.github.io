@@ -5,7 +5,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   const canvas = $("game-canvas"), farm = $("farm-view");
   const names = {"0,-1":"north","0,1":"south","-1,0":"west","1,0":"east"};
   const directions = {ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};
-  let facing=[0,1], careSignature=null;
+  let facing=[0,1], careSignature=null, checkedKey=null;
   const controls=document.createElement("div");controls.id="field-controls";
   controls.setAttribute("aria-label","Garden controls");
   controls.innerHTML='<button type="button" id="field-menu-button">Check ahead <small>Space / Z / Enter</small></button><button type="button" id="field-back-button">Back <small>X / Esc</small></button>';
@@ -14,7 +14,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   $("adventure-command").setAttribute("aria-label","Type a garden command (optional)");
   const care=document.createElement("section");care.id="tile-care";
   care.setAttribute("aria-label","Care for this tile");
-  care.innerHTML='<p id="tile-care-message"></p><div id="tile-care-actions" role="group" aria-label="Available care actions"></div>';
+  care.innerHTML='<p id="tile-care-message"></p><div id="tile-care-actions" role="group" aria-label="Available care actions"></div><p id="tile-care-keys">Arrows choose · Space / Z / Enter tend · Esc returns</p>';
   $("tile-stat-panel").append(care);
   const label=tile=>tile.plantType?adventure.targetLabel:({soil:"Bare soil",tilled:"Prepared soil",grass:"Grass",wildflowers:"Wildflowers",rock:"Rocks",rockySoil:"Stony soil",water:"Water"}[tile.tile]??tile.tile);
   function aheadKey() {
@@ -28,10 +28,10 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     if(adventure.pinned)return;
     const key=aheadKey();if(key)adventure.inspect(key,{pin:false,paint:false});
   }
-  function release() { adventure.releaseFocus();chooseFacing();ui.hideIdentification(); }
+  function release() { checkedKey=null;adventure.releaseFocus();chooseFacing();ui.hideIdentification(); }
   function update() {
     const dir=names[facing.join(",")];
-    canvas.setAttribute("aria-label",`Garden. Facing ${dir}. Arrows walk; WASD turn. Space, Z or Enter checks ahead without pausing. T focuses the care actions in the tile info panel. X or Escape goes back.${adventure.pinned?" A clicked tile is selected; turning or walking looks ahead again.":""}`);
+    canvas.setAttribute("aria-label",`Garden. Facing ${dir}. Arrows walk; WASD turn. Space, Z or Enter checks the tile; press again to choose care actions with the arrows. T also focuses care. Escape returns to the map. X or Escape goes back.${adventure.pinned?" A clicked tile is selected; turning or walking looks ahead again.":""}`);
     renderCare();
   }
   function showInfo(key) {
@@ -41,9 +41,10 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   }
   function check() {
     if(blocked())return;
-    release();refresh();canvas.focus({preventScroll:true});
-    const key=aheadKey();
-    if(key){adventure.run("look");showInfo(key);}
+    const p=target(),key=p?`${p.x},${p.y}`:null;
+    if(key&&checkedKey===key){focusCare();return;}
+    chooseFacing();refresh();canvas.focus({preventScroll:true});
+    if(key){checkedKey=key;adventure.run("look");showInfo(key);}
     else adventure.say(`The garden ends to the ${names[facing.join(",")]}. There is no tile ahead.`);
   }
   function renderCare() {
@@ -72,7 +73,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
         if(blocked())return;
         const current=target();
         if(!current||`${current.x},${current.y}`!==key||!nearby()||!evaluateCondition(getGarden().state.map[key],getGarden().rules.actions[action].condition)){refresh();return;}
-        button.focus({preventScroll:true});ui.hideIdentification();
+        checkedKey=null;button.focus({preventScroll:true});ui.hideIdentification();
         adventure.run(action==="till"?"prepare soil":action==="clear"&&tile.tile==="water"?"fill":action);
       };
       return button;
@@ -134,7 +135,8 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
     if(blocked())return;
     if(care.contains(event.target)){
       if(cancel){event.preventDefault();event.stopImmediatePropagation();back();return;}
-      if(directions[key]){event.preventDefault();event.stopImmediatePropagation();canvas.focus({preventScroll:true});if(key.startsWith("Arrow"))walk(...directions[key]);else turn(...directions[key]);return;}
+      if(confirm){event.preventDefault();event.stopImmediatePropagation();if(event.target.tagName==="BUTTON")event.target.click();return;}
+      if(directions[key]){event.preventDefault();event.stopImmediatePropagation();if(key.startsWith("Arrow"))focusDirection(key,care);else {canvas.focus({preventScroll:true});turn(...directions[key]);}return;}
     }
     if(key==="Tab"||(event.target.closest?.('button,a,summary')&&!event.target.closest?.("#field-controls,#touch-controls")))return;
     if(confirm&&event.target.closest?.("button,a,summary"))return;
@@ -144,7 +146,7 @@ export function installFieldControls({ getGarden, adventure, send, ui, blocked, 
   },true);
   $("field-menu-button").onclick=check;$("field-back-button").onclick=back;
   for(const[name,offset]of Object.entries({up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}))document.querySelector(`[data-control="${name}"]`).addEventListener("click",()=>walk(...offset));
-  canvas.addEventListener("click",e=>{if(blocked())return;const hit=ui.tileAtPoint?.(e.clientX,e.clientY);if(hit){adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});canvas.focus({preventScroll:true});ui.identifyAt(e.clientX,e.clientY);}});
+  canvas.addEventListener("click",e=>{if(blocked())return;const hit=ui.tileAtPoint?.(e.clientX,e.clientY);if(hit){checkedKey=null;adventure.inspect(`${hit.x},${hit.y}`,{highlight:true});canvas.focus({preventScroll:true});ui.identifyAt(e.clientX,e.clientY);}});
   chooseFacing();update();
   return {get facing(){return names[facing.join(",")];},get ahead(){return point(aheadKey());},get atEdge(){return !adventure.pinned&&!aheadKey();},isOpen:()=>false,update,record(command){if(command.type==="move"){facing=[command.dx,command.dy];release();}},reset(){careSignature=null;facing=[0,1];release();update();}};
 }

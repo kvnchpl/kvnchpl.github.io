@@ -182,3 +182,17 @@
 #tile-care-actions button small { font-size:10px; margin-top:3px; }
 #tile-care-actions button:disabled { opacity:.45; cursor:default; }
 .command-mode #game-canvas { flex-shrink: 0; }
+
+/* Tile observation, map and terminal have independent columns on wide screens. */
+.command-mode #game-container { display:grid; grid-template-areas:"map" "tile" "commands"; grid-template-columns:minmax(0,1fr); align-items:start; height:auto; }
+.command-mode #tile-stat-panel { grid-area:tile; width:100%; }
+.command-mode #farm-view { grid-area:map; width:100%; }
+.command-mode #info-panel { grid-area:commands; width:100%; min-width:0; height:auto; overflow:visible; }
+#tile-care-keys { display:none; font:10px/1.5 var(--font-family); margin:8px 0 0; text-transform:none; }
+#tile-care:focus-within #tile-care-keys { display:block; }
+@media (min-width:701px) and (max-width:1099px) {
+ .command-mode #game-container { grid-template-areas:"map map" "tile commands"; grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:1100px) {
+ .command-mode #game-container { grid-template-areas:"tile map commands"; grid-template-columns:minmax(220px,1fr) minmax(300px,2fr) minmax(240px,1fr); }
+}
