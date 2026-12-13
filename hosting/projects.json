@@ -1,4 +1,5 @@
 [
+  {"directory":"hahahahaha","visibility":"unlisted","entry":"index.html","publicPaths":["index.html","send.js"]},
   {"directory":"jungle","visibility":"listed","entry":"index.html","publicPaths":["index.html","404.html","favicon.ico","0/","a/","css/","js/"]},
   {"directory":"each-all","visibility":"listed","entry":"index.html","runtimeModule":"each-all/scripts/runtime.cjs"},
   {"directory":"000/exp","visibility":"unlisted","entry":"index.html","publicPaths":["index.html","nowhere.html","favicon.ico","0/","a/","css/","js/","json/"],"legacyDirectory":"exp"},
