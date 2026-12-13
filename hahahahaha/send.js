@@ -11,29 +11,36 @@ function reset() {
     pick.textContent = '+ CHOOSE AN IMAGE';
     message.textContent = '';
 }
-async function check() {
+let timer, pending;
+function pauseChecks() {
+    clearTimeout(timer);
+    pending?.abort();
+    pick.disabled = send.disabled = true;
+}
+async function check(preserveFeedback = false) {
+    const controller = pending = new AbortController();
+    let notice = '';
     try {
-        const response = await fetch(endpoint, {cache:'no-store', signal:AbortSignal.timeout(8000)});
+        const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]);
+        const response = await fetch(endpoint, {cache:'no-store', signal});
         if (!response.ok) throw Error();
-        if ((await response.json()).open) {
-            pick.disabled = false;
-            message.textContent = '';
-            return;
-        }
-        message.textContent = 'submissions are closed.';
+        if ((await response.json()).open !== true) notice = 'submissions are closed.';
     } catch {
-        message.textContent = 'couldn’t reach the inbox. checking again shortly.';
+        notice = 'couldn’t reach the inbox. checking again shortly.';
     }
-    setTimeout(check, 10000);
+    if (controller.signal.aborted) return;
+    if (notice || (pick.disabled && !preserveFeedback)) message.textContent = notice;
+    pick.disabled = send.disabled = Boolean(notice);
+    timer = setTimeout(check, 10000);
 }
 check();
 pick.onclick = () => file.click();
-again.onclick = () => { reset(); pick.focus(); };
+again.onclick = () => { reset(); check(); };
 file.onchange = async () => {
     const image = file.files[0];
-    if (!image) return;
+    if (!image || pick.disabled) return;
     reset();
-    pick.disabled = true;
+    pauseChecks();
     message.textContent = 'preparing image…';
     const url = URL.createObjectURL(image);
     try {
@@ -62,15 +69,16 @@ file.onchange = async () => {
         message.textContent = 'couldn’t read that image. try a screenshot or a smaller jpeg.';
     } finally {
         URL.revokeObjectURL(url);
-        pick.disabled = false;
+        check(true);
     }
 };
 send.onclick = async () => {
-    pick.disabled = send.disabled = true;
+    pauseChecks();
     message.textContent = 'sending…';
     try {
         const result = await fetch(endpoint, {method:'POST', body:jpeg, signal:AbortSignal.timeout(30000)});
         if (result.status === 410) {
+            timer = setTimeout(check, 10000);
             message.textContent = 'submissions are closed. your image wasn’t sent.';
             return;
         }
@@ -82,7 +90,6 @@ send.onclick = async () => {
         again.focus();
     } catch {
         message.textContent = 'couldn’t confirm delivery. check your connection and try again.';
-    } finally {
-        pick.disabled = send.disabled = false;
+        check(true);
     }
 };
