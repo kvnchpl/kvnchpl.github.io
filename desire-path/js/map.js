@@ -108,6 +108,8 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
     zoomControl: false,
     attributionControl: false,
     minZoom: -2,
+    zoomSnap: 0.25,
+    zoomDelta: 0.5,
     maxZoom: settings.map.maximum_zoom,
     maxBounds: [[-90, -540], [90, 540]],
     maxBoundsViscosity: 0.85,
@@ -185,15 +187,23 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
     if (!overlap) overlapPanel.open = false;
   }
 
+  function paddedVisibleBounds() {
+    // Smaller relative padding for continental/world-scale neighborhoods
+    // keeps the fitted region readable without frequently showing repeat worlds.
+    const span = Math.max(visibleBounds.getEast() - visibleBounds.getWest(),
+      visibleBounds.getNorth() - visibleBounds.getSouth());
+    return visibleBounds.pad(span >= 70 ? 0.08 : 0.28);
+  }
+
   function resetViewIsAvailable() {
     if (!visibleBounds?.isValid()) return false;
-    const paddedBounds = visibleBounds.pad(0.28);
+    const paddedBounds = paddedVisibleBounds();
     const targetZoom = Math.min(map.getBoundsZoom(paddedBounds), 11);
     const zoomDifference = Math.abs(map.getZoom() - targetZoom);
     const centerOffset = map
       .latLngToContainerPoint(map.getCenter())
       .distanceTo(map.latLngToContainerPoint(paddedBounds.getCenter()));
-    return zoomDifference >= 1 || centerOffset > 64;
+    return zoomDifference >= 0.5 || centerOffset > 64;
   }
 
   function updateResetAvailability() {
@@ -202,7 +212,7 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
 
   function fitVisibleBounds(animate = false) {
     if (!visibleBounds?.isValid()) return;
-    map.fitBounds(visibleBounds.pad(0.28), { maxZoom: 11, animate });
+    map.fitBounds(paddedVisibleBounds(), { maxZoom: 11, animate });
   }
 
   map.on("moveend zoomend", () => { updateResetAvailability(); updateOverlap(); });

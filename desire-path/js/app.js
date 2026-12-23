@@ -161,7 +161,10 @@ async function start() {
     const current = encounterById.get(currentId);
     const dimensions = selectedDimensions();
     const neighbors = visibleNeighborhood(navigation, currentId, dimensions);
-    if (replaceEncounter) renderEncounter(current, elements);
+    if (replaceEncounter) {
+      renderEncounter(current, elements);
+      elements.interfaceScroll.scrollTop = 0;
+    }
     renderEncounterDetails(current);
     map.render(current, neighbors, encounterById, {
       allPaths: navigation.possible_paths,
