@@ -4,16 +4,16 @@ const pathStyle = {
 };
 
 const dimensionColors = {
-  place: "#b8bbb5",
-  time: "#a9544f",
-  feeling: "#c4a447",
-  knowing: "#536f8f",
-  "feeling+time": "#b66f3d",
-  "knowing+time": "#785f79",
-  "feeling+knowing": "#697c5a",
-  "feeling+knowing+time": "#4f514e",
-  all: "#252724",
-  neutral: "#858984",
+  place: "#bbbbbb",
+  time: "#ff7770",
+  feeling: "#ffd45a",
+  knowing: "#729dff",
+  "feeling+time": "#ff9a54",
+  "knowing+time": "#cf93e6",
+  "feeling+knowing": "#8acb83",
+  "feeling+knowing+time": "#b5b5b5",
+  all: "#ffffff",
+  neutral: "#969696",
 };
 
 export function activePathColor(dimensions) {
@@ -105,7 +105,7 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
     .then((coastline) => {
       L.geoJSON(coastline, {
         interactive: false,
-        style: { color: "#6e736d", opacity: 0.28, weight: 0.8 },
+        style: { color: "#999999", opacity: 0.44, weight: 0.8 },
       }).addTo(map).bringToBack();
     })
     .catch((error) => {
