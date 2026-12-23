@@ -173,6 +173,8 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
   const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   let touchPreviewMarker = null;
   let visibleBounds = null;
+  let autoFitting = false;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function paddedVisibleBounds() {
     // Smaller relative padding for continental/world-scale neighborhoods
@@ -194,15 +196,51 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
   }
 
   function updateResetAvailability() {
-    onResetAvailabilityChange(resetViewIsAvailable());
+    onResetAvailabilityChange(!autoFitting && resetViewIsAvailable());
   }
 
-  function fitVisibleBounds(animate = false) {
+  function fitVisibleBounds(animate = true) {
     if (!visibleBounds?.isValid()) return;
-    map.fitBounds(paddedVisibleBounds(), { maxZoom: 11, animate });
+    const bounds = paddedVisibleBounds();
+    const canAnimate = animate && mapReady && !reducedMotion.matches;
+    const zoom = mapReady ? Math.min(map.getBoundsZoom(bounds), 11) : null;
+    const alreadyFitted = mapReady && Math.abs(map.getZoom() - zoom) < 0.01 &&
+      map.latLngToContainerPoint(map.getCenter()).distanceTo(map.latLngToContainerPoint(bounds.getCenter())) < 1;
+    if (canAnimate && !alreadyFitted) {
+      autoFitting = true;
+      onResetAvailabilityChange(false);
+      map.flyToBounds(bounds, { maxZoom: 11, duration: 0.65 });
+    } else {
+      autoFitting = false;
+      map.fitBounds(bounds, { maxZoom: 11, animate: false });
+      updateResetAvailability();
+    }
   }
 
-  map.on("moveend zoomend", updateResetAvailability);
+  map.on("moveend", () => {
+    autoFitting = false;
+    updateResetAvailability();
+  });
+  map.on("zoomend", updateResetAvailability);
+  map.on("dragstart", () => { autoFitting = false; });
+
+  // Layout changes (including the Explore disclosure) resize the map without
+  // necessarily resizing the window. Refit using its actual new dimensions.
+  let mapWidth = element.clientWidth;
+  let mapHeight = element.clientHeight;
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => {
+      const width = element.clientWidth, height = element.clientHeight;
+      if (width === mapWidth && height === mapHeight) return;
+      mapWidth = width;
+      mapHeight = height;
+      if (!mapReady || !width || !height) return;
+      map.stop();
+      autoFitting = false;
+      map.invalidateSize({ pan: false, animate: false });
+      fitVisibleBounds(false);
+    }).observe(element);
+  }
 
   map.on("click", () => {
     touchPreviewMarker?.closeTooltip();
@@ -210,11 +248,18 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
   });
 
   function render(current, neighbors, encounterById, options = {}) {
+    // A quick second traversal supersedes the previous camera flight.
+    if (mapReady) map.stop();
+    autoFitting = false;
     layer.clearLayers();
     touchPreviewMarker = null;
     const color = activePathColor(options.dimensions || []);
     element.style.setProperty("--active-path-color", color);
-    const centerLongitude = current.place[0];
+    // Stay in the nearest displayed world copy during a trans-Pacific
+    // flight, unless that copy is too far outside the available coastline.
+    const canonicalLongitude = current.place[0];
+    const nearbyLongitude = mapReady ? longitudeNear(canonicalLongitude, map.getCenter().lng) : canonicalLongitude;
+    const centerLongitude = Math.abs(nearbyLongitude) <= 360 ? nearbyLongitude : canonicalLongitude;
     const coordinate = encounter => L.latLng(encounter.place[1], longitudeNear(encounter.place[0], centerLongitude));
     const currentLatLng = coordinate(current);
     // Debug/traversed paths can cross the seam between the displayed copies.
@@ -288,7 +333,7 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
       visibleLatLngs.push(latLng);
       const visiblePath = L.polyline(
         [currentLatLng, latLng],
-        { ...pathStyle, color, dashArray: bridge ? "4 5" : null },
+        { ...pathStyle, color, dashArray: bridge ? "4 5" : null, className: "encounter-path" },
       );
       addArrowheads(visiblePath, { color, end: true });
       visiblePath.addTo(layer);
@@ -332,12 +377,14 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
     visibleBounds = bounds;
     // Always refit on arrival, even when the next neighborhood has identical
     // bounds. Dimension/context changes still refit when their extent changes.
-    if (options.resetOnArrival || changed) fitVisibleBounds();
+    const longWrap = mapReady && Math.abs(centerLongitude - map.getCenter().lng) > 180;
+    if (options.resetOnArrival || changed) fitVisibleBounds(!longWrap);
     updateResetAvailability();
   }
 
   function resetView() {
-    fitVisibleBounds(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (mapReady) map.stop();
+    fitVisibleBounds();
   }
 
   return { render, resetView };
