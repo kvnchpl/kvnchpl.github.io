@@ -260,6 +260,159 @@
           "alt": "Two pairs of arms and hands arranged against an ochre background."
         }
       ]
+    },
+    {
+      "id": "E015",
+      "title": "Placeholder — Albany, NY",
+      "place": [
+        -73.76,
+        42.65
+      ],
+      "time": "2022-07",
+      "feeling": "WONDER",
+      "knowing": "IMAGINED",
+      "media": [
+        {
+          "type": "text",
+          "text": "Temporary geographic test encounter. The approximate city location and provisional time, feeling and knowing values are not an autobiographical record."
+        }
+      ]
+    },
+    {
+      "id": "E016",
+      "title": "Placeholder — Buffalo, NY",
+      "place": [
+        -78.88,
+        42.89
+      ],
+      "time": "2018-12",
+      "feeling": "NOSTALGIA",
+      "knowing": "UNRESOLVED",
+      "media": [
+        {
+          "type": "text",
+          "text": "Temporary geographic test encounter. The approximate city location and provisional time, feeling and knowing values are not an autobiographical record."
+        }
+      ]
+    },
+    {
+      "id": "E017",
+      "title": "Placeholder — Ithaca, NY",
+      "place": [
+        -76.5,
+        42.44
+      ],
+      "time": "2023-05",
+      "feeling": "DESIRE",
+      "knowing": "IMAGINED",
+      "media": [
+        {
+          "type": "text",
+          "text": "Temporary geographic test encounter. The approximate city location and provisional time, feeling and knowing values are not an autobiographical record."
+        }
+      ]
+    },
+    {
+      "id": "E018",
+      "title": "Placeholder — Chicago, IL",
+      "place": [
+        -87.63,
+        41.88
+      ],
+      "time": "2022-08",
+      "feeling": "JOY",
+      "knowing": "IMAGINED",
+      "media": [
+        {
+          "type": "text",
+          "text": "Temporary geographic test encounter. The approximate city location and provisional time, feeling and knowing values are not an autobiographical record."
+        }
+      ]
+    },
+    {
+      "id": "E019",
+      "title": "Placeholder — New Orleans, LA",
+      "place": [
+        -90.07,
+        29.95
+      ],
+      "time": "2025-07",
+      "feeling": "GRIEF",
+      "knowing": "UNRESOLVED",
+      "media": [
+        {
+          "type": "text",
+          "text": "Temporary geographic test encounter. The approximate city location and provisional time, feeling and knowing values are not an autobiographical record."
+        }
+      ]
+    },
+    {
+      "id": "E020",
+      "title": "Placeholder — San Francisco, CA",
+      "place": [
+        -122.42,
+        37.77
+      ],
+      "time": "2015-07",
+      "feeling": "WONDER",
+      "knowing": "UNRESOLVED",
+      "media": [
+        {
+          "type": "text",
+          "text": "Temporary geographic test encounter. The approximate city location and provisional time, feeling and knowing values are not an autobiographical record."
+        }
+      ]
+    },
+    {
+      "id": "E021",
+      "title": "Placeholder — London, United Kingdom",
+      "place": [
+        -0.13,
+        51.51
+      ],
+      "time": "2018-09",
+      "feeling": "DESIRE",
+      "knowing": "IMAGINED",
+      "media": [
+        {
+          "type": "text",
+          "text": "Temporary geographic test encounter. The approximate city location and provisional time, feeling and knowing values are not an autobiographical record."
+        }
+      ]
+    },
+    {
+      "id": "E022",
+      "title": "Placeholder — Tokyo, Japan",
+      "place": [
+        139.69,
+        35.68
+      ],
+      "time": "2023-07",
+      "feeling": "FEAR",
+      "knowing": "IMAGINED",
+      "media": [
+        {
+          "type": "text",
+          "text": "Temporary geographic test encounter. The approximate city location and provisional time, feeling and knowing values are not an autobiographical record."
+        }
+      ]
+    },
+    {
+      "id": "E023",
+      "title": "Placeholder — Cape Town, South Africa",
+      "place": [
+        18.42,
+        -33.92
+      ],
+      "time": "ATEMPORAL",
+      "feeling": "JOY",
+      "knowing": "UNRESOLVED",
+      "media": [
+        {
+          "type": "text",
+          "text": "Temporary geographic test encounter. The approximate city location and provisional time, feeling and knowing values are not an autobiographical record."
+        }
+      ]
     }
   ]
 }

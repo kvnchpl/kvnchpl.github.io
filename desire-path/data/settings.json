@@ -5,6 +5,7 @@
   "maximum_neighbors": 4,
   "map": {
     "coastline": "data/coastline.geojson",
-    "maximum_zoom": 15
+    "maximum_zoom": 15,
+    "world_coastline": "data/world-coastline.geojson"
   }
 }

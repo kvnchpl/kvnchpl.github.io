@@ -9,303 +9,466 @@
   ],
   "combinations": {
     "place": {
-      "threshold": 0.223794,
+      "threshold": 0.00125,
       "neighborhoods": {
         "E001": [
           {
             "id": "E007",
-            "distance": 0.130492,
+            "distance": 0.000168,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.146107,
+            "distance": 0.000188,
             "bridge": false
           },
           {
             "id": "E003",
-            "distance": 0.153888,
+            "distance": 0.000198,
             "bridge": false
           },
           {
             "id": "E005",
-            "distance": 0.160818,
+            "distance": 0.000207,
             "bridge": false
           }
         ],
         "E002": [
           {
             "id": "E009",
-            "distance": 0.030775,
+            "distance": 4e-05,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.0929,
+            "distance": 0.000119,
             "bridge": false
           },
           {
             "id": "E004",
-            "distance": 0.133685,
+            "distance": 0.000172,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.171934,
+            "distance": 0.000221,
             "bridge": false
           }
         ],
         "E003": [
           {
             "id": "E007",
-            "distance": 0.065526,
+            "distance": 8.4e-05,
             "bridge": false
           },
           {
             "id": "E005",
-            "distance": 0.073151,
+            "distance": 9.4e-05,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.088467,
+            "distance": 0.000114,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.153888,
+            "distance": 0.000198,
             "bridge": false
           }
         ],
         "E004": [
           {
             "id": "E013",
-            "distance": 0.049457,
+            "distance": 6.4e-05,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.087688,
+            "distance": 0.000113,
             "bridge": false
           },
           {
             "id": "E002",
-            "distance": 0.133685,
+            "distance": 0.000172,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.139335,
+            "distance": 0.000179,
             "bridge": false
           }
         ],
         "E005": [
           {
             "id": "E014",
-            "distance": 0.02468,
+            "distance": 3.2e-05,
             "bridge": false
           },
           {
             "id": "E007",
-            "distance": 0.030674,
+            "distance": 3.9e-05,
             "bridge": false
           },
           {
             "id": "E003",
-            "distance": 0.073151,
+            "distance": 9.4e-05,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.160818,
+            "distance": 0.000207,
             "bridge": false
           }
         ],
         "E006": [
           {
             "id": "E010",
-            "distance": 0.09439,
+            "distance": 0.000121,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.14955,
+            "distance": 0.000192,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.201521,
+            "distance": 0.000259,
+            "bridge": false
+          },
+          {
+            "id": "E004",
+            "distance": 0.000343,
             "bridge": false
           }
         ],
         "E007": [
           {
             "id": "E014",
-            "distance": 0.027165,
+            "distance": 3.5e-05,
             "bridge": false
           },
           {
             "id": "E005",
-            "distance": 0.030674,
+            "distance": 3.9e-05,
             "bridge": false
           },
           {
             "id": "E003",
-            "distance": 0.065526,
+            "distance": 8.4e-05,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.130492,
+            "distance": 0.000168,
             "bridge": false
           }
         ],
         "E008": [
           {
             "id": "E011",
-            "distance": 0.562615,
-            "bridge": true
+            "distance": 0.000723,
+            "bridge": false
           },
           {
             "id": "E010",
-            "distance": 0.579058,
+            "distance": 0.000744,
             "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.61918,
+            "distance": 0.000796,
+            "bridge": false
+          },
+          {
+            "id": "E013",
+            "distance": 0.000811,
             "bridge": false
           }
         ],
         "E009": [
           {
             "id": "E002",
-            "distance": 0.030775,
+            "distance": 4e-05,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.123099,
+            "distance": 0.000158,
             "bridge": false
           },
           {
             "id": "E004",
-            "distance": 0.153967,
+            "distance": 0.000198,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.186836,
+            "distance": 0.00024,
             "bridge": false
           }
         ],
         "E010": [
           {
             "id": "E011",
-            "distance": 0.055166,
+            "distance": 7.1e-05,
             "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.09439,
+            "distance": 0.000121,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.137345,
+            "distance": 0.000176,
             "bridge": false
           },
           {
             "id": "E004",
-            "distance": 0.183026,
+            "distance": 0.000235,
             "bridge": false
           }
         ],
         "E011": [
           {
-            "id": "E008",
-            "distance": 0.562615,
-            "bridge": true
-          },
-          {
             "id": "E010",
-            "distance": 0.055166,
+            "distance": 7.1e-05,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.119033,
+            "distance": 0.000153,
             "bridge": false
           },
           {
             "id": "E004",
-            "distance": 0.139335,
+            "distance": 0.000179,
+            "bridge": false
+          },
+          {
+            "id": "E006",
+            "distance": 0.000192,
             "bridge": false
           }
         ],
         "E012": [
           {
             "id": "E004",
-            "distance": 0.087688,
+            "distance": 0.000113,
             "bridge": false
           },
           {
             "id": "E002",
-            "distance": 0.0929,
+            "distance": 0.000119,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.119033,
+            "distance": 0.000153,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.123099,
+            "distance": 0.000158,
             "bridge": false
           }
         ],
         "E013": [
           {
             "id": "E004",
-            "distance": 0.049457,
+            "distance": 6.4e-05,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.137128,
-            "bridge": false
-          },
-          {
-            "id": "E011",
-            "distance": 0.171858,
+            "distance": 0.000176,
             "bridge": false
           },
           {
             "id": "E002",
-            "distance": 0.171934,
+            "distance": 0.000221,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.000221,
             "bridge": false
           }
         ],
         "E014": [
           {
+            "id": "E015",
+            "distance": 0.012771,
+            "bridge": true
+          },
+          {
             "id": "E005",
-            "distance": 0.02468,
+            "distance": 3.2e-05,
             "bridge": false
           },
           {
             "id": "E007",
-            "distance": 0.027165,
+            "distance": 3.5e-05,
             "bridge": false
           },
           {
             "id": "E003",
-            "distance": 0.088467,
+            "distance": 0.000114,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E014",
+            "distance": 0.012771,
+            "bridge": true
+          },
+          {
+            "id": "E017",
+            "distance": 0.013689,
+            "bridge": true
+          },
+          {
+            "id": "E021",
+            "distance": 0.328836,
+            "bridge": true
+          }
+        ],
+        "E016": [
+          {
+            "id": "E017",
+            "distance": 0.012188,
+            "bridge": true
+          },
+          {
+            "id": "E018",
+            "distance": 0.044102,
+            "bridge": true
+          },
+          {
+            "id": "E015",
+            "distance": 0.025399,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E016",
+            "distance": 0.012188,
+            "bridge": true
+          },
+          {
+            "id": "E015",
+            "distance": 0.013689,
+            "bridge": true
+          },
+          {
+            "id": "E005",
+            "distance": 0.017001,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E016",
+            "distance": 0.044102,
+            "bridge": true
+          },
+          {
+            "id": "E019",
+            "distance": 0.081555,
+            "bridge": true
+          },
+          {
+            "id": "E020",
+            "distance": 0.181077,
+            "bridge": true
+          }
+        ],
+        "E019": [
+          {
+            "id": "E018",
+            "distance": 0.081555,
+            "bridge": true
+          },
+          {
+            "id": "E016",
+            "distance": 0.106119,
             "bridge": false
           },
           {
+            "id": "E017",
+            "distance": 0.111751,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E018",
+            "distance": 0.181077,
+            "bridge": true
+          },
+          {
+            "id": "E022",
+            "distance": 0.501762,
+            "bridge": true
+          },
+          {
+            "id": "E019",
+            "distance": 0.187665,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E015",
+            "distance": 0.328836,
+            "bridge": true
+          },
+          {
+            "id": "E023",
+            "distance": 0.586626,
+            "bridge": true
+          },
+          {
             "id": "E001",
-            "distance": 0.146107,
+            "distance": 0.337487,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E020",
+            "distance": 0.501762,
+            "bridge": true
+          },
+          {
+            "id": "E021",
+            "distance": 0.579877,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.615027,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E021",
+            "distance": 0.586626,
+            "bridge": true
+          },
+          {
+            "id": "E013",
+            "distance": 0.761593,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.761607,
             "bridge": false
           }
         ]
@@ -321,22 +484,27 @@
             "bridge": true
           },
           {
+            "id": "E023",
+            "distance": 1.0,
+            "bridge": true
+          },
+          {
+            "id": "E020",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
             "id": "E003",
             "distance": 0.1,
-            "bridge": false
-          },
-          {
-            "id": "E007",
-            "distance": 0.2,
-            "bridge": false
-          },
-          {
-            "id": "E008",
-            "distance": 0.3,
             "bridge": false
           }
         ],
         "E002": [
+          {
+            "id": "E022",
+            "distance": 0.0,
+            "bridge": false
+          },
           {
             "id": "E004",
             "distance": 0.1,
@@ -348,17 +516,17 @@
             "bridge": false
           },
           {
-            "id": "E014",
-            "distance": 0.2,
-            "bridge": false
-          },
-          {
-            "id": "E013",
-            "distance": 0.3,
+            "id": "E017",
+            "distance": 0.1,
             "bridge": false
           }
         ],
         "E003": [
+          {
+            "id": "E021",
+            "distance": 0.0,
+            "bridge": false
+          },
           {
             "id": "E001",
             "distance": 0.1,
@@ -370,17 +538,17 @@
             "bridge": false
           },
           {
-            "id": "E008",
-            "distance": 0.2,
-            "bridge": false
-          },
-          {
-            "id": "E009",
-            "distance": 0.2,
+            "id": "E016",
+            "distance": 0.1,
             "bridge": false
           }
         ],
         "E004": [
+          {
+            "id": "E017",
+            "distance": 0.0,
+            "bridge": false
+          },
           {
             "id": "E002",
             "distance": 0.1,
@@ -392,13 +560,8 @@
             "bridge": false
           },
           {
-            "id": "E010",
-            "distance": 0.2,
-            "bridge": false
-          },
-          {
-            "id": "E013",
-            "distance": 0.2,
+            "id": "E022",
+            "distance": 0.1,
             "bridge": false
           }
         ],
@@ -431,17 +594,22 @@
             "bridge": false
           },
           {
-            "id": "E008",
-            "distance": 0.2,
+            "id": "E018",
+            "distance": 0.1,
             "bridge": false
           },
           {
-            "id": "E009",
+            "id": "E008",
             "distance": 0.2,
             "bridge": false
           }
         ],
         "E007": [
+          {
+            "id": "E016",
+            "distance": 0.0,
+            "bridge": false
+          },
           {
             "id": "E003",
             "distance": 0.1,
@@ -454,11 +622,6 @@
           },
           {
             "id": "E009",
-            "distance": 0.1,
-            "bridge": false
-          },
-          {
-            "id": "E011",
             "distance": 0.1,
             "bridge": false
           }
@@ -475,12 +638,12 @@
             "bridge": false
           },
           {
-            "id": "E007",
-            "distance": 0.1,
+            "id": "E015",
+            "distance": 0.0,
             "bridge": false
           },
           {
-            "id": "E012",
+            "id": "E007",
             "distance": 0.1,
             "bridge": false
           }
@@ -497,30 +660,35 @@
             "bridge": false
           },
           {
-            "id": "E007",
-            "distance": 0.1,
+            "id": "E015",
+            "distance": 0.0,
             "bridge": false
           },
           {
-            "id": "E012",
+            "id": "E007",
             "distance": 0.1,
             "bridge": false
           }
         ],
         "E010": [
           {
+            "id": "E019",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
             "id": "E002",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E022",
             "distance": 0.1,
             "bridge": false
           },
           {
             "id": "E004",
             "distance": 0.2,
-            "bridge": false
-          },
-          {
-            "id": "E014",
-            "distance": 0.3,
             "bridge": false
           }
         ],
@@ -536,17 +704,22 @@
             "bridge": false
           },
           {
-            "id": "E007",
-            "distance": 0.1,
+            "id": "E015",
+            "distance": 0.0,
             "bridge": false
           },
           {
-            "id": "E012",
+            "id": "E007",
             "distance": 0.1,
             "bridge": false
           }
         ],
         "E012": [
+          {
+            "id": "E018",
+            "distance": 0.0,
+            "bridge": false
+          },
           {
             "id": "E006",
             "distance": 0.1,
@@ -559,11 +732,6 @@
           },
           {
             "id": "E009",
-            "distance": 0.1,
-            "bridge": false
-          },
-          {
-            "id": "E011",
             "distance": 0.1,
             "bridge": false
           }
@@ -602,306 +770,692 @@
             "bridge": false
           },
           {
+            "id": "E017",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
             "id": "E002",
             "distance": 0.2,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E008",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.1,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E007",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.1,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E004",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E014",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E022",
+            "distance": 0.1,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E012",
+            "distance": 0.0,
             "bridge": false
           },
           {
             "id": "E006",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.1,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E010",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E022",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E004",
             "distance": 0.2,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E001",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.2,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E003",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.1,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E002",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E004",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.1,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E001",
+            "distance": 1.0,
+            "bridge": true
+          },
+          {
+            "id": "E002",
+            "distance": 1.0,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 1.0,
             "bridge": false
           }
         ]
       }
     },
     "place+time": {
-      "threshold": 0.296452,
+      "threshold": 0.200191,
       "neighborhoods": {
         "E001": [
           {
             "id": "E003",
-            "distance": 0.126944,
+            "distance": 0.050099,
             "bridge": false
           },
           {
             "id": "E007",
-            "distance": 0.165246,
+            "distance": 0.100084,
             "bridge": false
           },
           {
-            "id": "E009",
-            "distance": 0.261897,
+            "id": "E016",
+            "distance": 0.114341,
+            "bridge": false
+          },
+          {
+            "id": "E020",
+            "distance": 0.125363,
             "bridge": false
           }
         ],
         "E002": [
           {
+            "id": "E022",
+            "distance": 0.329179,
+            "bridge": true
+          },
+          {
             "id": "E004",
-            "distance": 0.116843,
+            "distance": 0.050086,
             "bridge": false
           },
           {
             "id": "E010",
-            "distance": 0.163045,
+            "distance": 0.050146,
             "bridge": false
           },
           {
-            "id": "E013",
-            "distance": 0.235967,
-            "bridge": false
-          },
-          {
-            "id": "E014",
-            "distance": 0.28112,
+            "id": "E017",
+            "distance": 0.058737,
             "bridge": false
           }
         ],
         "E003": [
           {
             "id": "E007",
-            "distance": 0.082763,
+            "distance": 0.050042,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.126944,
+            "distance": 0.050099,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.064261,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.266636,
-            "bridge": false
-          },
-          {
-            "id": "E011",
-            "distance": 0.296452,
+            "distance": 0.100214,
             "bridge": false
           }
         ],
         "E004": [
           {
+            "id": "E017",
+            "distance": 0.008802,
+            "bridge": false
+          },
+          {
             "id": "E002",
-            "distance": 0.116843,
+            "distance": 0.050086,
+            "bridge": false
+          },
+          {
+            "id": "E014",
+            "distance": 0.050307,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.124729,
-            "bridge": false
-          },
-          {
-            "id": "E010",
-            "distance": 0.191513,
-            "bridge": false
-          },
-          {
-            "id": "E012",
-            "distance": 0.243844,
+            "distance": 0.100032,
             "bridge": false
           }
         ],
         "E005": [
           {
             "id": "E014",
-            "distance": 0.51234,
+            "distance": 0.500016,
             "bridge": true
           },
           {
             "id": "E007",
-            "distance": 0.515337,
+            "distance": 0.500019,
             "bridge": false
           },
           {
             "id": "E003",
-            "distance": 0.536575,
+            "distance": 0.500047,
             "bridge": false
           }
         ],
         "E006": [
           {
             "id": "E012",
-            "distance": 0.150761,
-            "bridge": false
-          },
-          {
-            "id": "E011",
-            "distance": 0.174775,
+            "distance": 0.05013,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.20492,
+            "distance": 0.050199,
             "bridge": false
           },
           {
-            "id": "E009",
-            "distance": 0.251667,
+            "id": "E018",
+            "distance": 0.084779,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.100096,
             "bridge": false
           }
         ],
         "E007": [
           {
-            "id": "E003",
-            "distance": 0.082763,
+            "id": "E016",
+            "distance": 0.014259,
             "bridge": false
           },
           {
-            "id": "E001",
-            "distance": 0.165246,
+            "id": "E003",
+            "distance": 0.050042,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.220661,
+            "distance": 0.05022,
             "bridge": false
           },
           {
-            "id": "E014",
-            "distance": 0.263582,
+            "id": "E011",
+            "distance": 0.050281,
             "bridge": false
           }
         ],
         "E008": [
           {
             "id": "E011",
-            "distance": 0.281307,
-            "bridge": false
-          },
-          {
-            "id": "E012",
-            "distance": 0.38726,
+            "distance": 0.000362,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.394807,
+            "distance": 0.000508,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.007025,
+            "bridge": false
+          },
+          {
+            "id": "E012",
+            "distance": 0.050434,
             "bridge": false
           }
         ],
         "E009": [
           {
-            "id": "E012",
-            "distance": 0.111549,
-            "bridge": false
-          },
-          {
             "id": "E011",
-            "distance": 0.120976,
+            "distance": 0.000156,
             "bridge": false
           },
           {
-            "id": "E007",
-            "distance": 0.220661,
+            "id": "E008",
+            "distance": 0.000508,
             "bridge": false
           },
           {
-            "id": "E013",
-            "distance": 0.243418,
+            "id": "E015",
+            "distance": 0.006535,
+            "bridge": false
+          },
+          {
+            "id": "E012",
+            "distance": 0.050079,
             "bridge": false
           }
         ],
         "E010": [
           {
             "id": "E002",
-            "distance": 0.163045,
+            "distance": 0.050146,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.057064,
             "bridge": false
           },
           {
             "id": "E004",
-            "distance": 0.191513,
+            "distance": 0.100118,
             "bridge": false
           },
           {
-            "id": "E006",
-            "distance": 0.297195,
+            "id": "E017",
+            "distance": 0.108725,
             "bridge": false
           }
         ],
         "E011": [
           {
-            "id": "E012",
-            "distance": 0.109517,
-            "bridge": false
-          },
-          {
             "id": "E009",
-            "distance": 0.120976,
+            "distance": 0.000156,
             "bridge": false
           },
           {
-            "id": "E006",
-            "distance": 0.174775,
+            "id": "E008",
+            "distance": 0.000362,
             "bridge": false
           },
           {
-            "id": "E013",
-            "distance": 0.235929,
+            "id": "E015",
+            "distance": 0.006667,
+            "bridge": false
+          },
+          {
+            "id": "E012",
+            "distance": 0.050077,
             "bridge": false
           }
         ],
         "E012": [
           {
+            "id": "E018",
+            "distance": 0.0349,
+            "bridge": false
+          },
+          {
             "id": "E011",
-            "distance": 0.109517,
+            "distance": 0.050077,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.111549,
+            "distance": 0.050079,
             "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.150761,
-            "bridge": false
-          },
-          {
-            "id": "E013",
-            "distance": 0.168564,
+            "distance": 0.05013,
             "bridge": false
           }
         ],
         "E013": [
           {
+            "id": "E006",
+            "distance": 0.050199,
+            "bridge": false
+          },
+          {
+            "id": "E014",
+            "distance": 0.050337,
+            "bridge": false
+          },
+          {
             "id": "E004",
-            "distance": 0.124729,
+            "distance": 0.100032,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.168564,
-            "bridge": false
-          },
-          {
-            "id": "E006",
-            "distance": 0.20492,
-            "bridge": false
-          },
-          {
-            "id": "E011",
-            "distance": 0.235929,
+            "distance": 0.100088,
             "bridge": false
           }
         ],
         "E014": [
           {
             "id": "E005",
-            "distance": 0.51234,
+            "distance": 0.500016,
             "bridge": true
           },
           {
+            "id": "E004",
+            "distance": 0.050307,
+            "bridge": false
+          },
+          {
+            "id": "E013",
+            "distance": 0.050337,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.058506,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E009",
+            "distance": 0.006535,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.006667,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.007025,
+            "bridge": false
+          },
+          {
             "id": "E007",
-            "distance": 0.263582,
+            "distance": 0.056403,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E007",
+            "distance": 0.014259,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.0627,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.064261,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.064466,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E004",
+            "distance": 0.008802,
+            "bridge": false
+          },
+          {
+            "id": "E014",
+            "distance": 0.058506,
             "bridge": false
           },
           {
             "id": "E002",
-            "distance": 0.28112,
+            "distance": 0.058737,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.108725,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E012",
+            "distance": 0.0349,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.084675,
+            "bridge": false
+          },
+          {
+            "id": "E006",
+            "distance": 0.084779,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.08487,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E010",
+            "distance": 0.057064,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.107209,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.155876,
             "bridge": false
           },
           {
             "id": "E004",
-            "distance": 0.288959,
+            "distance": 0.157168,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E001",
+            "distance": 0.125363,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.175268,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.211998,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E023",
+            "distance": 0.793313,
+            "bridge": true
+          },
+          {
+            "id": "E003",
+            "distance": 0.168825,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.218743,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E002",
+            "distance": 0.329179,
+            "bridge": true
+          },
+          {
+            "id": "E017",
+            "distance": 0.370983,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.379217,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E021",
+            "distance": 0.793313,
+            "bridge": true
+          },
+          {
+            "id": "E013",
+            "distance": 0.880796,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.880804,
             "bridge": false
           }
         ]
@@ -944,6 +1498,11 @@
             "bridge": false
           },
           {
+            "id": "E022",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
             "id": "E005",
             "distance": 0.35,
             "bridge": false
@@ -956,39 +1515,39 @@
             "bridge": false
           },
           {
+            "id": "E018",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E023",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
             "id": "E001",
-            "distance": 0.15,
-            "bridge": false
-          },
-          {
-            "id": "E008",
-            "distance": 0.15,
-            "bridge": false
-          },
-          {
-            "id": "E009",
             "distance": 0.15,
             "bridge": false
           }
         ],
         "E004": [
           {
+            "id": "E017",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
             "id": "E001",
             "distance": 0.35,
             "bridge": false
           },
           {
             "id": "E008",
-            "distance": 0.35,
-            "bridge": false
-          },
-          {
-            "id": "E009",
-            "distance": 0.35,
-            "bridge": false
-          },
-          {
-            "id": "E011",
             "distance": 0.35,
             "bridge": false
           }
@@ -1000,17 +1559,17 @@
             "bridge": true
           },
           {
+            "id": "E019",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
             "id": "E002",
             "distance": 0.35,
             "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.35,
-            "bridge": false
-          },
-          {
-            "id": "E010",
             "distance": 0.35,
             "bridge": false
           }
@@ -1027,6 +1586,11 @@
             "bridge": false
           },
           {
+            "id": "E022",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
             "id": "E005",
             "distance": 0.35,
             "bridge": false
@@ -1039,17 +1603,17 @@
             "bridge": false
           },
           {
+            "id": "E018",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E023",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
             "id": "E001",
-            "distance": 0.15,
-            "bridge": false
-          },
-          {
-            "id": "E008",
-            "distance": 0.15,
-            "bridge": false
-          },
-          {
-            "id": "E009",
             "distance": 0.15,
             "bridge": false
           }
@@ -1110,6 +1674,11 @@
             "bridge": false
           },
           {
+            "id": "E022",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
             "id": "E005",
             "distance": 0.35,
             "bridge": false
@@ -1149,8 +1718,8 @@
             "bridge": true
           },
           {
-            "id": "E003",
-            "distance": 0.45,
+            "id": "E016",
+            "distance": 0.0,
             "bridge": false
           }
         ],
@@ -1195,308 +1764,689 @@
           {
             "id": "E011",
             "distance": 0.0,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E001",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.0,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E012",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.45,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.45,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E004",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.35,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.35,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E003",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E023",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.15,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E005",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.35,
+            "bridge": false
+          },
+          {
+            "id": "E006",
+            "distance": 0.35,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.35,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E001",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.0,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E004",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.35,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.35,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E002",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E006",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E005",
+            "distance": 0.35,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E003",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.15,
             "bridge": false
           }
         ]
       }
     },
     "place+feeling": {
-      "threshold": 0.318844,
+      "threshold": 0.225218,
       "neighborhoods": {
         "E001": [
           {
             "id": "E014",
-            "distance": 0.073053,
+            "distance": 9.4e-05,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.111897,
+            "distance": 0.000144,
             "bridge": false
           },
           {
-            "id": "E007",
-            "distance": 0.140246,
+            "id": "E011",
+            "distance": 0.000241,
             "bridge": false
           },
           {
-            "id": "E003",
-            "distance": 0.151944,
+            "id": "E013",
+            "distance": 0.000257,
             "bridge": false
           }
         ],
         "E002": [
           {
-            "id": "E012",
-            "distance": 0.34645,
-            "bridge": true
-          },
-          {
-            "id": "E005",
-            "distance": 0.359487,
-            "bridge": true
-          },
-          {
             "id": "E010",
-            "distance": 0.113045,
+            "distance": 0.000146,
             "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.137056,
+            "distance": 0.000176,
+            "bridge": false
+          },
+          {
+            "id": "E005",
+            "distance": 0.175237,
             "bridge": false
           }
         ],
         "E003": [
           {
             "id": "E007",
-            "distance": 0.032763,
+            "distance": 4.2e-05,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.034734,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.119233,
+            "distance": 0.075057,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.151944,
-            "bridge": false
-          },
-          {
-            "id": "E009",
-            "distance": 0.241636,
+            "distance": 0.075099,
             "bridge": false
           }
         ],
         "E004": [
           {
+            "id": "E017",
+            "distance": 0.008802,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.168815,
+            "bridge": false
+          },
+          {
             "id": "E013",
-            "distance": 0.199728,
+            "distance": 0.175032,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.244667,
-            "bridge": false
-          },
-          {
-            "id": "E009",
-            "distance": 0.251983,
-            "bridge": false
-          },
-          {
-            "id": "E012",
-            "distance": 0.318844,
+            "distance": 0.175089,
             "bridge": false
           }
         ],
         "E005": [
           {
-            "id": "E002",
-            "distance": 0.359487,
+            "id": "E012",
+            "distance": 0.225255,
             "bridge": true
           },
           {
-            "id": "E006",
-            "distance": 0.359992,
+            "id": "E019",
+            "distance": 0.057167,
             "bridge": false
           },
           {
-            "id": "E010",
-            "distance": 0.386621,
+            "id": "E002",
+            "distance": 0.175237,
+            "bridge": false
+          },
+          {
+            "id": "E006",
+            "distance": 0.175237,
             "bridge": false
           }
         ],
         "E006": [
           {
+            "id": "E022",
+            "distance": 0.329167,
+            "bridge": true
+          },
+          {
             "id": "E010",
-            "distance": 0.047195,
+            "distance": 6.1e-05,
             "bridge": false
           },
           {
             "id": "E002",
-            "distance": 0.137056,
+            "distance": 0.000176,
             "bridge": false
           },
           {
             "id": "E005",
-            "distance": 0.359992,
+            "distance": 0.175237,
             "bridge": false
           }
         ],
         "E007": [
           {
+            "id": "E023",
+            "distance": 0.381076,
+            "bridge": true
+          },
+          {
             "id": "E003",
-            "distance": 0.032763,
+            "distance": 4.2e-05,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.034747,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.088582,
-            "bridge": false
-          },
-          {
-            "id": "E001",
-            "distance": 0.140246,
-            "bridge": false
-          },
-          {
-            "id": "E009",
-            "distance": 0.245661,
+            "distance": 0.075018,
             "bridge": false
           }
         ],
         "E008": [
           {
             "id": "E011",
-            "distance": 0.281307,
+            "distance": 0.000362,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.315448,
+            "distance": 0.000405,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.394807,
+            "distance": 0.000508,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.000601,
             "bridge": false
           }
         ],
         "E009": [
           {
             "id": "E013",
-            "distance": 0.093418,
+            "distance": 0.00012,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.111897,
+            "distance": 0.000144,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.120976,
+            "distance": 0.000156,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.181394,
+            "distance": 0.000233,
             "bridge": false
           }
         ],
         "E010": [
           {
             "id": "E006",
-            "distance": 0.047195,
+            "distance": 6.1e-05,
             "bridge": false
           },
           {
             "id": "E002",
-            "distance": 0.113045,
+            "distance": 0.000146,
             "bridge": false
           },
           {
-            "id": "E012",
-            "distance": 0.368672,
+            "id": "E005",
+            "distance": 0.175272,
             "bridge": false
           }
         ],
         "E011": [
           {
             "id": "E013",
-            "distance": 0.085929,
+            "distance": 0.000111,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.120976,
+            "distance": 0.000156,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.187778,
+            "distance": 0.000241,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.232197,
+            "distance": 0.000298,
             "bridge": false
           }
         ],
         "E012": [
           {
-            "id": "E002",
-            "distance": 0.34645,
+            "id": "E005",
+            "distance": 0.225255,
             "bridge": true
           },
           {
+            "id": "E016",
+            "distance": 0.014467,
+            "bridge": false
+          },
+          {
             "id": "E011",
-            "distance": 0.284517,
+            "distance": 0.225077,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.28655,
-            "bridge": false
-          },
-          {
-            "id": "E013",
-            "distance": 0.293564,
+            "distance": 0.225079,
             "bridge": false
           }
         ],
         "E013": [
           {
             "id": "E011",
-            "distance": 0.085929,
+            "distance": 0.000111,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.093418,
+            "distance": 0.00012,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.199452,
+            "distance": 0.000257,
             "bridge": false
           },
           {
-            "id": "E004",
-            "distance": 0.199728,
+            "id": "E014",
+            "distance": 0.000337,
             "bridge": false
           }
         ],
         "E014": [
           {
             "id": "E001",
-            "distance": 0.073053,
-            "bridge": false
-          },
-          {
-            "id": "E007",
-            "distance": 0.088582,
-            "bridge": false
-          },
-          {
-            "id": "E003",
-            "distance": 0.119233,
+            "distance": 9.4e-05,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.181394,
+            "distance": 0.000233,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.000298,
+            "bridge": false
+          },
+          {
+            "id": "E013",
+            "distance": 0.000337,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E014",
+            "distance": 0.006385,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.006426,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.006535,
+            "bridge": false
+          },
+          {
+            "id": "E013",
+            "distance": 0.006653,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E012",
+            "distance": 0.014467,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.2377,
+            "bridge": false
+          },
+          {
+            "id": "E005",
+            "distance": 0.239239,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E004",
+            "distance": 0.008802,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.170226,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.181844,
+            "bridge": false
+          },
+          {
+            "id": "E014",
+            "distance": 0.183506,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E003",
+            "distance": 0.034734,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.034747,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.109675,
+            "bridge": false
+          },
+          {
+            "id": "E014",
+            "distance": 0.109741,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E005",
+            "distance": 0.057167,
+            "bridge": false
+          },
+          {
+            "id": "E006",
+            "distance": 0.232036,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.232064,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E015",
+            "distance": 0.124665,
+            "bridge": false
+          },
+          {
+            "id": "E014",
+            "distance": 0.125274,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.125363,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.125408,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E004",
+            "distance": 0.168815,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.170226,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.339418,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E006",
+            "distance": 0.329167,
+            "bridge": true
+          },
+          {
+            "id": "E002",
+            "distance": 0.329179,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.329217,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E007",
+            "distance": 0.381076,
+            "bridge": true
+          },
+          {
+            "id": "E003",
+            "distance": 0.381079,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.414525,
             "bridge": false
           }
         ]
       }
     },
     "time+feeling": {
-      "threshold": 0.3,
+      "threshold": 0.325,
       "neighborhoods": {
         "E001": [
+          {
+            "id": "E020",
+            "distance": 0.0,
+            "bridge": false
+          },
           {
             "id": "E003",
             "distance": 0.125,
@@ -1511,18 +2461,13 @@
             "id": "E009",
             "distance": 0.15,
             "bridge": false
-          },
-          {
-            "id": "E011",
-            "distance": 0.15,
-            "bridge": false
           }
         ],
         "E002": [
           {
-            "id": "E005",
-            "distance": 0.675,
-            "bridge": true
+            "id": "E022",
+            "distance": 0.0,
+            "bridge": false
           },
           {
             "id": "E010",
@@ -1533,9 +2478,19 @@
             "id": "E006",
             "distance": 0.2,
             "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.225,
+            "bridge": false
           }
         ],
         "E003": [
+          {
+            "id": "E023",
+            "distance": 0.5,
+            "bridge": true
+          },
           {
             "id": "E007",
             "distance": 0.05,
@@ -1547,17 +2502,17 @@
             "bridge": false
           },
           {
-            "id": "E008",
-            "distance": 0.175,
-            "bridge": false
-          },
-          {
-            "id": "E009",
-            "distance": 0.175,
+            "id": "E020",
+            "distance": 0.125,
             "bridge": false
           }
         ],
         "E004": [
+          {
+            "id": "E017",
+            "distance": 0.0,
+            "bridge": false
+          },
           {
             "id": "E014",
             "distance": 0.225,
@@ -1567,26 +2522,21 @@
             "id": "E013",
             "distance": 0.275,
             "bridge": false
-          },
-          {
-            "id": "E008",
-            "distance": 0.425,
-            "bridge": false
           }
         ],
         "E005": [
           {
-            "id": "E002",
-            "distance": 0.675,
+            "id": "E019",
+            "distance": 0.5,
             "bridge": true
           },
           {
-            "id": "E006",
+            "id": "E002",
             "distance": 0.675,
             "bridge": false
           },
           {
-            "id": "E010",
+            "id": "E006",
             "distance": 0.675,
             "bridge": false
           }
@@ -1603,6 +2553,11 @@
             "bridge": false
           },
           {
+            "id": "E022",
+            "distance": 0.2,
+            "bridge": false
+          },
+          {
             "id": "E010",
             "distance": 0.25,
             "bridge": false
@@ -1615,17 +2570,17 @@
             "bridge": false
           },
           {
+            "id": "E018",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
             "id": "E008",
             "distance": 0.125,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.125,
-            "bridge": false
-          },
-          {
-            "id": "E011",
             "distance": 0.125,
             "bridge": false
           }
@@ -1642,13 +2597,13 @@
             "bridge": false
           },
           {
-            "id": "E007",
-            "distance": 0.125,
+            "id": "E015",
+            "distance": 0.0,
             "bridge": false
           },
           {
-            "id": "E001",
-            "distance": 0.15,
+            "id": "E007",
+            "distance": 0.125,
             "bridge": false
           }
         ],
@@ -1664,13 +2619,13 @@
             "bridge": false
           },
           {
-            "id": "E007",
-            "distance": 0.125,
+            "id": "E015",
+            "distance": 0.0,
             "bridge": false
           },
           {
-            "id": "E001",
-            "distance": 0.15,
+            "id": "E007",
+            "distance": 0.125,
             "bridge": false
           }
         ],
@@ -1681,13 +2636,18 @@
             "bridge": false
           },
           {
-            "id": "E006",
-            "distance": 0.25,
+            "id": "E022",
+            "distance": 0.05,
             "bridge": false
           },
           {
-            "id": "E004",
-            "distance": 0.525,
+            "id": "E019",
+            "distance": 0.175,
+            "bridge": false
+          },
+          {
+            "id": "E006",
+            "distance": 0.25,
             "bridge": false
           }
         ],
@@ -1703,13 +2663,13 @@
             "bridge": false
           },
           {
-            "id": "E007",
-            "distance": 0.125,
+            "id": "E015",
+            "distance": 0.0,
             "bridge": false
           },
           {
-            "id": "E001",
-            "distance": 0.15,
+            "id": "E007",
+            "distance": 0.125,
             "bridge": false
           }
         ],
@@ -1720,17 +2680,17 @@
             "bridge": true
           },
           {
+            "id": "E016",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.225,
+            "bridge": false
+          },
+          {
             "id": "E008",
-            "distance": 0.275,
-            "bridge": false
-          },
-          {
-            "id": "E009",
-            "distance": 0.275,
-            "bridge": false
-          },
-          {
-            "id": "E011",
             "distance": 0.275,
             "bridge": false
           }
@@ -1776,289 +2736,670 @@
           {
             "id": "E011",
             "distance": 0.2,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E008",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.125,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E012",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.225,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.275,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.275,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E004",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E014",
+            "distance": 0.225,
+            "bridge": false
+          },
+          {
+            "id": "E013",
+            "distance": 0.275,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E007",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.125,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.125,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.125,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E005",
+            "distance": 0.5,
+            "bridge": true
+          },
+          {
+            "id": "E010",
+            "distance": 0.175,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.225,
+            "bridge": false
+          },
+          {
+            "id": "E022",
+            "distance": 0.225,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E001",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.125,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.15,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.15,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E003",
+            "distance": 0.2,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.225,
+            "bridge": false
+          },
+          {
+            "id": "E020",
+            "distance": 0.225,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.25,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E002",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.05,
+            "bridge": false
+          },
+          {
+            "id": "E006",
+            "distance": 0.2,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.225,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E003",
+            "distance": 0.5,
+            "bridge": true
+          },
+          {
+            "id": "E007",
+            "distance": 0.5,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.5,
             "bridge": false
           }
         ]
       }
     },
     "place+time+feeling": {
-      "threshold": 0.332968,
+      "threshold": 0.283399,
       "neighborhoods": {
         "E001": [
           {
             "id": "E003",
-            "distance": 0.134629,
+            "distance": 0.083399,
             "bridge": false
           },
           {
-            "id": "E007",
-            "distance": 0.160164,
+            "id": "E020",
+            "distance": 0.083575,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.174598,
+            "distance": 0.100096,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.225185,
+            "distance": 0.100161,
             "bridge": false
           }
         ],
         "E002": [
           {
-            "id": "E005",
-            "distance": 0.572991,
-            "bridge": true
-          },
-          {
             "id": "E010",
-            "distance": 0.108697,
+            "distance": 0.03343,
             "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.224704,
+            "distance": 0.133451,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.188139,
+            "bridge": false
+          },
+          {
+            "id": "E022",
+            "distance": 0.219453,
             "bridge": false
           }
         ],
         "E003": [
           {
             "id": "E007",
-            "distance": 0.055175,
+            "distance": 0.033361,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.134629,
+            "distance": 0.083399,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.227757,
+            "distance": 0.116809,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.247635,
+            "distance": 0.116835,
             "bridge": false
           }
         ],
         "E004": [
           {
-            "id": "E013",
-            "distance": 0.199819,
+            "id": "E017",
+            "distance": 0.005868,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.309306,
+            "distance": 0.150205,
+            "bridge": false
+          },
+          {
+            "id": "E013",
+            "distance": 0.183355,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.329778,
+            "distance": 0.283393,
             "bridge": false
           }
         ],
         "E005": [
           {
-            "id": "E002",
-            "distance": 0.572991,
+            "id": "E019",
+            "distance": 0.371444,
             "bridge": true
           },
           {
-            "id": "E006",
-            "distance": 0.573328,
+            "id": "E002",
+            "distance": 0.450158,
             "bridge": false
           },
           {
-            "id": "E010",
-            "distance": 0.591081,
+            "id": "E006",
+            "distance": 0.450158,
             "bridge": false
           }
         ],
         "E006": [
           {
-            "id": "E010",
-            "distance": 0.19813,
+            "id": "E002",
+            "distance": 0.133451,
             "bridge": false
           },
           {
-            "id": "E002",
-            "distance": 0.224704,
+            "id": "E010",
+            "distance": 0.166707,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.300507,
+            "distance": 0.23342,
             "bridge": false
           }
         ],
         "E007": [
           {
-            "id": "E003",
-            "distance": 0.055175,
-            "bridge": false
+            "id": "E023",
+            "distance": 0.587384,
+            "bridge": true
           },
           {
-            "id": "E001",
-            "distance": 0.160164,
+            "id": "E003",
+            "distance": 0.033361,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.197107,
+            "distance": 0.08348,
             "bridge": false
           },
           {
-            "id": "E014",
-            "distance": 0.225722,
+            "id": "E011",
+            "distance": 0.083521,
             "bridge": false
           }
         ],
         "E008": [
           {
             "id": "E011",
-            "distance": 0.187538,
+            "distance": 0.000241,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.263204,
+            "distance": 0.000338,
             "bridge": false
           },
           {
-            "id": "E013",
-            "distance": 0.310299,
+            "id": "E015",
+            "distance": 0.004684,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.08375,
             "bridge": false
           }
         ],
         "E009": [
           {
             "id": "E011",
-            "distance": 0.080651,
+            "distance": 0.000104,
             "bridge": false
           },
           {
-            "id": "E013",
-            "distance": 0.162279,
+            "id": "E008",
+            "distance": 0.000338,
             "bridge": false
           },
           {
-            "id": "E001",
-            "distance": 0.174598,
+            "id": "E015",
+            "distance": 0.004357,
             "bridge": false
           },
           {
             "id": "E007",
-            "distance": 0.197107,
+            "distance": 0.08348,
             "bridge": false
           }
         ],
         "E010": [
           {
             "id": "E002",
-            "distance": 0.108697,
+            "distance": 0.03343,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.15471,
             "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.19813,
+            "distance": 0.166707,
             "bridge": false
           },
           {
-            "id": "E004",
-            "distance": 0.411009,
+            "id": "E022",
+            "distance": 0.252811,
             "bridge": false
           }
         ],
         "E011": [
           {
             "id": "E009",
-            "distance": 0.080651,
-            "bridge": false
-          },
-          {
-            "id": "E013",
-            "distance": 0.157286,
+            "distance": 0.000104,
             "bridge": false
           },
           {
             "id": "E008",
-            "distance": 0.187538,
+            "distance": 0.000241,
             "bridge": false
           },
           {
-            "id": "E012",
-            "distance": 0.223011,
+            "id": "E015",
+            "distance": 0.004445,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.083521,
             "bridge": false
           }
         ],
         "E012": [
           {
+            "id": "E016",
+            "distance": 0.076312,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.173267,
+            "bridge": false
+          },
+          {
             "id": "E011",
-            "distance": 0.223011,
+            "distance": 0.183384,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.224366,
-            "bridge": false
-          },
-          {
-            "id": "E013",
-            "distance": 0.262376,
-            "bridge": false
-          },
-          {
-            "id": "E006",
-            "distance": 0.300507,
+            "distance": 0.183386,
             "bridge": false
           }
         ],
         "E013": [
           {
+            "id": "E014",
+            "distance": 0.033558,
+            "bridge": false
+          },
+          {
             "id": "E011",
-            "distance": 0.157286,
+            "distance": 0.100074,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.162279,
+            "distance": 0.10008,
             "bridge": false
           },
           {
-            "id": "E004",
-            "distance": 0.199819,
-            "bridge": false
-          },
-          {
-            "id": "E014",
-            "distance": 0.208234,
+            "id": "E008",
+            "distance": 0.10027,
             "bridge": false
           }
         ],
         "E014": [
           {
             "id": "E013",
-            "distance": 0.208234,
-            "bridge": false
-          },
-          {
-            "id": "E007",
-            "distance": 0.225722,
+            "distance": 0.033558,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.254262,
+            "distance": 0.133489,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.133532,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.133762,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E009",
+            "distance": 0.004357,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.004445,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.004684,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.087602,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E012",
+            "distance": 0.076312,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.159506,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.1918,
             "bridge": false
           },
           {
             "id": "E003",
-            "distance": 0.279489,
+            "distance": 0.192841,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E004",
+            "distance": 0.005868,
+            "bridge": false
+          },
+          {
+            "id": "E014",
+            "distance": 0.155671,
+            "bridge": false
+          },
+          {
+            "id": "E013",
+            "distance": 0.189222,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E007",
+            "distance": 0.089831,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.10645,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.10658,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.106581,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E005",
+            "distance": 0.371444,
+            "bridge": true
+          },
+          {
+            "id": "E010",
+            "distance": 0.15471,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.188139,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E001",
+            "distance": 0.083575,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.166845,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.18311,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.183605,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E003",
+            "distance": 0.245883,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.262496,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.279191,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E002",
+            "distance": 0.219453,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.252811,
+            "bridge": false
+          },
+          {
+            "id": "E006",
+            "distance": 0.352778,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E007",
+            "distance": 0.587384,
+            "bridge": true
+          },
+          {
+            "id": "E003",
+            "distance": 0.587386,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.609683,
             "bridge": false
           }
         ]
@@ -2157,6 +3498,11 @@
         ],
         "E005": [
           {
+            "id": "E016",
+            "distance": 0.4,
+            "bridge": true
+          },
+          {
             "id": "E001",
             "distance": 0.55,
             "bridge": true
@@ -2250,8 +3596,13 @@
             "bridge": false
           },
           {
-            "id": "E001",
-            "distance": 0.55,
+            "id": "E015",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.0,
             "bridge": false
           }
         ],
@@ -2267,8 +3618,13 @@
             "bridge": false
           },
           {
-            "id": "E001",
-            "distance": 0.55,
+            "id": "E015",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.0,
             "bridge": false
           }
         ],
@@ -2356,6 +3712,189 @@
           },
           {
             "id": "E007",
+            "distance": 0.0,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E005",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.0,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E005",
+            "distance": 0.4,
+            "bridge": true
+          },
+          {
+            "id": "E019",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E020",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E023",
+            "distance": 0.0,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E005",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.0,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E005",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.0,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E016",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E020",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E023",
+            "distance": 0.0,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E016",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E023",
+            "distance": 0.0,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E005",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.0,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E005",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.0,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E016",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E020",
             "distance": 0.0,
             "bridge": false
           }
@@ -2363,300 +3902,503 @@
       }
     },
     "place+knowing": {
-      "threshold": 0.233586,
+      "threshold": 0.257167,
       "neighborhoods": {
         "E001": [
           {
             "id": "E007",
-            "distance": 0.065246,
+            "distance": 8.4e-05,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.073053,
+            "distance": 9.4e-05,
             "bridge": false
           },
           {
             "id": "E003",
-            "distance": 0.076944,
+            "distance": 9.9e-05,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.141174,
+            "distance": 0.000181,
             "bridge": false
           }
         ],
         "E002": [
           {
             "id": "E011",
-            "distance": 0.10596,
+            "distance": 0.000136,
             "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.137056,
+            "distance": 0.000176,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.00049,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.14645,
-            "bridge": false
-          },
-          {
-            "id": "E004",
-            "distance": 0.166843,
+            "distance": 0.10006,
             "bridge": false
           }
         ],
         "E003": [
           {
             "id": "E007",
-            "distance": 0.032763,
+            "distance": 4.2e-05,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.044234,
+            "distance": 5.7e-05,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.076944,
+            "distance": 9.9e-05,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.169832,
+            "distance": 0.000218,
             "bridge": false
           }
         ],
         "E004": [
           {
             "id": "E013",
-            "distance": 0.024729,
+            "distance": 3.2e-05,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.043844,
+            "distance": 5.6e-05,
             "bridge": false
           },
           {
-            "id": "E002",
-            "distance": 0.166843,
+            "id": "E001",
+            "distance": 0.000228,
             "bridge": false
           },
           {
-            "id": "E011",
-            "distance": 0.169667,
+            "id": "E003",
+            "distance": 0.000273,
             "bridge": false
           }
         ],
         "E005": [
           {
             "id": "E014",
-            "distance": 0.28734,
+            "distance": 0.275016,
             "bridge": true
           },
           {
             "id": "E009",
-            "distance": 0.185744,
+            "distance": 0.000238,
             "bridge": false
           },
           {
             "id": "E010",
-            "distance": 0.211621,
+            "distance": 0.000272,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.006394,
             "bridge": false
           }
         ],
         "E006": [
           {
             "id": "E011",
-            "distance": 0.074775,
+            "distance": 9.6e-05,
             "bridge": false
           },
           {
             "id": "E002",
-            "distance": 0.137056,
+            "distance": 0.000176,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.000398,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.200761,
-            "bridge": false
-          },
-          {
-            "id": "E004",
-            "distance": 0.233586,
+            "distance": 0.10013,
             "bridge": false
           }
         ],
         "E007": [
           {
             "id": "E014",
-            "distance": 0.013583,
+            "distance": 1.7e-05,
             "bridge": false
           },
           {
             "id": "E003",
-            "distance": 0.032763,
+            "distance": 4.2e-05,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.065246,
+            "distance": 8.4e-05,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.184886,
+            "distance": 0.000237,
             "bridge": false
           }
         ],
         "E008": [
           {
             "id": "E011",
-            "distance": 0.281307,
-            "bridge": true
+            "distance": 0.000362,
+            "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.30959,
+            "distance": 0.000398,
             "bridge": false
           },
           {
             "id": "E002",
-            "distance": 0.381389,
+            "distance": 0.00049,
+            "bridge": false
+          },
+          {
+            "id": "E013",
+            "distance": 0.100406,
             "bridge": false
           }
         ],
         "E009": [
           {
             "id": "E010",
-            "distance": 0.128432,
+            "distance": 0.000165,
             "bridge": false
           },
           {
             "id": "E005",
-            "distance": 0.185744,
+            "distance": 0.000238,
             "bridge": false
           },
           {
-            "id": "E012",
-            "distance": 0.33655,
+            "id": "E015",
+            "distance": 0.006535,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.008739,
             "bridge": false
           }
         ],
         "E010": [
           {
             "id": "E009",
-            "distance": 0.128432,
+            "distance": 0.000165,
             "bridge": false
           },
           {
             "id": "E005",
-            "distance": 0.211621,
+            "distance": 0.000272,
             "bridge": false
           },
           {
-            "id": "E012",
-            "distance": 0.343673,
+            "id": "E015",
+            "distance": 0.006653,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.008724,
             "bridge": false
           }
         ],
         "E011": [
           {
-            "id": "E008",
-            "distance": 0.281307,
-            "bridge": true
-          },
-          {
             "id": "E006",
-            "distance": 0.074775,
+            "distance": 9.6e-05,
             "bridge": false
           },
           {
             "id": "E002",
-            "distance": 0.10596,
+            "distance": 0.000136,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.000362,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.159517,
+            "distance": 0.100076,
             "bridge": false
           }
         ],
         "E012": [
           {
             "id": "E004",
-            "distance": 0.043844,
+            "distance": 5.6e-05,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.068564,
+            "distance": 8.8e-05,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.141174,
+            "distance": 0.000181,
             "bridge": false
           },
           {
-            "id": "E002",
-            "distance": 0.14645,
+            "id": "E003",
+            "distance": 0.000218,
             "bridge": false
           }
         ],
         "E013": [
           {
             "id": "E004",
-            "distance": 0.024729,
+            "distance": 3.2e-05,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.068564,
+            "distance": 8.8e-05,
             "bridge": false
           },
           {
-            "id": "E011",
-            "distance": 0.185929,
+            "id": "E001",
+            "distance": 0.000257,
             "bridge": false
           },
           {
-            "id": "E002",
-            "distance": 0.185967,
+            "id": "E003",
+            "distance": 0.000305,
             "bridge": false
           }
         ],
         "E014": [
           {
             "id": "E005",
-            "distance": 0.28734,
+            "distance": 0.275016,
             "bridge": true
           },
           {
             "id": "E007",
-            "distance": 0.013583,
+            "distance": 1.7e-05,
             "bridge": false
           },
           {
             "id": "E003",
-            "distance": 0.044234,
+            "distance": 5.7e-05,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.073053,
+            "distance": 9.4e-05,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E005",
+            "distance": 0.006394,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.006535,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.006653,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.006844,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E023",
+            "distance": 0.395251,
+            "bridge": true
+          },
+          {
+            "id": "E019",
+            "distance": 0.05306,
+            "bridge": false
+          },
+          {
+            "id": "E020",
+            "distance": 0.111997,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.206094,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E015",
+            "distance": 0.006844,
+            "bridge": false
+          },
+          {
+            "id": "E005",
+            "distance": 0.0085,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.008724,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.008739,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E017",
+            "distance": 0.027869,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.034675,
+            "bridge": false
+          },
+          {
+            "id": "E005",
+            "distance": 0.034729,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.034837,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E016",
+            "distance": 0.05306,
+            "bridge": false
+          },
+          {
+            "id": "E020",
+            "distance": 0.093832,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.240778,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.255876,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E019",
+            "distance": 0.093832,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.111997,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.290539,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E022",
+            "distance": 0.289938,
+            "bridge": true
+          },
+          {
+            "id": "E015",
+            "distance": 0.164418,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.168748,
+            "bridge": false
+          },
+          {
+            "id": "E005",
+            "distance": 0.168793,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E021",
+            "distance": 0.289938,
+            "bridge": true
+          },
+          {
+            "id": "E018",
+            "distance": 0.307513,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.320983,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E016",
+            "distance": 0.395251,
+            "bridge": true
+          },
+          {
+            "id": "E019",
+            "distance": 0.406186,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.493313,
             "bridge": false
           }
         ]
       }
     },
     "time+knowing": {
-      "threshold": 0.25,
+      "threshold": 0.35,
       "neighborhoods": {
         "E001": [
           {
@@ -2758,8 +4500,8 @@
             "bridge": false
           },
           {
-            "id": "E001",
-            "distance": 0.775,
+            "id": "E015",
+            "distance": 0.5,
             "bridge": false
           }
         ],
@@ -2787,11 +4529,6 @@
         ],
         "E007": [
           {
-            "id": "E009",
-            "distance": 0.325,
-            "bridge": true
-          },
-          {
             "id": "E003",
             "distance": 0.05,
             "bridge": false
@@ -2804,6 +4541,11 @@
           {
             "id": "E012",
             "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.15,
             "bridge": false
           }
         ],
@@ -2831,35 +4573,45 @@
         ],
         "E009": [
           {
-            "id": "E007",
-            "distance": 0.325,
-            "bridge": true
-          },
-          {
-            "id": "E010",
-            "distance": 0.35,
-            "bridge": true
-          },
-          {
             "id": "E005",
             "distance": 0.5,
             "bridge": true
+          },
+          {
+            "id": "E015",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.05,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.1,
+            "bridge": false
           }
         ],
         "E010": [
           {
-            "id": "E009",
-            "distance": 0.35,
-            "bridge": true
-          },
-          {
-            "id": "E004",
-            "distance": 0.375,
+            "id": "E022",
+            "distance": 0.05,
             "bridge": false
           },
           {
-            "id": "E014",
-            "distance": 0.425,
+            "id": "E017",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.2,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.3,
             "bridge": false
           }
         ],
@@ -2948,308 +4700,684 @@
           {
             "id": "E002",
             "distance": 0.2,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E009",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.05,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.25,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E023",
+            "distance": 0.5,
+            "bridge": true
+          },
+          {
+            "id": "E020",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.25,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.25,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E022",
+            "distance": 0.05,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.2,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.25,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E009",
+            "distance": 0.05,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.05,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.15,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.2,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E010",
+            "distance": 0.2,
+            "bridge": false
+          },
+          {
+            "id": "E022",
+            "distance": 0.25,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.3,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E016",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.25,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.275,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.325,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E009",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.1,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.15,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.25,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E010",
+            "distance": 0.05,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.05,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.25,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.25,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E016",
+            "distance": 0.5,
+            "bridge": true
+          },
+          {
+            "id": "E019",
+            "distance": 0.5,
+            "bridge": false
+          },
+          {
+            "id": "E020",
+            "distance": 0.5,
             "bridge": false
           }
         ]
       }
     },
     "place+time+knowing": {
-      "threshold": 0.27306,
+      "threshold": 0.259733,
       "neighborhoods": {
         "E001": [
           {
             "id": "E003",
-            "distance": 0.084629,
+            "distance": 0.033399,
             "bridge": false
           },
           {
             "id": "E007",
-            "distance": 0.110164,
+            "distance": 0.066723,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.227449,
+            "distance": 0.133454,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.166828,
             "bridge": false
           }
         ],
         "E002": [
           {
             "id": "E004",
-            "distance": 0.144562,
-            "bridge": false
-          },
-          {
-            "id": "E013",
-            "distance": 0.223978,
+            "distance": 0.100057,
             "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.224704,
+            "distance": 0.133451,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.25408,
+            "distance": 0.133488,
+            "bridge": false
+          },
+          {
+            "id": "E013",
+            "distance": 0.16674,
             "bridge": false
           }
         ],
         "E003": [
           {
             "id": "E007",
-            "distance": 0.055175,
+            "distance": 0.033361,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.084629,
+            "distance": 0.033399,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.213221,
+            "distance": 0.100145,
             "bridge": false
           },
           {
-            "id": "E014",
-            "distance": 0.229489,
+            "id": "E011",
+            "distance": 0.133502,
             "bridge": false
           }
         ],
         "E004": [
           {
-            "id": "E010",
-            "distance": 0.311009,
-            "bridge": true
+            "id": "E014",
+            "distance": 0.033538,
+            "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.083152,
+            "distance": 0.066688,
             "bridge": false
           },
           {
             "id": "E002",
-            "distance": 0.144562,
+            "distance": 0.100057,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.162563,
+            "distance": 0.133371,
             "bridge": false
           }
         ],
         "E005": [
           {
             "id": "E009",
-            "distance": 0.457163,
+            "distance": 0.333492,
             "bridge": true
           },
           {
             "id": "E010",
-            "distance": 0.474414,
+            "distance": 0.333515,
             "bridge": false
           },
           {
-            "id": "E014",
-            "distance": 0.524893,
+            "id": "E015",
+            "distance": 0.337596,
             "bridge": false
           }
         ],
         "E006": [
           {
             "id": "E011",
-            "distance": 0.116517,
+            "distance": 0.066731,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.066932,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.167174,
+            "distance": 0.100086,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.20328,
-            "bridge": false
-          },
-          {
-            "id": "E002",
-            "distance": 0.224704,
+            "distance": 0.100133,
             "bridge": false
           }
         ],
         "E007": [
           {
             "id": "E003",
-            "distance": 0.055175,
+            "distance": 0.033361,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.110164,
-            "bridge": false
-          },
-          {
-            "id": "E014",
-            "distance": 0.175722,
+            "distance": 0.066723,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.189924,
+            "distance": 0.066825,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.100187,
             "bridge": false
           }
         ],
         "E008": [
           {
             "id": "E011",
-            "distance": 0.187538,
+            "distance": 0.000241,
             "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.27306,
+            "distance": 0.066932,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.32484,
+            "distance": 0.100289,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.100417,
             "bridge": false
           }
         ],
         "E009": [
           {
             "id": "E005",
-            "distance": 0.457163,
+            "distance": 0.333492,
             "bridge": true
           },
           {
-            "id": "E012",
-            "distance": 0.2577,
+            "id": "E015",
+            "distance": 0.004357,
             "bridge": false
           },
           {
-            "id": "E010",
-            "distance": 0.318955,
+            "id": "E018",
+            "distance": 0.056624,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.172493,
             "bridge": false
           }
         ],
         "E010": [
           {
-            "id": "E004",
-            "distance": 0.311009,
-            "bridge": true
-          },
-          {
-            "id": "E009",
-            "distance": 0.318955,
+            "id": "E017",
+            "distance": 0.072483,
             "bridge": false
           },
           {
-            "id": "E002",
-            "distance": 0.375363,
+            "id": "E019",
+            "distance": 0.171376,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.223225,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.233443,
             "bridge": false
           }
         ],
         "E011": [
           {
+            "id": "E008",
+            "distance": 0.000241,
+            "bridge": false
+          },
+          {
             "id": "E006",
-            "distance": 0.116517,
+            "distance": 0.066731,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.139678,
+            "distance": 0.100051,
             "bridge": false
           },
           {
-            "id": "E008",
-            "distance": 0.187538,
-            "bridge": false
-          },
-          {
-            "id": "E013",
-            "distance": 0.223953,
+            "id": "E007",
+            "distance": 0.100187,
             "bridge": false
           }
         ],
         "E012": [
           {
             "id": "E013",
-            "distance": 0.112376,
+            "distance": 0.066725,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.066825,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.139678,
-            "bridge": false
-          },
-          {
-            "id": "E004",
-            "distance": 0.162563,
+            "distance": 0.100051,
             "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.167174,
+            "distance": 0.100086,
             "bridge": false
           }
         ],
         "E013": [
           {
+            "id": "E014",
+            "distance": 0.033558,
+            "bridge": false
+          },
+          {
             "id": "E004",
-            "distance": 0.083152,
+            "distance": 0.066688,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.112376,
+            "distance": 0.066725,
             "bridge": false
           },
           {
             "id": "E006",
-            "distance": 0.20328,
-            "bridge": false
-          },
-          {
-            "id": "E014",
-            "distance": 0.208234,
+            "distance": 0.100133,
             "bridge": false
           }
         ],
         "E014": [
           {
-            "id": "E007",
-            "distance": 0.175722,
-            "bridge": false
-          },
-          {
             "id": "E004",
-            "distance": 0.192639,
+            "distance": 0.033538,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.208234,
+            "distance": 0.033558,
+            "bridge": false
+          },
+          {
+            "id": "E012",
+            "distance": 0.100169,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.133488,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E009",
+            "distance": 0.004357,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.05645,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.17123,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.175133,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E023",
+            "distance": 0.596834,
+            "bridge": true
+          },
+          {
+            "id": "E020",
+            "distance": 0.141332,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.175133,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.176317,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E010",
+            "distance": 0.072483,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.151912,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.17123,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.172493,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E015",
+            "distance": 0.05645,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.056624,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.151912,
+            "bridge": false
+          },
+          {
+            "id": "E012",
+            "distance": 0.2066,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E010",
+            "distance": 0.171376,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.23725,
+            "bridge": false
+          },
+          {
+            "id": "E004",
+            "distance": 0.288112,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E016",
+            "distance": 0.141332,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.266909,
             "bridge": false
           },
           {
             "id": "E003",
-            "distance": 0.229489,
+            "distance": 0.300179,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E015",
+            "distance": 0.176279,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.179166,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.228449,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E017",
+            "distance": 0.247322,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.252811,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.371676,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E016",
+            "distance": 0.596834,
+            "bridge": true
+          },
+          {
+            "id": "E019",
+            "distance": 0.604124,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.662209,
             "bridge": false
           }
         ]
       }
     },
     "feeling+knowing": {
-      "threshold": 0.225,
+      "threshold": 0.35,
       "neighborhoods": {
         "E001": [
-          {
-            "id": "E009",
-            "distance": 0.275,
-            "bridge": true
-          },
           {
             "id": "E013",
             "distance": 0.0,
@@ -3262,6 +5390,11 @@
           },
           {
             "id": "E003",
+            "distance": 0.075,
+            "bridge": false
+          },
+          {
+            "id": "E007",
             "distance": 0.075,
             "bridge": false
           }
@@ -3329,18 +5462,18 @@
         ],
         "E005": [
           {
-            "id": "E009",
-            "distance": 0.375,
-            "bridge": true
-          },
-          {
             "id": "E010",
             "distance": 0.175,
             "bridge": false
           },
           {
-            "id": "E012",
-            "distance": 0.5,
+            "id": "E022",
+            "distance": 0.175,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.2,
             "bridge": false
           }
         ],
@@ -3407,35 +5540,40 @@
         ],
         "E009": [
           {
-            "id": "E001",
-            "distance": 0.275,
-            "bridge": true
+            "id": "E015",
+            "distance": 0.0,
+            "bridge": false
           },
           {
-            "id": "E005",
-            "distance": 0.375,
-            "bridge": true
+            "id": "E018",
+            "distance": 0.075,
+            "bridge": false
           },
           {
-            "id": "E013",
-            "distance": 0.275,
+            "id": "E017",
+            "distance": 0.175,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.175,
             "bridge": false
           }
         ],
         "E010": [
+          {
+            "id": "E022",
+            "distance": 0.0,
+            "bridge": false
+          },
           {
             "id": "E005",
             "distance": 0.175,
             "bridge": false
           },
           {
-            "id": "E002",
-            "distance": 0.4,
-            "bridge": false
-          },
-          {
-            "id": "E006",
-            "distance": 0.4,
+            "id": "E019",
+            "distance": 0.375,
             "bridge": false
           }
         ],
@@ -3524,296 +5662,692 @@
           {
             "id": "E007",
             "distance": 0.075,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E009",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.075,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.175,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.175,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E019",
+            "distance": 0.225,
+            "bridge": false
+          },
+          {
+            "id": "E020",
+            "distance": 0.225,
+            "bridge": false
+          },
+          {
+            "id": "E023",
+            "distance": 0.225,
+            "bridge": false
+          },
+          {
+            "id": "E012",
+            "distance": 0.275,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E021",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.175,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.175,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.2,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E009",
+            "distance": 0.075,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.075,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.2,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.2,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E005",
+            "distance": 0.2,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.225,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.375,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E023",
+            "distance": 0.075,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.2,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.2,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.225,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E017",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.175,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.175,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.2,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E010",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E005",
+            "distance": 0.175,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.375,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E020",
+            "distance": 0.075,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.2,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.225,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.275,
             "bridge": false
           }
         ]
       }
     },
     "place+feeling+knowing": {
-      "threshold": 0.276965,
+      "threshold": 0.271102,
       "neighborhoods": {
         "E001": [
           {
             "id": "E014",
-            "distance": 0.048702,
-            "bridge": false
-          },
-          {
-            "id": "E007",
-            "distance": 0.093497,
-            "bridge": false
-          },
-          {
-            "id": "E003",
-            "distance": 0.101296,
+            "distance": 6.3e-05,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.132968,
+            "distance": 0.000171,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.050056,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.050066,
             "bridge": false
           }
         ],
         "E002": [
           {
-            "id": "E012",
-            "distance": 0.297633,
-            "bridge": true
+            "id": "E006",
+            "distance": 0.000117,
+            "bridge": false
           },
           {
-            "id": "E006",
-            "distance": 0.091371,
+            "id": "E012",
+            "distance": 0.266706,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.337307,
+            "distance": 0.266757,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.266764,
             "bridge": false
           }
         ],
         "E003": [
           {
             "id": "E007",
-            "distance": 0.021842,
+            "distance": 2.8e-05,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.079489,
+            "distance": 0.050038,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.101296,
+            "distance": 0.050066,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.208236,
+            "distance": 0.050203,
             "bridge": false
           }
         ],
         "E004": [
           {
             "id": "E013",
-            "distance": 0.133152,
-            "bridge": false
-          },
-          {
-            "id": "E012",
-            "distance": 0.212563,
-            "bridge": false
-          },
-          {
-            "id": "E011",
-            "distance": 0.229778,
+            "distance": 0.116688,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.235233,
+            "distance": 0.116819,
+            "bridge": false
+          },
+          {
+            "id": "E014",
+            "distance": 0.116871,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.133516,
             "bridge": false
           }
         ],
         "E005": [
           {
             "id": "E010",
-            "distance": 0.257748,
+            "distance": 0.116848,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.171444,
             "bridge": false
           },
           {
             "id": "E009",
-            "distance": 0.373829,
+            "distance": 0.250159,
             "bridge": false
           },
           {
-            "id": "E014",
-            "distance": 0.44156,
+            "id": "E015",
+            "distance": 0.254263,
             "bridge": false
           }
         ],
         "E006": [
           {
-            "id": "E010",
-            "distance": 0.29813,
-            "bridge": true
+            "id": "E002",
+            "distance": 0.000117,
+            "bridge": false
           },
           {
-            "id": "E002",
-            "distance": 0.091371,
+            "id": "E010",
+            "distance": 0.266707,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.316517,
+            "distance": 0.266731,
+            "bridge": false
+          },
+          {
+            "id": "E012",
+            "distance": 0.266753,
             "bridge": false
           }
         ],
         "E007": [
           {
             "id": "E003",
-            "distance": 0.021842,
+            "distance": 2.8e-05,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.059055,
+            "distance": 0.050012,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.093497,
+            "distance": 0.050056,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.216682,
+            "distance": 0.050214,
             "bridge": false
           }
         ],
         "E008": [
           {
             "id": "E011",
-            "distance": 0.187538,
+            "distance": 0.000241,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.276965,
+            "distance": 0.066937,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.378132,
+            "distance": 0.067067,
+            "bridge": false
+          },
+          {
+            "id": "E014",
+            "distance": 0.067095,
             "bridge": false
           }
         ],
         "E009": [
           {
+            "id": "E015",
+            "distance": 0.004357,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.073291,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.122493,
+            "bridge": false
+          },
+          {
             "id": "E013",
-            "distance": 0.245612,
-            "bridge": false
-          },
-          {
-            "id": "E001",
-            "distance": 0.257931,
-            "bridge": false
-          },
-          {
-            "id": "E014",
-            "distance": 0.304262,
+            "distance": 0.183413,
             "bridge": false
           }
         ],
         "E010": [
           {
-            "id": "E006",
-            "distance": 0.29813,
-            "bridge": true
+            "id": "E005",
+            "distance": 0.116848,
+            "bridge": false
           },
           {
-            "id": "E005",
-            "distance": 0.257748,
+            "id": "E022",
+            "distance": 0.219478,
+            "bridge": false
+          },
+          {
+            "id": "E006",
+            "distance": 0.266707,
             "bridge": false
           },
           {
             "id": "E002",
-            "distance": 0.34203,
+            "distance": 0.266764,
             "bridge": false
           }
         ],
         "E011": [
           {
-            "id": "E013",
-            "distance": 0.123953,
+            "id": "E008",
+            "distance": 0.000241,
             "bridge": false
           },
           {
-            "id": "E008",
-            "distance": 0.187538,
+            "id": "E013",
+            "distance": 0.06674,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.191852,
+            "distance": 0.066828,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.221464,
+            "distance": 0.066866,
             "bridge": false
           }
         ],
         "E012": [
           {
-            "id": "E002",
-            "distance": 0.297633,
-            "bridge": true
-          },
-          {
             "id": "E013",
-            "distance": 0.195709,
-            "bridge": false
-          },
-          {
-            "id": "E004",
-            "distance": 0.212563,
+            "distance": 0.150059,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.244116,
+            "distance": 0.150121,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.150145,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.150158,
             "bridge": false
           }
         ],
         "E013": [
           {
-            "id": "E011",
-            "distance": 0.123953,
-            "bridge": false
-          },
-          {
             "id": "E001",
-            "distance": 0.132968,
-            "bridge": false
-          },
-          {
-            "id": "E004",
-            "distance": 0.133152,
+            "distance": 0.000171,
             "bridge": false
           },
           {
             "id": "E014",
-            "distance": 0.1749,
+            "distance": 0.000225,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.050203,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.050214,
             "bridge": false
           }
         ],
         "E014": [
           {
             "id": "E001",
-            "distance": 0.048702,
-            "bridge": false
-          },
-          {
-            "id": "E007",
-            "distance": 0.059055,
-            "bridge": false
-          },
-          {
-            "id": "E003",
-            "distance": 0.079489,
+            "distance": 6.3e-05,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.1749,
+            "distance": 0.000225,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.050012,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.050038,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E009",
+            "distance": 0.004357,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.073117,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.12123,
+            "bridge": false
+          },
+          {
+            "id": "E014",
+            "distance": 0.18759,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E019",
+            "distance": 0.185373,
+            "bridge": false
+          },
+          {
+            "id": "E012",
+            "distance": 0.192978,
+            "bridge": false
+          },
+          {
+            "id": "E020",
+            "distance": 0.224665,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E021",
+            "distance": 0.113484,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.12123,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.122493,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.151912,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E015",
+            "distance": 0.073117,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.073291,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.151912,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.206489,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E005",
+            "distance": 0.171444,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.185373,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.288043,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E023",
+            "distance": 0.383333,
+            "bridge": true
+          },
+          {
+            "id": "E015",
+            "distance": 0.216444,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.21698,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.224665,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E017",
+            "distance": 0.113484,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.226279,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.229166,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.261783,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E010",
+            "distance": 0.219478,
+            "bridge": false
+          },
+          {
+            "id": "E005",
+            "distance": 0.335969,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.473506,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E020",
+            "distance": 0.383333,
+            "bridge": true
+          },
+          {
+            "id": "E018",
+            "distance": 0.409683,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.413501,
             "bridge": false
           }
         ]
       }
     },
     "time+feeling+knowing": {
-      "threshold": 0.266667,
+      "threshold": 0.333333,
       "neighborhoods": {
         "E001": [
           {
@@ -3839,18 +6373,18 @@
         ],
         "E002": [
           {
-            "id": "E010",
-            "distance": 0.3,
-            "bridge": true
-          },
-          {
             "id": "E006",
             "distance": 0.133333,
             "bridge": false
           },
           {
-            "id": "E004",
-            "distance": 0.383333,
+            "id": "E022",
+            "distance": 0.266667,
+            "bridge": false
+          },
+          {
+            "id": "E010",
+            "distance": 0.3,
             "bridge": false
           }
         ],
@@ -3888,6 +6422,11 @@
             "bridge": false
           },
           {
+            "id": "E017",
+            "distance": 0.183333,
+            "bridge": false
+          },
+          {
             "id": "E012",
             "distance": 0.316667,
             "bridge": false
@@ -3900,29 +6439,34 @@
             "bridge": true
           },
           {
-            "id": "E009",
-            "distance": 0.583333,
+            "id": "E022",
+            "distance": 0.45,
             "bridge": false
           },
           {
-            "id": "E012",
-            "distance": 0.666667,
+            "id": "E019",
+            "distance": 0.466667,
             "bridge": false
           }
         ],
         "E006": [
-          {
-            "id": "E012",
-            "distance": 0.3,
-            "bridge": true
-          },
           {
             "id": "E002",
             "distance": 0.133333,
             "bridge": false
           },
           {
+            "id": "E012",
+            "distance": 0.3,
+            "bridge": false
+          },
+          {
             "id": "E008",
+            "distance": 0.333333,
+            "bridge": false
+          },
+          {
+            "id": "E011",
             "distance": 0.333333,
             "bridge": false
           }
@@ -3973,35 +6517,45 @@
         ],
         "E009": [
           {
-            "id": "E007",
-            "distance": 0.266667,
+            "id": "E015",
+            "distance": 0.0,
             "bridge": false
           },
           {
-            "id": "E008",
-            "distance": 0.266667,
+            "id": "E018",
+            "distance": 0.083333,
             "bridge": false
           },
           {
-            "id": "E011",
-            "distance": 0.266667,
+            "id": "E021",
+            "distance": 0.183333,
+            "bridge": false
+          },
+          {
+            "id": "E020",
+            "distance": 0.233333,
             "bridge": false
           }
         ],
         "E010": [
-          {
-            "id": "E002",
-            "distance": 0.3,
-            "bridge": true
-          },
           {
             "id": "E005",
             "distance": 0.45,
             "bridge": true
           },
           {
-            "id": "E006",
-            "distance": 0.433333,
+            "id": "E022",
+            "distance": 0.033333,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.25,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.3,
             "bridge": false
           }
         ],
@@ -4029,11 +6583,6 @@
         ],
         "E012": [
           {
-            "id": "E006",
-            "distance": 0.3,
-            "bridge": true
-          },
-          {
             "id": "E007",
             "distance": 0.216667,
             "bridge": false
@@ -4045,6 +6594,11 @@
           },
           {
             "id": "E003",
+            "distance": 0.25,
+            "bridge": false
+          },
+          {
+            "id": "E008",
             "distance": 0.25,
             "bridge": false
           }
@@ -4092,287 +6646,678 @@
             "distance": 0.2,
             "bridge": false
           }
-        ]
-      }
-    },
-    "place+time+feeling+knowing": {
-      "threshold": 0.285331,
-      "neighborhoods": {
-        "E001": [
+        ],
+        "E015": [
           {
-            "id": "E003",
-            "distance": 0.100972,
+            "id": "E009",
+            "distance": 0.0,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.083333,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.183333,
+            "bridge": false
+          },
+          {
+            "id": "E020",
+            "distance": 0.233333,
+            "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E020",
+            "distance": 0.216667,
+            "bridge": false
+          },
+          {
+            "id": "E012",
+            "distance": 0.25,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.316667,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.316667,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E004",
+            "distance": 0.183333,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.233333,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.266667,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.283333,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E009",
+            "distance": 0.083333,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.083333,
+            "bridge": false
+          },
+          {
+            "id": "E021",
+            "distance": 0.233333,
             "bridge": false
           },
           {
             "id": "E007",
-            "distance": 0.120123,
+            "distance": 0.25,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E010",
+            "distance": 0.25,
             "bridge": false
           },
           {
-            "id": "E014",
-            "distance": 0.211527,
+            "id": "E022",
+            "distance": 0.283333,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.366667,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E023",
+            "distance": 0.383333,
+            "bridge": true
+          },
+          {
+            "id": "E001",
+            "distance": 0.183333,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.216667,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.233333,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E009",
+            "distance": 0.183333,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.183333,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.233333,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.233333,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E010",
+            "distance": 0.033333,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.266667,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.283333,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.316667,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E020",
+            "distance": 0.383333,
+            "bridge": true
+          },
+          {
+            "id": "E018",
+            "distance": 0.466667,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.483333,
+            "bridge": false
+          }
+        ]
+      }
+    },
+    "place+time+feeling+knowing": {
+      "threshold": 0.279935,
+      "neighborhoods": {
+        "E001": [
+          {
+            "id": "E003",
+            "distance": 0.062549,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.087542,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.218889,
+            "distance": 0.125121,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.1253,
             "bridge": false
           }
         ],
         "E002": [
           {
             "id": "E006",
-            "distance": 0.168528,
+            "distance": 0.100088,
             "bridge": false
           },
           {
             "id": "E010",
-            "distance": 0.281523,
+            "distance": 0.225073,
             "bridge": false
           },
           {
             "id": "E004",
-            "distance": 0.320921,
+            "distance": 0.287543,
             "bridge": false
           }
         ],
         "E003": [
           {
             "id": "E007",
-            "distance": 0.041382,
+            "distance": 0.025021,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.100972,
-            "bridge": false
-          },
-          {
-            "id": "E014",
-            "distance": 0.209617,
+            "distance": 0.062549,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.235726,
+            "distance": 0.137626,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.137794,
             "bridge": false
           }
         ],
         "E004": [
           {
-            "id": "E013",
-            "distance": 0.149864,
+            "id": "E014",
+            "distance": 0.112653,
             "bridge": false
           },
           {
-            "id": "E014",
-            "distance": 0.23198,
+            "id": "E013",
+            "distance": 0.137516,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.141901,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.259422,
+            "distance": 0.237528,
             "bridge": false
           }
         ],
         "E005": [
           {
             "id": "E010",
-            "distance": 0.443311,
+            "distance": 0.337636,
             "bridge": true
           },
           {
-            "id": "E009",
-            "distance": 0.530372,
+            "id": "E019",
+            "distance": 0.378583,
             "bridge": false
           },
           {
-            "id": "E014",
-            "distance": 0.58117,
+            "id": "E009",
+            "distance": 0.437619,
             "bridge": false
           }
         ],
         "E006": [
           {
             "id": "E002",
-            "distance": 0.168528,
+            "distance": 0.100088,
             "bridge": false
           },
           {
             "id": "E012",
-            "distance": 0.27538,
+            "distance": 0.225065,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.287388,
+            "distance": 0.250048,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.250199,
             "bridge": false
           }
         ],
         "E007": [
           {
             "id": "E003",
-            "distance": 0.041382,
+            "distance": 0.025021,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.120123,
-            "bridge": false
-          },
-          {
-            "id": "E014",
-            "distance": 0.169291,
+            "distance": 0.087542,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.22184,
+            "distance": 0.112641,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.112812,
             "bridge": false
           }
         ],
         "E008": [
           {
             "id": "E011",
-            "distance": 0.140654,
-            "bridge": false
-          },
-          {
-            "id": "E013",
-            "distance": 0.282724,
+            "distance": 0.000181,
             "bridge": false
           },
           {
             "id": "E007",
-            "distance": 0.355797,
+            "distance": 0.112812,
+            "bridge": false
+          },
+          {
+            "id": "E013",
+            "distance": 0.125203,
+            "bridge": false
+          },
+          {
+            "id": "E001",
+            "distance": 0.1253,
             "bridge": false
           }
         ],
         "E009": [
           {
-            "id": "E013",
-            "distance": 0.259209,
+            "id": "E015",
+            "distance": 0.003268,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.079968,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.260488,
-            "bridge": false
-          },
-          {
-            "id": "E001",
-            "distance": 0.268448,
+            "distance": 0.200078,
             "bridge": false
           },
           {
             "id": "E007",
-            "distance": 0.285331,
+            "distance": 0.20011,
             "bridge": false
           }
         ],
         "E010": [
           {
             "id": "E005",
-            "distance": 0.443311,
+            "distance": 0.337636,
             "bridge": true
           },
           {
-            "id": "E002",
-            "distance": 0.281523,
+            "id": "E022",
+            "distance": 0.189608,
             "bridge": false
           },
           {
-            "id": "E006",
-            "distance": 0.348598,
+            "id": "E019",
+            "distance": 0.216032,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.225073,
             "bridge": false
           }
         ],
         "E011": [
           {
             "id": "E008",
-            "distance": 0.140654,
+            "distance": 0.000181,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.112641,
             "bridge": false
           },
           {
             "id": "E013",
-            "distance": 0.167965,
-            "bridge": false
-          },
-          {
-            "id": "E012",
-            "distance": 0.217258,
+            "distance": 0.125055,
             "bridge": false
           },
           {
             "id": "E001",
-            "distance": 0.218889,
+            "distance": 0.125121,
             "bridge": false
           }
         ],
         "E012": [
           {
             "id": "E013",
-            "distance": 0.196782,
-            "bridge": false
-          },
-          {
-            "id": "E011",
-            "distance": 0.217258,
+            "distance": 0.162544,
             "bridge": false
           },
           {
             "id": "E007",
-            "distance": 0.254943,
+            "distance": 0.162619,
             "bridge": false
           },
           {
-            "id": "E004",
-            "distance": 0.259422,
+            "id": "E011",
+            "distance": 0.187538,
+            "bridge": false
+          },
+          {
+            "id": "E003",
+            "distance": 0.187609,
             "bridge": false
           }
         ],
         "E013": [
           {
-            "id": "E004",
-            "distance": 0.149864,
-            "bridge": false
-          },
-          {
             "id": "E014",
-            "distance": 0.156175,
+            "distance": 0.025168,
             "bridge": false
           },
           {
             "id": "E011",
-            "distance": 0.167965,
+            "distance": 0.125055,
             "bridge": false
           },
           {
-            "id": "E012",
-            "distance": 0.196782,
+            "id": "E008",
+            "distance": 0.125203,
+            "bridge": false
+          },
+          {
+            "id": "E004",
+            "distance": 0.137516,
             "bridge": false
           }
         ],
         "E014": [
           {
             "id": "E013",
-            "distance": 0.156175,
+            "distance": 0.025168,
+            "bridge": false
+          },
+          {
+            "id": "E004",
+            "distance": 0.112653,
+            "bridge": false
+          },
+          {
+            "id": "E011",
+            "distance": 0.150149,
+            "bridge": false
+          },
+          {
+            "id": "E008",
+            "distance": 0.150321,
+            "bridge": false
+          }
+        ],
+        "E015": [
+          {
+            "id": "E009",
+            "distance": 0.003268,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.079838,
             "bridge": false
           },
           {
             "id": "E007",
-            "distance": 0.169291,
+            "distance": 0.203201,
             "bridge": false
           },
           {
-            "id": "E003",
-            "distance": 0.209617,
+            "id": "E011",
+            "distance": 0.203334,
             "bridge": false
+          }
+        ],
+        "E016": [
+          {
+            "id": "E012",
+            "distance": 0.194734,
+            "bridge": false
+          },
+          {
+            "id": "E020",
+            "distance": 0.218499,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.24385,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.244737,
+            "bridge": false
+          }
+        ],
+        "E017": [
+          {
+            "id": "E004",
+            "distance": 0.141901,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.213934,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.215922,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.216869,
+            "bridge": false
+          }
+        ],
+        "E018": [
+          {
+            "id": "E015",
+            "distance": 0.079838,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.079968,
+            "bridge": false
+          },
+          {
+            "id": "E007",
+            "distance": 0.204874,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.213934,
+            "bridge": false
+          }
+        ],
+        "E019": [
+          {
+            "id": "E010",
+            "distance": 0.216032,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.303604,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.33903,
+            "bridge": false
+          }
+        ],
+        "E020": [
+          {
+            "id": "E023",
+            "distance": 0.5375,
+            "bridge": true
           },
           {
             "id": "E001",
-            "distance": 0.211527,
+            "distance": 0.200182,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.218499,
+            "bridge": false
+          },
+          {
+            "id": "E015",
+            "distance": 0.237333,
+            "bridge": false
+          }
+        ],
+        "E021": [
+          {
+            "id": "E015",
+            "distance": 0.219709,
+            "bridge": false
+          },
+          {
+            "id": "E009",
+            "distance": 0.221874,
+            "bridge": false
+          },
+          {
+            "id": "E017",
+            "distance": 0.260113,
+            "bridge": false
+          },
+          {
+            "id": "E018",
+            "distance": 0.271337,
+            "bridge": false
+          }
+        ],
+        "E022": [
+          {
+            "id": "E010",
+            "distance": 0.189608,
+            "bridge": false
+          },
+          {
+            "id": "E002",
+            "distance": 0.36459,
+            "bridge": false
+          },
+          {
+            "id": "E019",
+            "distance": 0.38013,
+            "bridge": false
+          }
+        ],
+        "E023": [
+          {
+            "id": "E020",
+            "distance": 0.5375,
+            "bridge": true
+          },
+          {
+            "id": "E018",
+            "distance": 0.557262,
+            "bridge": false
+          },
+          {
+            "id": "E016",
+            "distance": 0.560126,
             "bridge": false
           }
         ]
@@ -4386,6 +7331,7 @@
       "a_to_b": false,
       "b_to_a": true,
       "near": [
+        "place",
         "knowing"
       ]
     },
@@ -4407,6 +7353,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "feeling",
         "knowing"
       ]
@@ -4426,6 +7373,7 @@
       "a_to_b": false,
       "b_to_a": true,
       "near": [
+        "place",
         "knowing"
       ]
     },
@@ -4447,6 +7395,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "feeling",
         "knowing"
@@ -4465,17 +7414,11 @@
     },
     {
       "a": "E001",
-      "b": "E010",
-      "a_to_b": false,
-      "b_to_a": true,
-      "near": []
-    },
-    {
-      "a": "E001",
       "b": "E011",
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "feeling",
         "knowing"
@@ -4487,6 +7430,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "knowing"
       ]
     },
@@ -4496,6 +7440,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "feeling",
         "knowing"
       ]
@@ -4509,6 +7454,72 @@
         "place",
         "feeling",
         "knowing"
+      ]
+    },
+    {
+      "a": "E001",
+      "b": "E015",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E001",
+      "b": "E016",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E001",
+      "b": "E017",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "feeling"
+      ]
+    },
+    {
+      "a": "E001",
+      "b": "E018",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "feeling"
+      ]
+    },
+    {
+      "a": "E001",
+      "b": "E020",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E001",
+      "b": "E021",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E001",
+      "b": "E023",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling"
       ]
     },
     {
@@ -4528,6 +7539,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "feeling"
       ]
     },
@@ -4537,6 +7549,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "feeling",
         "knowing"
       ]
@@ -4547,6 +7560,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "knowing"
       ]
     },
@@ -4565,6 +7579,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "feeling"
       ]
@@ -4606,9 +7621,46 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "knowing"
       ]
+    },
+    {
+      "a": "E002",
+      "b": "E017",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E002",
+      "b": "E019",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E002",
+      "b": "E022",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E002",
+      "b": "E023",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": []
     },
     {
       "a": "E003",
@@ -4616,6 +7668,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "knowing"
       ]
     },
@@ -4646,6 +7699,7 @@
       "a_to_b": true,
       "b_to_a": false,
       "near": [
+        "place",
         "time",
         "feeling",
         "knowing"
@@ -4657,6 +7711,7 @@
       "a_to_b": true,
       "b_to_a": false,
       "near": [
+        "place",
         "time",
         "feeling"
       ]
@@ -4667,6 +7722,7 @@
       "a_to_b": true,
       "b_to_a": false,
       "near": [
+        "place",
         "time",
         "feeling",
         "knowing"
@@ -4678,6 +7734,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "knowing"
       ]
@@ -4688,6 +7745,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "feeling",
         "knowing"
       ]
@@ -4704,11 +7762,59 @@
       ]
     },
     {
+      "a": "E003",
+      "b": "E016",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E003",
+      "b": "E018",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E003",
+      "b": "E020",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E003",
+      "b": "E021",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E003",
+      "b": "E023",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling"
+      ]
+    },
+    {
       "a": "E004",
       "b": "E006",
       "a_to_b": false,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "knowing"
       ]
@@ -4719,6 +7825,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "knowing"
       ]
     },
@@ -4728,6 +7835,7 @@
       "a_to_b": true,
       "b_to_a": false,
       "near": [
+        "place",
         "feeling",
         "knowing"
       ]
@@ -4735,7 +7843,7 @@
     {
       "a": "E004",
       "b": "E009",
-      "a_to_b": true,
+      "a_to_b": false,
       "b_to_a": true,
       "near": [
         "place",
@@ -4745,7 +7853,7 @@
     {
       "a": "E004",
       "b": "E010",
-      "a_to_b": true,
+      "a_to_b": false,
       "b_to_a": true,
       "near": [
         "place",
@@ -4791,9 +7899,47 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "feeling",
         "knowing"
+      ]
+    },
+    {
+      "a": "E004",
+      "b": "E017",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E004",
+      "b": "E019",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E004",
+      "b": "E021",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling"
+      ]
+    },
+    {
+      "a": "E004",
+      "b": "E022",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time"
       ]
     },
     {
@@ -4802,6 +7948,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "feeling"
       ]
     },
@@ -4820,6 +7967,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "knowing"
       ]
     },
@@ -4829,6 +7977,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "feeling",
         "knowing"
       ]
@@ -4838,7 +7987,9 @@
       "b": "E012",
       "a_to_b": true,
       "b_to_a": true,
-      "near": []
+      "near": [
+        "place"
+      ]
     },
     {
       "a": "E005",
@@ -4847,6 +7998,68 @@
       "b_to_a": true,
       "near": [
         "place"
+      ]
+    },
+    {
+      "a": "E005",
+      "b": "E015",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E005",
+      "b": "E016",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": []
+    },
+    {
+      "a": "E005",
+      "b": "E017",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E005",
+      "b": "E018",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E005",
+      "b": "E019",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling"
+      ]
+    },
+    {
+      "a": "E005",
+      "b": "E021",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E005",
+      "b": "E022",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling",
+        "knowing"
       ]
     },
     {
@@ -4855,17 +8068,9 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "knowing"
-      ]
-    },
-    {
-      "a": "E006",
-      "b": "E009",
-      "a_to_b": true,
-      "b_to_a": false,
-      "near": [
-        "time"
       ]
     },
     {
@@ -4906,18 +8111,36 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "knowing"
       ]
     },
     {
       "a": "E006",
-      "b": "E014",
+      "b": "E018",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E006",
+      "b": "E019",
       "a_to_b": false,
       "b_to_a": true,
       "near": [
-        "time",
-        "knowing"
+        "feeling"
+      ]
+    },
+    {
+      "a": "E006",
+      "b": "E022",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling"
       ]
     },
     {
@@ -4926,6 +8149,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "feeling",
         "knowing"
@@ -4937,6 +8161,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "feeling"
       ]
@@ -4947,6 +8172,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "feeling",
         "knowing"
@@ -4958,6 +8184,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "knowing"
       ]
@@ -4968,6 +8195,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "feeling",
         "knowing"
       ]
@@ -4984,62 +8212,192 @@
       ]
     },
     {
-      "a": "E008",
-      "b": "E009",
-      "a_to_b": true,
-      "b_to_a": true,
-      "near": [
-        "time",
-        "feeling"
-      ]
-    },
-    {
-      "a": "E008",
-      "b": "E010",
-      "a_to_b": true,
-      "b_to_a": false,
-      "near": []
-    },
-    {
-      "a": "E008",
-      "b": "E011",
-      "a_to_b": true,
-      "b_to_a": true,
-      "near": [
-        "time",
-        "feeling",
-        "knowing"
-      ]
-    },
-    {
-      "a": "E008",
-      "b": "E012",
-      "a_to_b": true,
-      "b_to_a": true,
-      "near": [
-        "time",
-        "knowing"
-      ]
-    },
-    {
-      "a": "E008",
-      "b": "E013",
-      "a_to_b": true,
-      "b_to_a": true,
-      "near": [
-        "time",
-        "feeling",
-        "knowing"
-      ]
-    },
-    {
-      "a": "E008",
-      "b": "E014",
+      "a": "E007",
+      "b": "E015",
       "a_to_b": false,
       "b_to_a": true,
       "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E007",
+      "b": "E016",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E007",
+      "b": "E018",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E007",
+      "b": "E020",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E007",
+      "b": "E021",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E007",
+      "b": "E023",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E009",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "place",
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E010",
+      "a_to_b": true,
+      "b_to_a": false,
+      "near": [
+        "place"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E011",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "place",
+        "time",
         "feeling",
         "knowing"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E012",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "place",
+        "time",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E013",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "place",
+        "time",
+        "feeling",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E014",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E015",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E016",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E017",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "feeling"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E018",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E020",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E021",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E008",
+      "b": "E023",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "feeling"
       ]
     },
     {
@@ -5048,6 +8406,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "knowing"
       ]
     },
@@ -5057,6 +8416,7 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "feeling"
       ]
@@ -5088,7 +8448,79 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "feeling"
+      ]
+    },
+    {
+      "a": "E009",
+      "b": "E015",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E009",
+      "b": "E016",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E009",
+      "b": "E017",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E009",
+      "b": "E018",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E009",
+      "b": "E020",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E009",
+      "b": "E021",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E009",
+      "b": "E022",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "knowing"
       ]
     },
     {
@@ -5111,11 +8543,60 @@
     },
     {
       "a": "E010",
-      "b": "E014",
+      "b": "E015",
       "a_to_b": true,
-      "b_to_a": false,
+      "b_to_a": true,
       "near": [
-        "time"
+        "knowing"
+      ]
+    },
+    {
+      "a": "E010",
+      "b": "E017",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E010",
+      "b": "E018",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E010",
+      "b": "E019",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E010",
+      "b": "E021",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E010",
+      "b": "E022",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling",
+        "knowing"
       ]
     },
     {
@@ -5147,8 +8628,48 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "feeling",
         "knowing"
+      ]
+    },
+    {
+      "a": "E011",
+      "b": "E015",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E011",
+      "b": "E016",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E011",
+      "b": "E018",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E011",
+      "b": "E020",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
       ]
     },
     {
@@ -5168,8 +8689,28 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "knowing"
+      ]
+    },
+    {
+      "a": "E012",
+      "b": "E016",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E012",
+      "b": "E018",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time"
       ]
     },
     {
@@ -5178,10 +8719,344 @@
       "a_to_b": true,
       "b_to_a": true,
       "near": [
+        "place",
         "time",
         "feeling",
         "knowing"
       ]
+    },
+    {
+      "a": "E013",
+      "b": "E015",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E013",
+      "b": "E017",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E013",
+      "b": "E023",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "feeling"
+      ]
+    },
+    {
+      "a": "E014",
+      "b": "E015",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling"
+      ]
+    },
+    {
+      "a": "E014",
+      "b": "E017",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E014",
+      "b": "E018",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E014",
+      "b": "E020",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "feeling"
+      ]
+    },
+    {
+      "a": "E015",
+      "b": "E016",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E015",
+      "b": "E017",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E015",
+      "b": "E018",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E015",
+      "b": "E020",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E015",
+      "b": "E021",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E015",
+      "b": "E022",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E016",
+      "b": "E017",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": []
+    },
+    {
+      "a": "E016",
+      "b": "E018",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E016",
+      "b": "E019",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E016",
+      "b": "E020",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E016",
+      "b": "E021",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E016",
+      "b": "E023",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E017",
+      "b": "E018",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E017",
+      "b": "E019",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "time"
+      ]
+    },
+    {
+      "a": "E017",
+      "b": "E021",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E017",
+      "b": "E022",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E018",
+      "b": "E019",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": []
+    },
+    {
+      "a": "E018",
+      "b": "E020",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling"
+      ]
+    },
+    {
+      "a": "E018",
+      "b": "E021",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E018",
+      "b": "E022",
+      "a_to_b": false,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E018",
+      "b": "E023",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling"
+      ]
+    },
+    {
+      "a": "E019",
+      "b": "E020",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E019",
+      "b": "E022",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E019",
+      "b": "E023",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E020",
+      "b": "E021",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "time",
+        "feeling"
+      ]
+    },
+    {
+      "a": "E020",
+      "b": "E022",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": []
+    },
+    {
+      "a": "E020",
+      "b": "E023",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "feeling",
+        "knowing"
+      ]
+    },
+    {
+      "a": "E021",
+      "b": "E022",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": [
+        "knowing"
+      ]
+    },
+    {
+      "a": "E021",
+      "b": "E023",
+      "a_to_b": true,
+      "b_to_a": true,
+      "near": []
     }
   ]
 }

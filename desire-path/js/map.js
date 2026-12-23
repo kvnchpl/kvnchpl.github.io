@@ -94,29 +94,96 @@ function bindEncounterPreview(marker, text) {
   });
 }
 
+// Use the closest copy of a longitude, rather than spanning the entire map
+// when two encounters sit on opposite sides of the antimeridian.
+export function longitudeNear(longitude, reference) {
+  return reference + ((longitude - reference + 180) % 360 + 360) % 360 - 180;
+}
+
 export function createEncounterMap(element, settings, onNavigate, onWarning = () => {}, onResetAvailabilityChange = () => {}) {
   element.querySelector(".map-fallback")?.remove();
-  const map = L.map(element, { zoomControl: false, attributionControl: false, maxZoom: settings.map.maximum_zoom });
-  fetch(settings.map.coastline)
-    .then((response) => {
+  // Geographic projection keeps the full latitude range (including the poles).
+  const map = L.map(element, {
+    crs: L.CRS.EPSG4326,
+    zoomControl: false,
+    attributionControl: false,
+    minZoom: -2,
+    maxZoom: settings.map.maximum_zoom,
+    maxBounds: [[-90, -540], [90, 540]],
+    maxBoundsViscosity: 0.85,
+  });
+
+  // Three lightweight vector copies cover the central world and its neighbors.
+  // Keep coastline geometry in one non-interactive path per copy, not a layer
+  // per line. The existing local detail replaces the coarse layer near NYC.
+  const coastPane = map.createPane("coastline");
+  coastPane.style.zIndex = "350";
+  coastPane.style.pointerEvents = "none";
+  let worldCoast = null;
+  let localCoast = null;
+  let mapReady = false;
+  const coastlineOptions = { pane: "coastline", interactive: false, color: "#999999", opacity: 0.44, weight: 0.8 };
+
+  function coastlineLayer(geojson) {
+    const lines = geojson.features.flatMap(({geometry}) =>
+      geometry.type === "MultiLineString" ? geometry.coordinates : [geometry.coordinates]
+    );
+    return L.layerGroup([-360, 0, 360].map(offset => L.polyline(
+      lines.map(line => line.map(([longitude, latitude]) => [latitude, longitude + offset])),
+      coastlineOptions,
+    )));
+  }
+
+  function updateCoastline() {
+    if (!mapReady) return;
+    const center = map.getCenter();
+    const longitude = longitudeNear(center.lng, 0);
+    const showLocal = localCoast && map.getZoom() >= 8 &&
+      center.lat >= 40 && center.lat <= 41.32 && longitude >= -74.3 && longitude <= -72.5;
+    if (worldCoast) {
+      if (showLocal) worldCoast.remove();
+      else if (!map.hasLayer(worldCoast)) worldCoast.addTo(map);
+    }
+    if (localCoast) {
+      if (showLocal && !map.hasLayer(localCoast)) localCoast.addTo(map);
+      else if (!showLocal) localCoast.remove();
+    }
+  }
+
+  async function loadCoastline(path, local) {
+    try {
+      const response = await fetch(path);
       if (!response.ok) throw new Error("Could not load the coastline");
-      return response.json();
-    })
-    .then((coastline) => {
-      L.geoJSON(coastline, {
-        interactive: false,
-        style: { color: "#999999", opacity: 0.44, weight: 0.8 },
-      }).addTo(map).bringToBack();
-    })
-    .catch((error) => {
+      const coastline = coastlineLayer(await response.json());
+      if (local) localCoast = coastline;
+      else worldCoast = coastline;
+      updateCoastline();
+    } catch (error) {
       console.warn(error);
       onWarning("The coastline could not be loaded; encounter paths remain available.");
-    });
+    }
+  }
+  loadCoastline(settings.map.world_coastline, false);
+  loadCoastline(settings.map.coastline, true);
+  map.whenReady(() => { mapReady = true; updateCoastline(); });
+  map.on("moveend zoomend", updateCoastline);
   const layer = L.layerGroup().addTo(map);
   const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   let touchPreviewMarker = null;
-  let hasFit = false;
   let visibleBounds = null;
+  let visiblePoints = [];
+  const overlapPanel = document.querySelector("#overlap-paths");
+  const overlapList = document.querySelector("#overlap-list");
+
+  function updateOverlap() {
+    if (!mapReady || !overlapPanel) return;
+    const points = visiblePoints.map(latLng => map.latLngToContainerPoint(latLng));
+    const overlap = points.some((point, index) =>
+      points.slice(index + 1).some(other => point.distanceTo(other) < 36)
+    );
+    overlapPanel.hidden = !overlap;
+    if (!overlap) overlapPanel.open = false;
+  }
 
   function resetViewIsAvailable() {
     if (!visibleBounds?.isValid()) return false;
@@ -138,7 +205,7 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
     map.fitBounds(visibleBounds.pad(0.28), { maxZoom: 11, animate });
   }
 
-  map.on("moveend zoomend", updateResetAvailability);
+  map.on("moveend zoomend", () => { updateResetAvailability(); updateOverlap(); });
 
   map.on("click", () => {
     touchPreviewMarker?.closeTooltip();
@@ -150,7 +217,18 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
     touchPreviewMarker = null;
     const color = activePathColor(options.dimensions || []);
     element.style.setProperty("--active-path-color", color);
-    const currentLatLng = L.latLng(current.place[1], current.place[0]);
+    const centerLongitude = current.place[0];
+    const coordinate = encounter => L.latLng(encounter.place[1], longitudeNear(encounter.place[0], centerLongitude));
+    const currentLatLng = coordinate(current);
+    // Debug/traversed paths can cross the seam between the displayed copies.
+    // Draw both visible halves in this case, each with the shorter longitude span.
+    function pathSegments(left, right) {
+      const a = coordinate(left), b = coordinate(right);
+      const nearB = longitudeNear(b.lng, a.lng);
+      if (Math.abs(nearB - b.lng) < 1e-8) return [[a, b]];
+      const offset = b.lng - nearB;
+      return [[a, L.latLng(b.lat, nearB)], [L.latLng(a.lat, a.lng + offset), b]];
+    }
     const visibleLatLngs = [currentLatLng];
     const visibleIds = new Set([current.id, ...neighbors.map(({ id }) => id)]);
 
@@ -158,9 +236,7 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
       options.traversedPaths.forEach(({ a, b }) => {
         const left = encounterById.get(a);
         const right = encounterById.get(b);
-        const leftLatLng = L.latLng(left.place[1], left.place[0]);
-        const rightLatLng = L.latLng(right.place[1], right.place[0]);
-        L.polyline([leftLatLng, rightLatLng], {
+        L.polyline(pathSegments(left, right), {
           color: dimensionColors.neutral,
           dashArray: "3 6",
           interactive: false,
@@ -177,7 +253,7 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
         const right = encounterById.get(b);
         const pathColor = dimensionalPathColor(pair.near);
         const debuggingPath = L.polyline(
-          [L.latLng(left.place[1], left.place[0]), L.latLng(right.place[1], right.place[0])],
+          pathSegments(left, right),
           { color: pathColor, opacity: 0.32, weight: 0.9, interactive: false },
         );
         addArrowheads(debuggingPath, {
@@ -196,7 +272,7 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
         : new Set(options.traversedPaths.flatMap(({ a, b }) => [a, b]));
       contextIds.forEach((id) => {
         const encounter = encounterById.get(id);
-        const latLng = L.latLng(encounter.place[1], encounter.place[0]);
+        const latLng = coordinate(encounter);
         visibleLatLngs.push(latLng);
         if (visibleIds.has(id)) return;
         const marker = L.marker(latLng, {
@@ -209,9 +285,20 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
       });
     }
 
+    visiblePoints = [currentLatLng, ...neighbors.map(({id}) => coordinate(encounterById.get(id)))];
+    if (overlapList) {
+      overlapList.replaceChildren(...neighbors.map(({id}) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = encounterById.get(id).title;
+        button.addEventListener("click", () => onNavigate(id));
+        return button;
+      }));
+      overlapPanel.open = false;
+    }
     neighbors.forEach(({ id, bridge }) => {
       const neighbor = encounterById.get(id);
-      const latLng = L.latLng(neighbor.place[1], neighbor.place[0]);
+      const latLng = coordinate(neighbor);
       visibleLatLngs.push(latLng);
       const visiblePath = L.polyline(
         [currentLatLng, latLng],
@@ -255,14 +342,13 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
     addNodeId(currentMarker, current.id, options.showNodeIds, layer);
 
     const bounds = L.latLngBounds(visibleLatLngs);
+    const changed = !visibleBounds || !visibleBounds.equals(bounds);
     visibleBounds = bounds;
-    if (!hasFit) {
-      fitVisibleBounds();
-      hasFit = true;
-    } else {
-      map.panInsideBounds(bounds.pad(0.18), { animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches });
-      updateResetAvailability();
-    }
+    // Refit when the landscape changes scale, rather than panning at the old
+    // zoom and stranding a newly reachable encounter on another continent.
+    if (changed) fitVisibleBounds();
+    updateResetAvailability();
+    updateOverlap();
   }
 
   function resetView() {
