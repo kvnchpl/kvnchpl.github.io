@@ -272,7 +272,6 @@ input {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.25rem 1.35rem;
-  position: relative;
   border-top: 1px solid var(--line);
 }
 
@@ -474,10 +473,10 @@ input[name="dimension"][value="knowing"] {
 
 .control-menu {
   position: absolute;
-  left: 0;
+  left: 0.65rem;
   bottom: calc(100% + 0.5rem);
   z-index: 1;
-  width: min(24rem, 100%);
+  width: min(24rem, calc(100% - 1.3rem));
   max-height: min(50dvh, 22rem);
   overflow-y: auto;
   padding: 0.8rem 1rem;
@@ -687,14 +686,15 @@ input[name="dimension"][value="knowing"] {
 
   .landscape {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(12rem, 1fr);
+    grid-template-rows: max-content minmax(12rem, 1fr);
     gap: 0.75rem;
-    min-height: calc(var(--mobile-map-height) + 20rem);
+    min-height: min-content;
     margin-bottom: 1rem;
   }
 
   .map-window {
     grid-template-rows: var(--mobile-map-height) auto;
+    min-height: min-content;
   }
 
   .map-toolbar {
@@ -808,9 +808,6 @@ input[name="dimension"][value="knowing"] {
     --mobile-map-height: 28dvh;
   }
 
-  .landscape {
-    min-height: calc(var(--mobile-map-height) + 20rem);
-  }
 }
 
 @media (max-width: 600px) {

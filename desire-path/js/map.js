@@ -143,12 +143,12 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
     const showLocal = localCoast && map.getZoom() >= 8 &&
       center.lat >= 40 && center.lat <= 41.32 && longitude >= -74.3 && longitude <= -72.5;
     if (worldCoast) {
-      if (showLocal) worldCoast.remove();
-      else if (!map.hasLayer(worldCoast)) worldCoast.addTo(map);
+      if (showLocal && map.hasLayer(worldCoast)) worldCoast.remove();
+      else if (!showLocal && !map.hasLayer(worldCoast)) worldCoast.addTo(map);
     }
     if (localCoast) {
       if (showLocal && !map.hasLayer(localCoast)) localCoast.addTo(map);
-      else if (!showLocal) localCoast.remove();
+      else if (!showLocal && map.hasLayer(localCoast)) localCoast.remove();
     }
   }
 
@@ -168,7 +168,9 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
   loadCoastline(settings.map.world_coastline, false);
   loadCoastline(settings.map.coastline, true);
   map.whenReady(() => { mapReady = true; updateCoastline(); });
-  map.on("moveend zoomend", updateCoastline);
+  // During a camera flight, switch scale at the threshold rather than
+  // retaining the tiny NYC outline until the final moveend.
+  map.on("move zoom", updateCoastline);
   const layer = L.layerGroup().addTo(map);
   const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   let touchPreviewMarker = null;
