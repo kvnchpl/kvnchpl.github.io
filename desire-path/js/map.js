@@ -173,19 +173,6 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
   const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   let touchPreviewMarker = null;
   let visibleBounds = null;
-  let visiblePoints = [];
-  const overlapPanel = document.querySelector("#overlap-paths");
-  const overlapList = document.querySelector("#overlap-list");
-
-  function updateOverlap() {
-    if (!mapReady || !overlapPanel) return;
-    const points = visiblePoints.map(latLng => map.latLngToContainerPoint(latLng));
-    const overlap = points.some((point, index) =>
-      points.slice(index + 1).some(other => point.distanceTo(other) < 36)
-    );
-    overlapPanel.hidden = !overlap;
-    if (!overlap) overlapPanel.open = false;
-  }
 
   function paddedVisibleBounds() {
     // Smaller relative padding for continental/world-scale neighborhoods
@@ -215,7 +202,7 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
     map.fitBounds(paddedVisibleBounds(), { maxZoom: 11, animate });
   }
 
-  map.on("moveend zoomend", () => { updateResetAvailability(); updateOverlap(); });
+  map.on("moveend zoomend", updateResetAvailability);
 
   map.on("click", () => {
     touchPreviewMarker?.closeTooltip();
@@ -295,17 +282,6 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
       });
     }
 
-    visiblePoints = [currentLatLng, ...neighbors.map(({id}) => coordinate(encounterById.get(id)))];
-    if (overlapList) {
-      overlapList.replaceChildren(...neighbors.map(({id}) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = encounterById.get(id).title;
-        button.addEventListener("click", () => onNavigate(id));
-        return button;
-      }));
-      overlapPanel.open = false;
-    }
     neighbors.forEach(({ id, bridge }) => {
       const neighbor = encounterById.get(id);
       const latLng = coordinate(neighbor);
@@ -354,11 +330,10 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
     const bounds = L.latLngBounds(visibleLatLngs);
     const changed = !visibleBounds || !visibleBounds.equals(bounds);
     visibleBounds = bounds;
-    // Refit when the landscape changes scale, rather than panning at the old
-    // zoom and stranding a newly reachable encounter on another continent.
-    if (changed) fitVisibleBounds();
+    // Always refit on arrival, even when the next neighborhood has identical
+    // bounds. Dimension/context changes still refit when their extent changes.
+    if (options.resetOnArrival || changed) fitVisibleBounds();
     updateResetAvailability();
-    updateOverlap();
   }
 
   function resetView() {

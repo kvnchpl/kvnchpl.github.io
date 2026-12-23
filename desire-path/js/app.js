@@ -167,6 +167,7 @@ async function start() {
     }
     renderEncounterDetails(current);
     map.render(current, neighbors, encounterById, {
+      resetOnArrival: replaceEncounter,
       allPaths: navigation.possible_paths,
       dimensions,
       showAllNodes: elements.optionsShowAll.checked,
