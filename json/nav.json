@@ -28,7 +28,7 @@
         "href": "https://www.are.na/8o_8x8x8x8_o8",
         "collection": false,
         "external": true,
-        "newTab": false,
+        "newTab": true,
         "label": "thoughts",
         "navBar": true,
         "homePage": true,
