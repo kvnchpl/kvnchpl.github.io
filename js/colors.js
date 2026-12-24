@@ -36,12 +36,11 @@ let colorState = readColorState() || new Map();
 const serializedState = () => JSON.stringify([...colorState].map(([color, geometry]) => [color, ...geometry]));
 function updateNavigationLinks() {
     if (!colorState.size) return;
-    // Only shared navigation and the identity carry state across domains.
-    // Reading/listening links and individual work/post links stay untouched.
-    for (const link of document.querySelectorAll('.site-nav a, .site-identity a, .home-thoughts a')) {
+    // Only links back to the portfolio can restore the composition.
+    for (const link of document.querySelectorAll('.site-nav a, .site-identity a')) {
         try {
             const url = new URL(link.href, location.href);
-            if (!['http:', 'https:'].includes(url.protocol) || url.origin === location.origin) continue;
+            if (url.origin !== 'https://kvnchpl.com' || url.origin === location.origin) continue;
             url.hash = 'colors=' + encodeURIComponent(serializedState());
             link.href = url.href;
         } catch { /* An incomplete theme link should not affect the artwork. */ }
