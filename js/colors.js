@@ -3,9 +3,10 @@ const initializedPalettes = new WeakMap();
 const paletteViews = new Set();
 const storageKey = 'kvn-color-composition';
 const allowedColors = new Set(['#000000', '#ffffff', '#ff0000', '#00ff00', '#0000ff', '#00ffff', '#ff00ff', '#ffff00']);
+const chromaticColors = [...allowedColors].filter(color => color !== '#000000' && color !== '#ffffff');
 
 function parseColorState(value) {
-    if (!Array.isArray(value) || value.length > 8) return null;
+    if (!Array.isArray(value) || value.length < 1 || value.length > 8) return null;
     const restored = new Map();
     for (const rectangle of value) {
         if (!Array.isArray(rectangle) || rectangle.length !== 5) return null;
@@ -35,6 +36,7 @@ function readColorState() {
 let colorState = readColorState() || new Map([['#0000ff', randomGeometry()]]);
 const serializedState = () => JSON.stringify([...colorState].map(([color, geometry]) => [color, ...geometry]));
 function updateNavigationLinks() {
+    if (!colorState.size) return;
     // Only links back to the portfolio can restore the composition.
     for (const link of document.querySelectorAll('.site-nav a, .site-identity a')) {
         try {
@@ -63,6 +65,19 @@ function toggleColor(color) {
     if (colorState.has(color) && colorState.size > 1) colorState.delete(color);
     else colorState.set(color, randomGeometry());
     publishColorState();
+}
+
+function randomizeColor(color) {
+    const unused = chromaticColors.filter(next => next !== color && !colorState.has(next));
+    const choices = unused.length ? unused : chromaticColors.filter(next => next !== color);
+    const nextColor = choices[Math.floor(Math.random() * choices.length)];
+    const geometry = randomGeometry();
+    // Prefer an unused color. With a full palette, swap colors rather than
+    // overwriting another rectangle or dropping one from the composition.
+    colorState = new Map([...colorState].map(([key, existing]) =>
+        key === color ? [nextColor, geometry] : key === nextColor ? [color, existing] : [key, existing]));
+    publishColorState();
+    return nextColor;
 }
 
 function moveColor(color, x, y) {
@@ -148,19 +163,19 @@ export function initColorPalette(composition) {
                 rectangle = document.createElement('button');
                 rectangle.type = 'button';
                 rectangle.className = 'color-rectangle';
+                // The teasing × deliberately randomizes the rectangle instead of closing it.
                 const marker = document.createElement('span');
                 marker.className = 'rectangle-close';
                 marker.textContent = 'x';
                 marker.setAttribute('aria-hidden', 'true');
                 rectangle.append(marker);
-                rectangle.setAttribute('aria-description', 'Drag to move, or use the arrow keys. Activate to close.');
+                rectangle.setAttribute('aria-description', 'Drag to move, or use the arrow keys. Activate to randomize its color, size and position.');
                 const dragged = enableRectangleDragging(rectangle, rectangleLayer, color);
                 rectangle.addEventListener('click', event => {
                     if (dragged(event)) return;
                     if (event.detail > 0) rectangle.blur();
-                    colorState.delete(color);
-                    publishColorState();
-                    if (event.detail === 0) swatches.find(button => button.dataset.color === color)?.focus();
+                    const nextColor = randomizeColor(color);
+                    if (event.detail === 0) rectangles.get(nextColor)?.focus();
                 });
                 rectangles.set(color, rectangle);
                 rectangleLayer.append(rectangle);
@@ -171,7 +186,7 @@ export function initColorPalette(composition) {
         swatches.forEach(button => {
             const color = button.dataset.color;
             button.setAttribute('aria-pressed', String(colorState.has(color)));
-            rectangles.get(color)?.setAttribute('aria-label', `close ${button.getAttribute('aria-label')} rectangle`);
+            rectangles.get(color)?.setAttribute('aria-label', `randomize ${button.getAttribute('aria-label')} rectangle`);
         });
     }
     swatches.forEach(button => button.addEventListener('click', () => toggleColor(button.dataset.color)));
