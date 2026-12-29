@@ -12,24 +12,24 @@
         "format": null
     },
     {
-        "title": "collection",
+        "title": "works",
         "href": "/?view=collection",
         "collection": true,
         "external": false,
         "newTab": false,
-        "label": "collection",
+        "label": "works",
         "navBar": true,
         "homePage": true,
         "metaName": "projects-data",
         "format": null
     },
     {
-        "title": "thoughts",
+        "title": "collection",
         "href": "https://www.are.na/8o_8x8x8x8_o8",
         "collection": false,
         "external": true,
         "newTab": true,
-        "label": "thoughts",
+        "label": "collection",
         "navBar": true,
         "homePage": true,
         "metaName": null,

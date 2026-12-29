@@ -54,7 +54,7 @@ import {saveCollectionPosition, readCollectionPosition, saveWorkReturn} from "./
             if (active && !dialog.open) dialog.showModal();
         }
         document.documentElement.classList.toggle('site-view-open', collectionView.open || Boolean(unlistedView?.open) || aboutView.open);
-        document.title = {home: 'KEVIN CUNANAN CHAPPELLE', collection: 'COLLECTION', unlisted: 'UNLISTED', about: 'ABOUT'}[view];
+        document.title = {home: 'KEVIN CUNANAN CHAPPELLE', collection: 'WORKS', unlisted: 'UNLISTED', about: 'ABOUT'}[view];
         workItems.forEach(item => {
             item.hidden = (selectedCategory !== 'all' && item.dataset.category !== selectedCategory)
                 || (selectedTag !== null && !item.dataset.tags.split(' ').includes(selectedTag));
@@ -89,7 +89,7 @@ import {saveCollectionPosition, readCollectionPosition, saveWorkReturn} from "./
                 workItems.find(item => item.id === url.hash.slice(1) && !item.hidden && activeCollection.contains(item))?.scrollIntoView({block: 'center'});
             }
         }
-        if (announce) announcement.textContent = ['collection','unlisted'].includes(view) ? `${selectedCategory} collection${selectedTag ? `, #${selectedTag}` : ''}, ${visibleCount} works` : view;
+        if (announce) announcement.textContent = ['collection','unlisted'].includes(view) ? `${view === 'unlisted' ? 'unlisted works' : 'works'}, ${selectedCategory}${selectedTag ? `, #${selectedTag}` : ''}, ${visibleCount} works` : view;
     }
     function navigate(destination, restorePosition = false) {
         rememberPosition();
