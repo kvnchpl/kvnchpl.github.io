@@ -4,16 +4,16 @@ const pathStyle = {
 };
 
 const dimensionColors = {
-  place: "#b8bbb5",
-  time: "#a9544f",
-  feeling: "#c4a447",
-  knowing: "#536f8f",
-  "feeling+time": "#b66f3d",
-  "knowing+time": "#785f79",
-  "feeling+knowing": "#697c5a",
-  "feeling+knowing+time": "#4f514e",
-  all: "#252724",
-  neutral: "#858984",
+  place: "#bbbbbb",
+  time: "#ff7770",
+  feeling: "#ffd45a",
+  knowing: "#729dff",
+  "feeling+time": "#ff9a54",
+  "knowing+time": "#cf93e6",
+  "feeling+knowing": "#8acb83",
+  "feeling+knowing+time": "#b5b5b5",
+  all: "#ffffff",
+  neutral: "#969696",
 };
 
 export function activePathColor(dimensions) {
@@ -94,51 +94,155 @@ function bindEncounterPreview(marker, text) {
   });
 }
 
+// Use the closest copy of a longitude, rather than spanning the entire map
+// when two encounters sit on opposite sides of the antimeridian.
+export function longitudeNear(longitude, reference) {
+  return reference + ((longitude - reference + 180) % 360 + 360) % 360 - 180;
+}
+
 export function createEncounterMap(element, settings, onNavigate, onWarning = () => {}, onResetAvailabilityChange = () => {}) {
   element.querySelector(".map-fallback")?.remove();
-  const map = L.map(element, { zoomControl: false, attributionControl: false, maxZoom: settings.map.maximum_zoom });
-  fetch(settings.map.coastline)
-    .then((response) => {
+  // Geographic projection keeps the full latitude range (including the poles).
+  const map = L.map(element, {
+    crs: L.CRS.EPSG4326,
+    zoomControl: false,
+    attributionControl: false,
+    minZoom: -2,
+    zoomSnap: 0.25,
+    zoomDelta: 0.5,
+    maxZoom: settings.map.maximum_zoom,
+    maxBounds: [[-90, -540], [90, 540]],
+    maxBoundsViscosity: 0.85,
+  });
+
+  // Three lightweight vector copies cover the central world and its neighbors.
+  // Keep coastline geometry in one non-interactive path per copy, not a layer
+  // per line. The existing local detail replaces the coarse layer near NYC.
+  const coastPane = map.createPane("coastline");
+  coastPane.style.zIndex = "350";
+  coastPane.style.pointerEvents = "none";
+  let worldCoast = null;
+  let localCoast = null;
+  let mapReady = false;
+  const coastlineOptions = { pane: "coastline", interactive: false, color: "#999999", opacity: 0.44, weight: 0.8 };
+
+  function coastlineLayer(geojson) {
+    const lines = geojson.features.flatMap(({geometry}) =>
+      geometry.type === "MultiLineString" ? geometry.coordinates : [geometry.coordinates]
+    );
+    return L.layerGroup([-360, 0, 360].map(offset => L.polyline(
+      lines.map(line => line.map(([longitude, latitude]) => [latitude, longitude + offset])),
+      coastlineOptions,
+    )));
+  }
+
+  function updateCoastline() {
+    if (!mapReady) return;
+    const center = map.getCenter();
+    const longitude = longitudeNear(center.lng, 0);
+    const showLocal = localCoast && map.getZoom() >= 8 &&
+      center.lat >= 40 && center.lat <= 41.32 && longitude >= -74.3 && longitude <= -72.5;
+    if (worldCoast) {
+      if (showLocal && map.hasLayer(worldCoast)) worldCoast.remove();
+      else if (!showLocal && !map.hasLayer(worldCoast)) worldCoast.addTo(map);
+    }
+    if (localCoast) {
+      if (showLocal && !map.hasLayer(localCoast)) localCoast.addTo(map);
+      else if (!showLocal && map.hasLayer(localCoast)) localCoast.remove();
+    }
+  }
+
+  async function loadCoastline(path, local) {
+    try {
+      const response = await fetch(path);
       if (!response.ok) throw new Error("Could not load the coastline");
-      return response.json();
-    })
-    .then((coastline) => {
-      L.geoJSON(coastline, {
-        interactive: false,
-        style: { color: "#6e736d", opacity: 0.28, weight: 0.8 },
-      }).addTo(map).bringToBack();
-    })
-    .catch((error) => {
+      const coastline = coastlineLayer(await response.json());
+      if (local) localCoast = coastline;
+      else worldCoast = coastline;
+      updateCoastline();
+    } catch (error) {
       console.warn(error);
       onWarning("The coastline could not be loaded; encounter paths remain available.");
-    });
+    }
+  }
+  loadCoastline(settings.map.world_coastline, false);
+  loadCoastline(settings.map.coastline, true);
+  map.whenReady(() => { mapReady = true; updateCoastline(); });
+  // During a camera flight, switch scale at the threshold rather than
+  // retaining the tiny NYC outline until the final moveend.
+  map.on("move zoom", updateCoastline);
   const layer = L.layerGroup().addTo(map);
   const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   let touchPreviewMarker = null;
-  let hasFit = false;
   let visibleBounds = null;
+  let autoFitting = false;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function paddedVisibleBounds() {
+    // Smaller relative padding for continental/world-scale neighborhoods
+    // keeps the fitted region readable without frequently showing repeat worlds.
+    const span = Math.max(visibleBounds.getEast() - visibleBounds.getWest(),
+      visibleBounds.getNorth() - visibleBounds.getSouth());
+    return visibleBounds.pad(span >= 70 ? 0.08 : 0.28);
+  }
 
   function resetViewIsAvailable() {
     if (!visibleBounds?.isValid()) return false;
-    const paddedBounds = visibleBounds.pad(0.28);
+    const paddedBounds = paddedVisibleBounds();
     const targetZoom = Math.min(map.getBoundsZoom(paddedBounds), 11);
     const zoomDifference = Math.abs(map.getZoom() - targetZoom);
     const centerOffset = map
       .latLngToContainerPoint(map.getCenter())
       .distanceTo(map.latLngToContainerPoint(paddedBounds.getCenter()));
-    return zoomDifference >= 1 || centerOffset > 64;
+    return zoomDifference >= 0.5 || centerOffset > 64;
   }
 
   function updateResetAvailability() {
-    onResetAvailabilityChange(resetViewIsAvailable());
+    onResetAvailabilityChange(!autoFitting && resetViewIsAvailable());
   }
 
-  function fitVisibleBounds(animate = false) {
+  function fitVisibleBounds(animate = true) {
     if (!visibleBounds?.isValid()) return;
-    map.fitBounds(visibleBounds.pad(0.28), { maxZoom: 11, animate });
+    const bounds = paddedVisibleBounds();
+    const canAnimate = animate && mapReady && !reducedMotion.matches;
+    const zoom = mapReady ? Math.min(map.getBoundsZoom(bounds), 11) : null;
+    const alreadyFitted = mapReady && Math.abs(map.getZoom() - zoom) < 0.01 &&
+      map.latLngToContainerPoint(map.getCenter()).distanceTo(map.latLngToContainerPoint(bounds.getCenter())) < 1;
+    if (canAnimate && !alreadyFitted) {
+      autoFitting = true;
+      onResetAvailabilityChange(false);
+      map.flyToBounds(bounds, { maxZoom: 11, duration: 0.65 });
+    } else {
+      autoFitting = false;
+      map.fitBounds(bounds, { maxZoom: 11, animate: false });
+      updateResetAvailability();
+    }
   }
 
-  map.on("moveend zoomend", updateResetAvailability);
+  map.on("moveend", () => {
+    autoFitting = false;
+    updateResetAvailability();
+  });
+  map.on("zoomend", updateResetAvailability);
+  map.on("dragstart", () => { autoFitting = false; });
+
+  // Layout changes (including the Explore disclosure) resize the map without
+  // necessarily resizing the window. Refit using its actual new dimensions.
+  let mapWidth = element.clientWidth;
+  let mapHeight = element.clientHeight;
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => {
+      const width = element.clientWidth, height = element.clientHeight;
+      if (width === mapWidth && height === mapHeight) return;
+      mapWidth = width;
+      mapHeight = height;
+      if (!mapReady || !width || !height) return;
+      map.stop();
+      autoFitting = false;
+      map.invalidateSize({ pan: false, animate: false });
+      fitVisibleBounds(false);
+    }).observe(element);
+  }
 
   map.on("click", () => {
     touchPreviewMarker?.closeTooltip();
@@ -146,11 +250,29 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
   });
 
   function render(current, neighbors, encounterById, options = {}) {
+    // A quick second traversal supersedes the previous camera flight.
+    if (mapReady) map.stop();
+    autoFitting = false;
     layer.clearLayers();
     touchPreviewMarker = null;
     const color = activePathColor(options.dimensions || []);
     element.style.setProperty("--active-path-color", color);
-    const currentLatLng = L.latLng(current.place[1], current.place[0]);
+    // Stay in the nearest displayed world copy during a trans-Pacific
+    // flight, unless that copy is too far outside the available coastline.
+    const canonicalLongitude = current.place[0];
+    const nearbyLongitude = mapReady ? longitudeNear(canonicalLongitude, map.getCenter().lng) : canonicalLongitude;
+    const centerLongitude = Math.abs(nearbyLongitude) <= 360 ? nearbyLongitude : canonicalLongitude;
+    const coordinate = encounter => L.latLng(encounter.place[1], longitudeNear(encounter.place[0], centerLongitude));
+    const currentLatLng = coordinate(current);
+    // Debug/traversed paths can cross the seam between the displayed copies.
+    // Draw both visible halves in this case, each with the shorter longitude span.
+    function pathSegments(left, right) {
+      const a = coordinate(left), b = coordinate(right);
+      const nearB = longitudeNear(b.lng, a.lng);
+      if (Math.abs(nearB - b.lng) < 1e-8) return [[a, b]];
+      const offset = b.lng - nearB;
+      return [[a, L.latLng(b.lat, nearB)], [L.latLng(a.lat, a.lng + offset), b]];
+    }
     const visibleLatLngs = [currentLatLng];
     const visibleIds = new Set([current.id, ...neighbors.map(({ id }) => id)]);
 
@@ -158,9 +280,7 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
       options.traversedPaths.forEach(({ a, b }) => {
         const left = encounterById.get(a);
         const right = encounterById.get(b);
-        const leftLatLng = L.latLng(left.place[1], left.place[0]);
-        const rightLatLng = L.latLng(right.place[1], right.place[0]);
-        L.polyline([leftLatLng, rightLatLng], {
+        L.polyline(pathSegments(left, right), {
           color: dimensionColors.neutral,
           dashArray: "3 6",
           interactive: false,
@@ -177,7 +297,7 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
         const right = encounterById.get(b);
         const pathColor = dimensionalPathColor(pair.near);
         const debuggingPath = L.polyline(
-          [L.latLng(left.place[1], left.place[0]), L.latLng(right.place[1], right.place[0])],
+          pathSegments(left, right),
           { color: pathColor, opacity: 0.32, weight: 0.9, interactive: false },
         );
         addArrowheads(debuggingPath, {
@@ -196,7 +316,7 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
         : new Set(options.traversedPaths.flatMap(({ a, b }) => [a, b]));
       contextIds.forEach((id) => {
         const encounter = encounterById.get(id);
-        const latLng = L.latLng(encounter.place[1], encounter.place[0]);
+        const latLng = coordinate(encounter);
         visibleLatLngs.push(latLng);
         if (visibleIds.has(id)) return;
         const marker = L.marker(latLng, {
@@ -211,11 +331,11 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
 
     neighbors.forEach(({ id, bridge }) => {
       const neighbor = encounterById.get(id);
-      const latLng = L.latLng(neighbor.place[1], neighbor.place[0]);
+      const latLng = coordinate(neighbor);
       visibleLatLngs.push(latLng);
       const visiblePath = L.polyline(
         [currentLatLng, latLng],
-        { ...pathStyle, color, dashArray: bridge ? "4 5" : null },
+        { ...pathStyle, color, dashArray: bridge ? "4 5" : null, className: "encounter-path" },
       );
       addArrowheads(visiblePath, { color, end: true });
       visiblePath.addTo(layer);
@@ -255,18 +375,18 @@ export function createEncounterMap(element, settings, onNavigate, onWarning = ()
     addNodeId(currentMarker, current.id, options.showNodeIds, layer);
 
     const bounds = L.latLngBounds(visibleLatLngs);
+    const changed = !visibleBounds || !visibleBounds.equals(bounds);
     visibleBounds = bounds;
-    if (!hasFit) {
-      fitVisibleBounds();
-      hasFit = true;
-    } else {
-      map.panInsideBounds(bounds.pad(0.18), { animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches });
-      updateResetAvailability();
-    }
+    // Always refit on arrival, even when the next neighborhood has identical
+    // bounds. Dimension/context changes still refit when their extent changes.
+    const longWrap = mapReady && Math.abs(centerLongitude - map.getCenter().lng) > 180;
+    if (options.resetOnArrival || changed) fitVisibleBounds(!longWrap);
+    updateResetAvailability();
   }
 
   function resetView() {
-    fitVisibleBounds(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (mapReady) map.stop();
+    fitVisibleBounds();
   }
 
   return { render, resetView };

@@ -1,7 +1,7 @@
 # Portfolio only. Select "hosting" as the package directory, with the repository
 # root as the base directory. Keeping this out of root isolates the other sites.
 [build]
-  command = "node hosting/build.mjs"
+  command = "npm ci --prefix hosting --ignore-scripts --no-audit --no-fund && node hosting/build.mjs"
   publish = ".netlify/portfolio"
   edge_functions = ".netlify/portfolio-edge-functions"
 
@@ -14,6 +14,9 @@
 
 [functions]
   directory = "hosting/functions"
+
+[functions.collage]
+  node_bundler = "esbuild"
 
 # The standalone projects retain their existing functions and environment values.
 # The portfolio's netlify.app previews proxy through ordinary /api/ paths;

@@ -7,7 +7,7 @@ const elements = {
   aboutPanel: document.querySelector("#about-panel"),
   aboutToggle: document.querySelector("#about-toggle"),
   form: document.querySelector("#explore-form"),
-  interfaceScroll: document.querySelector(".interface-scroll"),
+  encounterScroll: document.querySelector(".encounter-scroll"),
   loadError: document.querySelector("#load-error"),
   loadErrorMessage: document.querySelector("#load-error-message"),
   loadErrorRetry: document.querySelector("#load-error-retry"),
@@ -27,6 +27,18 @@ const elements = {
 };
 
 elements.loadErrorRetry.addEventListener("click", () => window.location.reload());
+
+const controlMenus = [...document.querySelectorAll(".map-actions details")];
+controlMenus.forEach(menu => {
+  menu.addEventListener("toggle", () => {
+    if (menu.open) controlMenus.filter(other => other !== menu).forEach(other => { other.open = false; });
+  });
+  menu.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !menu.open) return;
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  });
+});
 
 function openAbout() {
   elements.aboutPanel.show();
@@ -161,9 +173,13 @@ async function start() {
     const current = encounterById.get(currentId);
     const dimensions = selectedDimensions();
     const neighbors = visibleNeighborhood(navigation, currentId, dimensions);
-    if (replaceEncounter) renderEncounter(current, elements);
+    if (replaceEncounter) {
+      renderEncounter(current, elements);
+      elements.encounterScroll.scrollTop = 0;
+    }
     renderEncounterDetails(current);
     map.render(current, neighbors, encounterById, {
+      resetOnArrival: replaceEncounter,
       allPaths: navigation.possible_paths,
       dimensions,
       showAllNodes: elements.optionsShowAll.checked,
@@ -177,9 +193,9 @@ async function start() {
   }
 
   function renderWithoutScrolling(announcement) {
-    const scrollTop = elements.interfaceScroll.scrollTop;
+    const scrollTop = elements.encounterScroll.scrollTop;
     render(announcement);
-    elements.interfaceScroll.scrollTop = scrollTop;
+    elements.encounterScroll.scrollTop = scrollTop;
   }
 
   function navigate(nextId) {
