@@ -43,7 +43,8 @@ main.site-main { display: block; overflow: visible; }
 .home-homestuck { margin-left: calc(.5 * var(--nav-step)); }
 .home-hydrants { margin-right: calc(.5 * var(--nav-step)); }
 .color-artifacts { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
-.color-rectangle { position: absolute; display: block; pointer-events: auto; cursor: pointer; padding: 0; margin: 0; border: 0; border-radius: 0; }
+.color-rectangle { position: absolute; display: block; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; padding: 0; margin: 0; border: 0; border-radius: 0; }
+.color-rectangle.is-dragging, .color-rectangle.is-dragging .rectangle-close { cursor: grabbing; }
 .rectangle-close { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 0; background: black; color: white; font: 14px/1 var(--font-family-main); cursor: pointer; opacity: 0; }
 .color-rectangle:hover .rectangle-close, .color-rectangle:focus-visible .rectangle-close { opacity: 1; }
 @media (hover: none), (max-width: 600px) { .rectangle-close { display: none; } }

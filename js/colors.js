@@ -5,7 +5,7 @@ const storageKey = 'kvn-color-composition';
 const allowedColors = new Set(['#000000', '#ffffff', '#ff0000', '#00ff00', '#0000ff', '#00ffff', '#ff00ff', '#ffff00']);
 
 function parseColorState(value) {
-    if (!Array.isArray(value) || value.length < 1 || value.length > 8) return null;
+    if (!Array.isArray(value) || value.length > 8) return null;
     const restored = new Map();
     for (const rectangle of value) {
         if (!Array.isArray(rectangle) || rectangle.length !== 5) return null;
@@ -32,10 +32,9 @@ function readColorState() {
     try { return parseColorState(JSON.parse(sessionStorage.getItem(storageKey))); }
     catch { return null; }
 }
-let colorState = readColorState() || new Map();
+let colorState = readColorState() || new Map([['#0000ff', randomGeometry()]]);
 const serializedState = () => JSON.stringify([...colorState].map(([color, geometry]) => [color, ...geometry]));
 function updateNavigationLinks() {
-    if (!colorState.size) return;
     // Only links back to the portfolio can restore the composition.
     for (const link of document.querySelectorAll('.site-nav a, .site-identity a')) {
         try {
@@ -66,6 +65,68 @@ function toggleColor(color) {
     publishColorState();
 }
 
+function moveColor(color, x, y) {
+    const geometry = colorState.get(color);
+    if (!geometry) return;
+    const [, , width, height] = geometry;
+    colorState.set(color, [Math.max(0, Math.min(100 - width, x)), Math.max(0, Math.min(100 - height, y)), width, height]);
+    for (const refresh of paletteViews) refresh();
+}
+
+function enableRectangleDragging(rectangle, layer, color) {
+    let gesture = null;
+    let suppressClick = false;
+    rectangle.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || event.isPrimary === false || gesture) return;
+        suppressClick = false;
+        gesture = {id: event.pointerId, x: event.clientX, y: event.clientY,
+            geometry: [...colorState.get(color)], bounds: layer.getBoundingClientRect(), moved: false};
+        rectangle.setPointerCapture(event.pointerId);
+    });
+    rectangle.addEventListener('pointermove', event => {
+        if (!gesture || gesture.id !== event.pointerId) return;
+        const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+        if (!gesture.moved && Math.hypot(dx, dy) < 5) return;
+        gesture.moved = true;
+        rectangle.classList.add('is-dragging');
+        event.preventDefault();
+        const [x, y] = gesture.geometry;
+        if (gesture.bounds.width && gesture.bounds.height) {
+            moveColor(color, x + dx / gesture.bounds.width * 100, y + dy / gesture.bounds.height * 100);
+        }
+    });
+    const finish = event => {
+        if (!gesture || gesture.id !== event.pointerId) return;
+        const moved = gesture.moved;
+        gesture = null;
+        rectangle.classList.remove('is-dragging');
+        if (moved) {
+            suppressClick = true;
+            publishColorState();
+        }
+        if (rectangle.hasPointerCapture(event.pointerId)) rectangle.releasePointerCapture(event.pointerId);
+    };
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) rectangle.addEventListener(event, finish);
+    rectangle.addEventListener('keydown', event => {
+        const direction = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[event.key];
+        if (!direction) return;
+        const bounds = layer.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        event.preventDefault();
+        const [x, y] = colorState.get(color), distance = event.shiftKey ? 40 : 8;
+        moveColor(color, x + direction[0] * distance / bounds.width * 100, y + direction[1] * distance / bounds.height * 100);
+        publishColorState();
+    });
+    return event => {
+        if (event.detail > 0 && suppressClick) {
+            suppressClick = false;
+            event.preventDefault();
+            return true;
+        }
+        return false;
+    };
+}
+
 // Every view renders the same composition. Navigation never regenerates it.
 export function initColorPalette(composition) {
     if (initializedPalettes.has(composition)) return initializedPalettes.get(composition);
@@ -92,10 +153,14 @@ export function initColorPalette(composition) {
                 marker.textContent = 'x';
                 marker.setAttribute('aria-hidden', 'true');
                 rectangle.append(marker);
+                rectangle.setAttribute('aria-description', 'Drag to move, or use the arrow keys. Activate to close.');
+                const dragged = enableRectangleDragging(rectangle, rectangleLayer, color);
                 rectangle.addEventListener('click', event => {
+                    if (dragged(event)) return;
                     if (event.detail > 0) rectangle.blur();
-                    toggleColor(color);
-                    if (event.detail === 0 && !colorState.has(color)) swatches.find(button => button.dataset.color === color)?.focus();
+                    colorState.delete(color);
+                    publishColorState();
+                    if (event.detail === 0) swatches.find(button => button.dataset.color === color)?.focus();
                 });
                 rectangles.set(color, rectangle);
                 rectangleLayer.append(rectangle);
@@ -106,13 +171,12 @@ export function initColorPalette(composition) {
         swatches.forEach(button => {
             const color = button.dataset.color;
             button.setAttribute('aria-pressed', String(colorState.has(color)));
-            rectangles.get(color)?.setAttribute('aria-label', `${colorState.size === 1 ? 'reposition' : 'close'} ${button.getAttribute('aria-label')} rectangle`);
+            rectangles.get(color)?.setAttribute('aria-label', `close ${button.getAttribute('aria-label')} rectangle`);
         });
     }
     swatches.forEach(button => button.addEventListener('click', () => toggleColor(button.dataset.color)));
     initializedPalettes.set(composition, refresh);
     paletteViews.add(refresh);
-    if (!colorState.size) colorState.set('#0000ff', randomGeometry());
     publishColorState();
     return refresh;
 }
